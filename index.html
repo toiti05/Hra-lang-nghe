@@ -1,0 +1,1759 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F766E">
+<title>Lắng Nghe – Trường THCS Hra</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+:root{color-scheme:light;--navy:#0B3B3A;--blue:#0F766E;--teal:#0F766E;--teal-dark:#0B5A54;--deep:#0B5A54;--deep2:#0F766E;--green:#07805F;--red:#D92D20;--amber:#B45309;--sun:#F5B83D;--mint:#D3EFE5;--sky:#DBEAF8;--peach:#FFE4D6;--lav:#E6E1FA;--bg:#EDF6F3;--card:#fff;--text:#173331;--muted:#52706B;--line:#CFE3DD;--fs:16px;--radius:22px}
+[data-theme="dark"]{color-scheme:dark;--navy:#0D2B2A;--blue:#2BB5A8;--teal:#2BB5A8;--teal-dark:#7DD3C8;--deep:#0B3B3A;--deep2:#0F766E;--green:#34D399;--amber:#FBBF24;--mint:#17342E;--sky:#172B3D;--peach:#3A2A22;--lav:#2A2742;--bg:#0D1B1A;--card:#142927;--text:#E6F3F0;--muted:#A7C4BE;--line:#254240}
+*{box-sizing:border-box}html{font-size:var(--fs)}body{margin:0;font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+header{position:fixed;inset:0 0 auto 0;min-height:calc(64px + env(safe-area-inset-top));background:linear-gradient(135deg,var(--deep),var(--deep2));color:#fff;display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;z-index:85;box-shadow:0 2px 14px rgba(11,90,84,.28)}
+header .who{flex:1;min-width:0}header .who b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}header .who span{font-size:.82rem;opacity:.85}
+.icon-btn{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:999px;width:44px;height:44px;font-size:1.25rem;cursor:pointer;flex:none}
+.online{display:flex;align-items:center;gap:6px;font-size:.8rem;white-space:nowrap}.dot{width:10px;height:10px;border-radius:50%;background:#34d399}.dot.off{background:#f59e0b}
+.sos-btn{background:var(--red);color:#fff;border:0;border-radius:999px;padding:12px 18px;font-weight:800;cursor:pointer;flex:none}
+main{max-width:760px;margin:0 auto;padding:calc(82px + env(safe-area-inset-top)) 14px calc(100px + env(safe-area-inset-bottom))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:14px 0;box-shadow:0 6px 22px rgba(11,90,84,.08)}
+h1{font-size:1.7rem;margin:.2em 0}h2{font-size:1.25rem;margin:.2em 0 .6em}h3{margin:.4em 0}.muted{color:var(--muted)}.small{font-size:.88rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--teal);color:#fff;border:0;border-radius:999px;padding:13px 18px;font-weight:700;cursor:pointer;font-size:1rem;text-decoration:none}
+[data-theme="dark"] .btn{color:#06201D}[data-theme="dark"] .btn.red{color:#fff}[data-theme="dark"] .btn.amber{color:#2A1A00}
+.btn.green{background:var(--green)}.btn.red{background:var(--red)}.btn.amber{background:var(--amber)}.btn.ghost{background:transparent;color:var(--teal-dark);border:2px solid var(--teal)}[data-theme="dark"] .btn.ghost{color:var(--teal)}.btn.block{width:100%}.btn:disabled{opacity:.55;cursor:not-allowed}
+input,select,textarea{width:100%;padding:13px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--text);font:inherit;margin:6px 0 12px}
+label{font-weight:650}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
+.hero{text-align:center;padding:4px 0 2px}.hero h1{font-size:2rem;line-height:1.18}.eyebrow{font-weight:800;color:var(--teal-dark);letter-spacing:.02em;margin:2px 0}[data-theme="dark"] .eyebrow{color:var(--teal)}.mascot{display:block;margin:0 auto}
+.option{display:flex;gap:14px;align-items:center;text-align:left;width:100%;cursor:pointer}.option .ic{width:54px;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;flex:none;color:#fff}
+.mood-card{margin-top:18px}.mood-row{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.mood-btn{background:transparent;color:var(--muted);border:2px solid transparent;border-radius:18px;padding:8px 2px;font:inherit;font-size:.78rem;font-weight:650;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}.mood-btn[aria-pressed="true"]{border-color:var(--teal);background:var(--mint);color:var(--text)}.mood-result{margin-top:12px}.mood-result p{margin:8px 0}.feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.tile{border:1px solid var(--line);text-align:left;border-radius:22px;padding:16px;cursor:pointer;font:inherit;color:var(--text);display:flex;flex-direction:column;gap:7px;min-height:126px;box-shadow:0 5px 18px rgba(11,90,84,.07)}.tile b{font-size:1.05rem;line-height:1.25}.tile small{color:inherit;opacity:.82;line-height:1.4}.tile.big{grid-column:span 2;background:linear-gradient(135deg,var(--deep),var(--deep2));color:#fff;flex-direction:row;align-items:center;gap:14px;min-height:132px}.tile.sun{background:var(--sun);color:#3B2A00}.tile.sky{background:var(--sky)}.tile.peach{background:var(--peach)}.tile.mint{background:var(--mint)}.tile.lav{background:var(--lav)}.tile .mascot{margin:0;flex:none}.section-title{margin:22px 2px 4px}.version-note{text-align:center;color:var(--muted);font-size:.85rem;margin:18px 0 4px}
+.safe-head{display:flex;gap:12px;align-items:flex-start;margin:4px 0 14px}.safe-head>.btn{flex:none;white-space:nowrap}.safe-head h1{margin:0}.safe-head p{margin:4px 0 0}.seg{display:flex;background:var(--mint);border-radius:999px;padding:4px;margin:14px 0;gap:2px}.seg button{flex:1;border:0;background:none;border-radius:999px;padding:10px 4px;font:inherit;font-weight:750;color:var(--teal-dark);cursor:pointer;font-size:.9rem}.seg button.active{background:var(--teal);color:#fff}[data-theme="dark"] .seg button{color:var(--text)}[data-theme="dark"] .seg button.active{color:#06201D}.chat-head{display:flex;gap:12px;align-items:center}.chat-head .mascot{margin:0;flex:none}.chat-head h2{margin:0}.chat-head p{margin:2px 0 0}.chat-log{display:flex;flex-direction:column;gap:10px;min-height:180px;max-height:44vh;overflow:auto;padding:6px 2px;margin-top:12px}.chat-msg{max-width:88%;padding:11px 14px;border-radius:18px;white-space:pre-wrap;overflow-wrap:anywhere}.chat-msg.bot{background:var(--lav);border-bottom-left-radius:6px}.chat-msg.user{background:var(--teal);color:#fff;align-self:flex-end;border-bottom-right-radius:6px}[data-theme="dark"] .chat-msg.user{color:#06201D}.chat-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chat-chips button{background:var(--card);border:1.5px solid var(--teal);color:var(--teal-dark);border-radius:999px;padding:8px 13px;font:inherit;font-size:.9rem;font-weight:650;cursor:pointer;text-align:left}[data-theme="dark"] .chat-chips button{color:var(--teal)}.chat-send{display:flex;gap:8px;align-items:stretch}.chat-send input{margin:0;flex:1;min-width:0}.chat-send .btn{flex:none}.mic-btn{flex:none;border:2px solid var(--teal);background:var(--mint);color:var(--teal-dark);border-radius:999px;padding:0 14px;font:inherit;font-weight:750;cursor:pointer}[data-theme="dark"] .mic-btn{color:var(--text)}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.breath-wrap{text-align:center}.breath-circle{width:154px;height:154px;border-radius:50%;background:var(--mint);margin:14px auto;display:grid;place-items:center;font-weight:850;color:var(--teal-dark);border:4px solid var(--teal);transition:transform 4s ease-in-out;padding:16px}[data-theme="dark"] .breath-circle{color:var(--text)}.tip{border-top:1px solid var(--line);padding:11px 0}.tip summary{font-weight:750;cursor:pointer}.tip p{margin:8px 0 0;color:var(--muted)}.thanks-item{border-left:5px solid var(--sun);background:var(--peach);border-radius:0 16px 16px 0;padding:12px 14px;margin:10px 0;overflow-wrap:anywhere}.thanks-item p{margin:5px 0}.crisis-icon{width:64px;height:64px;border-radius:50%;background:#FDE4E1;color:var(--red);display:grid;place-items:center;font-size:2rem;font-weight:900;margin:0 auto 10px}
+.demo{background:#fff7ed;border:1.5px solid var(--amber);color:#7c2d12;border-radius:14px;padding:12px 14px;font-weight:650;margin:10px 0}
+[data-theme="dark"] .demo{background:#3a2a10;color:#fde68a}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;z-index:40;padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{flex:1;background:none;border:0;padding:10px 2px;color:var(--muted);font:inherit;font-size:.82rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
+.tabs button.active{color:var(--teal-dark);background:var(--mint);font-weight:800}[data-theme="dark"] .tabs button.active{color:var(--text)}
+.drawer{position:fixed;inset:0;z-index:80;display:none}.drawer.open{display:block}.drawer .shade{position:absolute;inset:0;background:rgba(0,0,0,.5)}
+.drawer nav{position:absolute;left:0;top:0;bottom:0;width:min(320px,86vw);background:var(--card);padding:calc(82px + env(safe-area-inset-top)) 18px 18px;overflow:auto}
+.drawer nav button,.drawer nav a{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 4px;color:var(--text);font:inherit;cursor:pointer;text-decoration:none}
+.modal{position:fixed;inset:0;z-index:95;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.55)}.modal.open{display:flex}
+.modal .box{background:var(--card);border-radius:26px;padding:22px;max-width:520px;width:100%;max-height:92vh;overflow:auto}
+.chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.82rem;font-weight:750;border:1.5px solid var(--green);color:var(--green)}
+.chip.urgent{border-color:var(--red);color:var(--red)}.chip.amber{border-color:var(--amber);color:var(--amber)}
+.bar{height:12px;background:var(--line);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal)}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.stat{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}.stat b{font-size:1.35rem;display:block}
+.choice{display:block;width:100%;text-align:left;margin:8px 0;padding:14px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--text);font:inherit;cursor:pointer}
+.choice.correct{border-color:var(--green);background:rgba(5,150,105,.12)}.choice.wrong{border-color:var(--red);background:rgba(220,38,38,.1)}
+.avatar{width:64px;height:64px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:800;flex:none}
+table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid var(--line);padding:9px 6px;text-align:left;vertical-align:top}
+.toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:14px;z-index:120;display:none;max-width:92vw;text-align:center}
+.hidden{display:none!important}.checklist{list-style:none;padding:0}.checklist li{padding:10px 0 10px 34px;position:relative;border-bottom:1px solid var(--line)}
+.checklist li:before{content:"";position:absolute;left:4px;top:16px;width:16px;height:9px;border-left:3px solid var(--green);border-bottom:3px solid var(--green);transform:rotate(-45deg)}
+svg.icn{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+button,a.btn,input,select,textarea{min-height:44px}
+.tabs button{min-height:52px}.drawer nav button,.drawer nav a{min-height:48px}
+.urgent-actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.urgent-actions .btn{flex:1}
+@media(max-width:430px){.online{display:none}.feature-grid{gap:10px}.tile{padding:14px;min-height:118px}.tile.big{min-height:122px}.seg button{font-size:.82rem}.chat-send{gap:6px}.mic-btn{padding:0 10px}}
+h1,h2{font-family:ui-rounded,"SF Pro Rounded","Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.1px}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:10px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='10'%3E%3Cpath d='M0 0h20v1L10 10 0 1z' fill='%230F766E'/%3E%3Cpath d='M7 0h6l-3 4z' fill='%23F5B83D'/%3E%3C/svg%3E") repeat-x}
+body{background-image:radial-gradient(circle at 12% 0,rgba(245,184,61,.16),transparent 38%),radial-gradient(circle at 100% 30%,rgba(15,118,110,.12),transparent 40%);background-attachment:fixed}
+.card{border-radius:24px}
+#view-enter1>.card{border-top:6px solid var(--sun)}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--sun);outline-offset:1px}
+.school-note{background:var(--peach);border-radius:16px;padding:10px 12px;margin:6px 0 12px}
+.school-badge{display:inline-flex;align-items:center;gap:6px;background:var(--mint);color:var(--teal-dark);border-radius:999px;padding:4px 12px;font-size:.82rem;font-weight:700}
+@media(prefers-reduced-motion:no-preference){.btn{transition:transform .12s}.btn:active{transform:scale(.97)}}
+@media(prefers-reduced-motion:reduce){.breath-circle{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <button class="icon-btn" id="menuBtn" aria-label="Mở menu">☰</button>
+  <div class="who"><b id="headName">Lắng Nghe</b><span id="headSub">Trường THCS Hra</span></div>
+  <div class="online"><span class="dot" id="onlineDot"></span><span id="onlineText">Trực tuyến</span></div>
+  <button class="sos-btn" id="sosBtn" aria-label="Mở SOS khẩn cấp">SOS</button>
+</header>
+
+<div class="drawer" id="drawer" aria-hidden="true"><div class="shade" id="drawerShade"></div>
+<nav>
+  <h2>Lắng Nghe</h2>
+  <button data-nav="home">Trang chủ – chọn không gian</button>
+  <button data-nav="option1">Trường THCS Hra</button>
+  <button data-nav="option2">Ngoài trường</button>
+  <button data-nav="option3">Quản trị viên</button>
+  <button data-nav="logout">Đăng xuất / xóa phiên tạm</button>
+  <button data-safe="chat">Bạn Lắng Nghe</button>
+  <button data-safe="kit">Cẩm nang &amp; hít thở</button>
+  <button data-safe="thanks">Hộp thư biết ơn</button>
+  <button data-safe="parent">Góc phụ huynh</button>
+  <button data-info="about">Giới thiệu ứng dụng</button>
+  <button data-info="founder">Người sáng lập</button>
+  <button data-info="purpose">Mục đích</button>
+  <button data-info="features">Tính năng</button>
+  <button data-info="safety">An toàn &amp; liên hệ 111/113</button>
+  <button data-info="process">Quy trình xử lý thư</button>
+  <button data-info="privacy">Quyền riêng tư</button>
+  <button data-info="parents">Dành cho phụ huynh</button>
+  <div class="row" style="margin-top:14px">
+    <button class="btn ghost" id="themeBtn" type="button">Giao diện tối/sáng</button>
+    <button class="btn ghost" id="fontBtn" type="button">Đổi cỡ chữ</button>
+  </div>
+</nav></div>
+
+<main>
+  <div class="demo hidden" id="demoBanner">Bản thử nghiệm trên thiết bị — thư/SOS chưa gửi tới nhà trường.</div>
+
+  <section id="view-home">
+    <div class="hero">
+      <svg class="mascot" width="92" height="92" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 34a22 22 0 0 1 44 0" fill="none" stroke="#F5B83D" stroke-width="5" stroke-linecap="round"/><rect x="4" y="30" width="9" height="15" rx="4.5" fill="#F5B83D"/><rect x="51" y="30" width="9" height="15" rx="4.5" fill="#F5B83D"/><circle cx="32" cy="38" r="18" fill="#FFE9C7"/><circle cx="25" cy="36" r="2.4" fill="#173331"/><circle cx="39" cy="36" r="2.4" fill="#173331"/><path d="M26 44q6 5 12 0" fill="none" stroke="#173331" stroke-width="2.4" stroke-linecap="round"/><circle cx="21" cy="42" r="3" fill="#FFB4A0" opacity=".7"/><circle cx="43" cy="42" r="3" fill="#FFB4A0" opacity=".7"/></svg>
+      <p class="eyebrow">Góc nhỏ an toàn · Trường THCS Hra</p>
+      <h1>Chào em,<br>hôm nay em thế nào?</h1>
+      <p class="muted">Em nói gì cũng được lắng nghe. Hãy chọn góc phù hợp với em; nút SOS đỏ luôn ở trên cùng.</p>
+    </div>
+    <div class="card mood-card" aria-labelledby="moodTitle">
+      <h2 id="moodTitle">Cảm xúc của em lúc này</h2>
+      <p class="small muted">Lựa chọn chỉ hiện trong lần mở app này, không lưu và không gửi đi.</p>
+      <div class="mood-row" id="moodRow"></div>
+      <div class="mood-result" id="moodResult" aria-live="polite"></div>
+    </div>
+    <div class="feature-grid" aria-label="Tính năng chính">
+      <button class="tile big" type="button" data-home-action="chat"><svg class="mascot" width="78" height="78" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 34a22 22 0 0 1 44 0" fill="none" stroke="#F5B83D" stroke-width="5" stroke-linecap="round"/><rect x="4" y="30" width="9" height="15" rx="4.5" fill="#F5B83D"/><rect x="51" y="30" width="9" height="15" rx="4.5" fill="#F5B83D"/><circle cx="32" cy="38" r="18" fill="#FFE9C7"/><circle cx="25" cy="36" r="2.4" fill="#173331"/><circle cx="39" cy="36" r="2.4" fill="#173331"/><path d="M26 44q6 5 12 0" fill="none" stroke="#173331" stroke-width="2.4" stroke-linecap="round"/><circle cx="21" cy="42" r="3" fill="#FFB4A0" opacity=".7"/><circle cx="43" cy="42" r="3" fill="#FFB4A0" opacity=".7"/></svg><span><b>Trò chuyện cùng Bạn Lắng Nghe</b><br><small>Gợi ý có sẵn về học tập, bạn bè, cảm xúc. Không cần tên.</small></span></button>
+      <button class="tile sun" type="button" data-home-action="letter"><svg class="icn" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg><b>Gửi thư cho thầy cô</b><small>Cần giúp đỡ nghiêm trọng, có thể ẩn danh.</small></button>
+      <button class="tile sky" type="button" data-home-action="find"><svg class="icn" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg><b>Tra cứu mã thư</b><small>Xem thầy cô đã phản hồi chưa.</small></button>
+      <button class="tile peach" type="button" data-home-action="thanks"><svg class="icn" viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></svg><b>Hộp thư biết ơn</b><small>Viết lời cảm ơn và lưu riêng trên máy.</small></button>
+      <button class="tile mint" type="button" data-home-action="kit"><svg class="icn" viewBox="0 0 24 24"><path d="M4 5h7v14H4zM13 5h7v14h-7z"/></svg><b>Cẩm nang tâm lý</b><small>Hít thở, mẹo vượt áp lực, nhận biết lừa đảo.</small></button>
+      <button class="tile lav" type="button" data-home-action="quiz"><svg class="icn" viewBox="0 0 24 24"><path d="M12 3l2.5 5.2L20 9l-4 4 1 5.7L12 16l-5 2.7L8 13 4 9l5.5-.8z"/></svg><b>Ôn bài &amp; trò chơi</b><small>11.348 câu an ninh số, XP và huy hiệu.</small></button>
+      <button class="tile sky" type="button" data-home-action="parent"><svg class="icn" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-5 6-5s6 1.7 6 5M17 11a2.5 2.5 0 1 0 0-5M17 15c2.4 0 4 1.6 4 4"/></svg><b>Góc phụ huynh</b><small>Hiểu tâm lý tuổi teen và đồng hành cùng con.</small></button>
+    </div>
+    <h2 class="section-title">Chọn không gian</h2>
+    <button class="card option" id="opt1Btn"><span class="ic" style="background:var(--teal)"><svg class="icn" viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg></span><span><b>Trường THCS Hra</b><br><span class="muted">Nhập mã trường, chọn ẩn danh hoặc tài khoản, khối 6–9.</span></span></button>
+    <button class="card option" id="opt2Btn"><span class="ic" style="background:var(--green)"><svg class="icn" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></span><span><b>Ngoài trường</b><br><span class="muted">Không bắt đăng nhập. Ôn bài, trò chơi, hồ sơ tùy chọn.</span></span></button>
+    <button class="card option" id="opt3Btn"><span class="ic" style="background:var(--navy)"><svg class="icn" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span><b>Quản trị viên</b><br><span class="muted">Thống kê, thư, SOS &amp; GPS, cấu hình. Cần mật khẩu.</span></span></button>
+    <div class="card"><h2>Cài ứng dụng</h2><p>Trên điện thoại: mở menu trình duyệt, chọn “Thêm vào màn hình chính” hoặc “Cài đặt ứng dụng”. Sau khi cài, app mở được khi mạng yếu; thư/SOS vẫn cần máy chủ thật để gửi tới nhà trường.</p>
+    <button class="btn ghost" id="installBtn" type="button">Hướng dẫn cài PWA</button>
+    <div class="row" style="margin-top:10px"><button class="btn ghost" id="fontBtn2" type="button">Đổi cỡ chữ</button><button class="btn ghost" id="themeBtn2" type="button">Giao diện tối/sáng</button></div></div>
+    <p class="version-note">Lắng Nghe v6 · Góc nhỏ an toàn</p>
+  </section>
+
+  <section id="view-enter1" class="hidden"><div class="card">
+    <h2>Vào hòm thư Lắng Nghe</h2>
+    <p class="small muted">Dành cho học sinh Trường THCS Hra và các trường lân cận được thầy cô cấp mã. Em chọn đúng trường của mình để thầy cô quản trị biết thư/SOS đến từ đâu.</p>
+    <label for="schoolCode">Mã trường</label><input id="schoolCode" autocomplete="off" placeholder="Nhập mã trường">
+    <label for="schoolSel">Trường của em</label><select id="schoolSel"></select>
+    <label for="schoolOther" id="schoolOtherLabel" class="hidden">Tên trường của em</label><input id="schoolOther" class="hidden" placeholder="Nhập tên trường (VD: THCS Lê Quý Đôn)" maxlength="120" autocomplete="off">
+    <label>Em muốn dùng theo cách nào?</label>
+    <label style="display:flex;align-items:center;gap:8px;font-weight:500;margin:8px 0"><input type="radio" name="identity" value="anonymous" checked style="width:auto;margin:0"> Ẩn danh</label>
+    <label style="display:flex;align-items:center;gap:8px;font-weight:500;margin:8px 0"><input type="radio" name="identity" value="profile" style="width:auto;margin:0"> Tài khoản / hồ sơ trên máy</label>
+    <div id="profileIdentityWrap" class="hidden">
+      <label for="className">Lớp</label><input id="className" placeholder="VD: 7A2" maxlength="8" autocomplete="off">
+      <label for="fullName">Họ và tên</label><input id="fullName" autocomplete="name" placeholder="VD: Nguyễn Văn A" maxlength="60">
+      <p class="small school-note">Lớp và họ tên chỉ gửi kèm khi em chọn Tài khoản, để thầy cô quản trị hỗ trợ đúng người. Muốn kín hơn, em chọn Ẩn danh; khi đó app chỉ gửi tên trường, không gửi lớp/họ tên.</p>
+    </div>
+    <label for="grade1">Khối lớp</label><select id="grade1"><option>6</option><option>7</option><option>8</option><option>9</option></select>
+    <p class="small muted" id="demoHint"></p>
+    <button class="btn block" id="enter1Btn">Vào hòm thư</button>
+    <button class="btn ghost block" data-back-home style="margin-top:10px">Quay lại</button>
+  </div></section>
+
+  <section id="view-adminlogin" class="hidden"><div class="card">
+    <h2>Quản trị viên</h2><p class="muted">Nhập sai nhiều lần sẽ bị khóa tạm.</p>
+    <label for="adminPass">Mật khẩu quản trị</label><input id="adminPass" type="password" autocomplete="current-password">
+    <p class="small" id="adminMsg"></p>
+    <button class="btn block" id="adminLoginBtn">Đăng nhập quản trị</button>
+    <button class="btn ghost block" data-back-home style="margin-top:10px">Quay lại</button>
+  </div></section>
+
+  <section id="view-info" class="hidden"><div class="card" id="infoBox"></div>
+  <button class="btn ghost block" data-back-home>Quay lại trang chủ</button></section>
+
+  <section id="view-safe" class="hidden">
+    <div class="safe-head">
+      <button class="btn ghost" type="button" data-back-home>← Trang chủ</button>
+      <div><h1>Góc an toàn</h1><p class="muted">Trò chuyện gợi ý, hít thở, lời cảm ơn và góc phụ huynh.</p></div>
+    </div>
+    <div class="seg" role="tablist" aria-label="Góc an toàn">
+      <button type="button" role="tab" id="safe-tab-chat" aria-controls="safe-chat" data-safe-tab="chat">Trò chuyện</button>
+      <button type="button" role="tab" id="safe-tab-kit" aria-controls="safe-kit" data-safe-tab="kit">Cẩm nang</button>
+      <button type="button" role="tab" id="safe-tab-thanks" aria-controls="safe-thanks" data-safe-tab="thanks">Biết ơn</button>
+      <button type="button" role="tab" id="safe-tab-parent" aria-controls="safe-parent" data-safe-tab="parent">Phụ huynh</button>
+    </div>
+
+    <div id="safe-chat" class="safe-panel" role="tabpanel" aria-labelledby="safe-tab-chat">
+      <div class="card chat-card">
+        <div class="chat-head"><svg class="mascot" width="54" height="54" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 34a22 22 0 0 1 44 0" fill="none" stroke="#F5B83D" stroke-width="5" stroke-linecap="round"/><rect x="4" y="30" width="9" height="15" rx="4.5" fill="#F5B83D"/><rect x="51" y="30" width="9" height="15" rx="4.5" fill="#F5B83D"/><circle cx="32" cy="38" r="18" fill="#FFE9C7"/><circle cx="25" cy="36" r="2.4" fill="#173331"/><circle cx="39" cy="36" r="2.4" fill="#173331"/><path d="M26 44q6 5 12 0" fill="none" stroke="#173331" stroke-width="2.4" stroke-linecap="round"/><circle cx="21" cy="42" r="3" fill="#FFB4A0" opacity=".7"/><circle cx="43" cy="42" r="3" fill="#FFB4A0" opacity=".7"/></svg><div><h2>Bạn Lắng Nghe</h2><p class="small muted">Câu trả lời gợi ý có sẵn, không thay thế thầy cô hay chuyên gia.</p></div></div>
+        <div class="chat-log" id="studentChatLog" role="log" aria-live="polite" aria-label="Cuộc trò chuyện với Bạn Lắng Nghe"></div>
+        <div class="chat-chips" id="studentChatChips"></div>
+        <label class="sr-only" for="studentChatInput">Nhập tin nhắn cho Bạn Lắng Nghe</label>
+        <div class="chat-send"><button class="mic-btn" id="studentMicBtn" type="button" aria-label="Nhập bằng giọng nói">Mic</button><input id="studentChatInput" maxlength="500" autocomplete="off" placeholder="Nhập tin nhắn..."><button class="btn" id="studentChatSend" type="button">Gửi</button></div>
+        <div class="row" style="margin-top:12px"><button class="btn ghost" id="studentChatClear" type="button">Xóa cuộc trò chuyện</button><button class="btn ghost" type="button" data-safe-action="letter">Viết thư cho thầy cô</button></div>
+        <p class="small muted">Cuộc trò chuyện không gửi lên máy chủ và không lưu sau khi tải lại trang. Nếu dùng máy chung, em hãy bấm “Xóa cuộc trò chuyện” khi xong. Nhập giọng nói do trình duyệt xử lý; app không lưu bản ghi.</p>
+      </div>
+    </div>
+
+    <div id="safe-kit" class="safe-panel hidden" role="tabpanel" aria-labelledby="safe-tab-kit">
+      <div class="card breath-wrap">
+        <h2>Hít thở 1 phút</h2>
+        <p class="muted">Hít vào 4 giây, giữ 4 giây, thở ra 6 giây. Nếu thấy chóng mặt, em dừng lại và ngồi nghỉ.</p>
+        <div class="breath-circle" id="breathCircle">Sẵn sàng</div>
+        <p id="breathStatus" aria-live="polite">Bấm bắt đầu khi em sẵn sàng.</p>
+        <div class="row"><button class="btn" id="breathStartBtn" type="button">Bắt đầu</button><button class="btn ghost" id="breathStopBtn" type="button">Dừng</button></div>
+      </div>
+      <div class="card">
+        <h2>Thẻ bình yên</h2>
+        <p id="calmPrompt">Một việc nhỏ giúp em chậm lại và chăm sóc bản thân.</p>
+        <button class="btn ghost block" id="calmPromptBtn" type="button">Nhận một thẻ bình yên</button>
+      </div>
+      <div class="card">
+        <h2>Mẹo nhỏ cho em</h2>
+        <details class="tip"><summary>Áp lực thi cử</summary><p>Chia bài thành phần nhỏ khoảng 25 phút, nghỉ 5 phút. Ngủ đủ giấc quan trọng hơn thức khuya học thêm.</p></details>
+        <details class="tip"><summary>Bị bắt nạt trên mạng</summary><p>Không đáp trả. Chụp màn hình giữ bằng chứng, chặn/báo cáo tài khoản, rồi kể với thầy cô hoặc người lớn em tin.</p></details>
+        <details class="tip"><summary>Nhận biết tin nhắn lừa đảo</summary><p>Đòi OTP, mật khẩu, bảo chuyển tiền gấp hoặc giữ bí mật đều là dấu hiệu lừa đảo. Dừng lại, kiểm chứng qua kênh chính thức và báo người lớn.</p></details>
+        <details class="tip"><summary>Khi buồn mà không muốn nói</summary><p>Viết ra giấy, đi bộ một vòng, uống nước hoặc nghe nhạc. Khi sẵn sàng, em kể với một người em tin.</p></details>
+        <details class="tip"><summary>Mâu thuẫn với bạn</summary><p>Nói rõ điều em cảm thấy bằng câu “mình thấy...” thay vì trách bạn. Nhờ người thứ ba giúp nếu hai bạn chưa tự giải quyết được.</p></details>
+        <details class="tip"><summary>Điện thoại và giấc ngủ</summary><p>Để điện thoại xa giường trước giờ ngủ, tắt thông báo không cần thiết và giữ giờ ngủ đều đặn.</p></details>
+      </div>
+    </div>
+
+    <div id="safe-thanks" class="safe-panel hidden" role="tabpanel" aria-labelledby="safe-tab-thanks">
+      <div class="card">
+        <h2>Hộp thư biết ơn</h2>
+        <p class="muted">Một lời cảm ơn nhỏ có thể làm ai đó vui cả ngày.</p>
+        <p class="demo">Lời cảm ơn chỉ lưu trên máy này, không đăng công khai và chưa gửi tới người nhận. Nếu dùng máy chung, em cân nhắc trước khi lưu và có thể xóa bất cứ lúc nào.</p>
+        <label for="thanksTo">Gửi đến ai?</label><input id="thanksTo" maxlength="80" placeholder="Ví dụ: Cô Lan dạy Toán, bạn Minh lớp 8A">
+        <label for="thanksMsg">Lời nhắn</label><textarea id="thanksMsg" rows="3" maxlength="500" placeholder="Em muốn cảm ơn vì điều gì..."></textarea>
+        <label for="thanksFrom">Người gửi (không bắt buộc)</label><input id="thanksFrom" maxlength="80" placeholder="Để trống nếu muốn ẩn danh">
+        <button class="btn block" id="thanksSaveBtn" type="button">Lưu lời cảm ơn trên máy</button>
+      </div>
+      <div class="card">
+        <h2>Lời cảm ơn đã lưu</h2>
+        <div id="thanksList" aria-live="polite"></div>
+        <button class="btn ghost block" id="thanksClearBtn" type="button">Xóa tất cả lời cảm ơn trên máy</button>
+      </div>
+    </div>
+
+    <div id="safe-parent" class="safe-panel hidden" role="tabpanel" aria-labelledby="safe-tab-parent">
+      <div class="card chat-card">
+        <div class="chat-head"><span class="ic" style="width:54px;height:54px;border-radius:18px;background:var(--sky);display:flex;align-items:center;justify-content:center"><svg class="icn" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-5 6-5s6 1.7 6 5M17 11a2.5 2.5 0 1 0 0-5M17 15c2.4 0 4 1.6 4 4"/></svg></span><div><h2>Góc phụ huynh</h2><p class="small muted">Gợi ý có sẵn để đồng hành cùng con, không thay thế giáo viên hay chuyên gia.</p></div></div>
+        <div class="chat-log" id="parentChatLog" role="log" aria-live="polite" aria-label="Cuộc trò chuyện Góc phụ huynh"></div>
+        <div class="chat-chips" id="parentChatChips"></div>
+        <label class="sr-only" for="parentChatInput">Nhập câu hỏi của phụ huynh</label>
+        <div class="chat-send"><button class="mic-btn" id="parentMicBtn" type="button" aria-label="Nhập bằng giọng nói">Mic</button><input id="parentChatInput" maxlength="500" autocomplete="off" placeholder="Nhập câu hỏi..."><button class="btn" id="parentChatSend" type="button">Gửi</button></div>
+        <div class="row" style="margin-top:12px"><button class="btn ghost" id="parentChatClear" type="button">Xóa cuộc trò chuyện</button><button class="btn ghost" id="parentInfoBtn" type="button">Dấu hiệu cần chú ý</button></div>
+        <p class="small muted">Cuộc trò chuyện không gửi lên máy chủ và không lưu sau khi tải lại trang. Nhập giọng nói do trình duyệt xử lý; app không lưu bản ghi.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-main" class="hidden">
+    <div id="panel-mailbox" class="panel hidden">
+      <div class="card"><h2>Hòm thư Lắng nghe</h2>
+        <p class="muted">Em có thể viết điều khó nói. Đừng gửi mật khẩu, mã OTP, số tài khoản hay ảnh nhạy cảm. Nhập giọng nói do trình duyệt xử lý; app không lưu bản ghi.</p>
+        <label for="letterTopic">Chủ đề</label><select id="letterTopic"></select>
+        <label for="letterContent">Nội dung thư</label><textarea id="letterContent" rows="7" placeholder="Em cứ viết thật lòng, ngắn cũng được..."></textarea>
+        <p class="small muted" id="draftState"></p><p class="small" id="letterWarn" style="color:var(--red);font-weight:700"></p>
+        <div class="row"><button class="btn ghost" id="voiceBtn" type="button">Nói bằng giọng nói</button><button class="btn" id="sendLetterBtn" type="button">Gửi thư</button></div>
+        <div id="letterResult" aria-live="polite"></div>
+      </div>
+      <div class="card"><h2>Xem phản hồi</h2><label for="threadCode">Mã luồng của em</label><input id="threadCode" placeholder="Ví dụ LN-ABCD1234">
+      <button class="btn ghost block" id="threadBtn" type="button">Xem phản hồi</button><div id="threadResult" aria-live="polite"></div></div>
+    </div>
+
+    <div id="panel-quiz" class="panel hidden">
+      <div class="card"><h2>Ôn bài an ninh số</h2><p class="muted">Kho 11.348 câu (11.168 câu sinh mẫu + 180 câu viết tay) về an toàn mạng, quyền riêng tư, học tập, ứng xử, văn hóa và môi trường. Câu đã làm không lặp lại cho đến khi hết kho.</p>
+      <div class="row"><button class="btn" id="quizMcqBtn" type="button">5 câu trắc nghiệm</button><button class="btn green" id="quizTfBtn" type="button">4 câu Đúng/Sai</button></div>
+      <button class="btn ghost block" id="quizHandBtn" type="button" style="margin-top:10px">180 câu viết tay: an toàn mạng / riêng tư / học tập / ứng xử / văn hóa / môi trường</button>
+      <div id="quizBox"></div></div>
+    </div>
+
+    <div id="panel-game" class="panel hidden">
+      <div class="card"><h2>Trò chơi an ninh số</h2>
+      <h3>Thử thách tính giờ</h3><p class="muted">Trả lời nhanh trong 45 giây, dùng cùng kho câu hỏi.</p>
+      <button class="btn" id="gameTimedBtn" type="button">Bắt đầu thử thách</button><div id="gameBox"></div></div>
+      <div class="card"><h3>Phân vùng dữ liệu</h3><p class="muted">Chạm chọn vùng đúng cho từng thông tin.</p><div id="zoneBox"></div>
+      <button class="btn green block" id="zoneStartBtn" type="button">Chơi phân vùng dữ liệu</button></div>
+    </div>
+
+    <div id="panel-profile" class="panel hidden"><div id="profileBox"></div></div>
+
+    <div id="panel-stats" class="panel hidden"><div class="card"><h2>Thống kê</h2><div id="statsBox" aria-live="polite"></div></div></div>
+    <div id="panel-adminletters" class="panel hidden"><div class="card"><h2>Thư học sinh</h2>
+      <div class="row"><select id="filterGrade"><option value="">Mọi khối</option><option>6</option><option>7</option><option>8</option><option>9</option></select>
+      <select id="filterLevel"><option value="">Mọi mức</option><option>Khẩn cấp</option><option>Bình thường</option></select></div>
+      <select id="filterTopic"><option value="">Mọi chủ đề</option></select>
+      <select id="filterHandled" aria-label="Lọc theo trạng thái xử lý"><option value="">Mọi trạng thái</option><option value="false">Chưa xử lý</option><option value="true">Đã xử lý</option></select>
+      <select id="filterSchool" aria-label="Lọc theo trường"><option value="">Tất cả các trường</option></select>
+      <button class="btn ghost block" id="adminRefreshBtn" type="button">Tải lại thư</button><div id="adminLettersBox" aria-live="polite"></div></div></div>
+    <div id="panel-adminsos" class="panel hidden"><div class="card"><h2>SOS &amp; GPS</h2>
+      <button class="btn" id="adminSosRefreshBtn" type="button">Tải nhật ký SOS</button><div id="adminSosBox"></div></div></div>
+    <div id="panel-adminconfig" class="panel hidden"><div class="card"><h2>Cấu hình</h2><div id="adminConfigBox"></div>
+      <button class="btn green block" id="exportCsvBtn" type="button" style="margin-top:12px">Xuất CSV</button></div></div>
+  </section>
+</main>
+
+<nav class="tabs hidden" id="tabbar"></nav>
+
+<div class="modal" id="sosModal" role="dialog" aria-modal="true"><div class="box">
+  <h2 style="color:var(--red)">SOS – cần hỗ trợ khẩn cấp</h2>
+  <div id="sosStep1">
+    <p>Nếu đang nguy hiểm, hãy gọi ngay và báo người lớn tin cậy gần em. Ứng dụng không hứa có người trực 24/7.</p>
+    <div class="row"><a class="btn red" href="tel:111">Gọi 111</a><a class="btn red" href="tel:113">Gọi 113</a></div>
+    <p id="sosHotline"></p>
+    <button class="btn block" id="sosNextBtn" type="button">Tôi muốn gửi tín hiệu SOS</button>
+    <button class="btn ghost block" id="sosCloseBtn" type="button" style="margin-top:10px">Đóng</button>
+  </div>
+  <div id="sosStep2" class="hidden">
+    <p><b>Bước xác nhận:</b> chỉ gửi vị trí GPS khi em đồng ý. Em có thể gửi không kèm vị trí.</p>
+    <div id="sosSchoolFields" class="hidden">
+      <div id="sosSchoolCodeWrap"><label for="sosSchoolCode">Mã trường</label><input id="sosSchoolCode" autocomplete="off" placeholder="Nhập mã trường để gửi tín hiệu tới nhà trường"></div>
+      <div id="sosGradeWrap"><label for="sosGrade">Khối lớp</label><select id="sosGrade"><option value="">Chọn khối</option><option>6</option><option>7</option><option>8</option><option>9</option></select></div>
+      <p class="small muted">Mã trường chỉ cần để gửi nhật ký SOS tới nhà trường. Nút gọi 111/113/hotline luôn dùng được, không cần mã.</p>
+    </div>
+    <label for="sosNote">Ghi chú ngắn (không bắt buộc)</label><input id="sosNote" placeholder="Ví dụ: em đang ở cổng trường">
+    <label style="display:block;font-weight:500"><input type="checkbox" id="sosGps" style="width:auto"> Đồng ý gửi vị trí GPS của thiết bị</label>
+    <button class="btn red block" id="sosSendBtn" type="button">Xác nhận gửi SOS</button>
+    <button class="btn ghost block" id="sosBackBtn" type="button" style="margin-top:10px">Quay lại</button>
+    <p class="small" id="sosResult" aria-live="assertive"></p>
+  </div>
+</div></div>
+<div class="modal" id="crisisModal" role="dialog" aria-modal="true" aria-labelledby="crisisTitle"><div class="box" style="text-align:center">
+  <div class="crisis-icon" aria-hidden="true">!</div>
+  <h2 id="crisisTitle">Mình lo cho em</h2>
+  <p id="crisisText">Em đang trải qua điều rất khó khăn. Hãy nói ngay với người lớn em tin hoặc gọi 111.</p>
+  <a class="btn red block" href="tel:111">Gọi ngay 111 – Bảo vệ trẻ em</a>
+  <div id="crisisHotline" style="margin-top:10px"></div>
+  <button class="btn block" id="crisisLetterBtn" type="button" style="margin-top:10px">Gửi thư cho thầy cô</button>
+  <button class="btn ghost block" id="crisisSosBtn" type="button" style="margin-top:10px">Mở SOS</button>
+  <button class="btn ghost block" id="crisisCloseBtn" type="button" style="margin-top:10px">Đóng</button>
+  <p class="small muted">Ứng dụng không có người trực 24/7. Khi nguy hiểm, hãy gọi điện trực tiếp và báo người lớn gần nhất.</p>
+</div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+/* ===== CẤU HÌNH DỄ SỬA — điền thông tin thật trước khi phát hành ===== */
+const APP_VERSION = "6.0.0";
+const CONFIG = {
+  apiBase: "https://lang-nghe.toiti10x.workers.dev",                 // Ví dụ "https://lang-nghe.example.workers.dev". Rỗng = bản thử nghiệm trên thiết bị.
+  demoSchoolCode: "HRA-DEMO",  // Chỉ dùng khi apiBase rỗng. Đổi mã thật ở backend.
+  demoAdminPassword: "admin123", // Chỉ dùng khi apiBase rỗng. Không phát hành thật với mật khẩu này.
+  hotline: "",                 // Hotline trường thật, ví dụ "0269xxxxxxx".
+  webhookUrl: "",
+  notifyEmail: "",
+  googleSyncUrl: "",
+  googleSyncEnabled: false,
+  googleSyncMode: "summary",
+  googleSyncSheets: true,
+  googleSyncDrive: true,
+  googleSyncEmail: false,
+  founder: { name: "[Chưa cấu hình người sáng lập]", className: "", teacher: "", message: "Thông tin người sáng lập sẽ được nhà trường cập nhật trước khi phát hành." },
+  contact: "[Chưa cấu hình liên hệ nhà trường]",
+  processNote: "",
+  responseTime: "",
+  retentionDays: "",
+  privacyNote: ""
+};
+const TOPICS = [
+  {slug:"an-toan-mang-bat-nat",label:"An toàn mạng & Bắt nạt trực tuyến"},
+  {slug:"hoc-tap-ap-luc-thi-cu",label:"Học tập & Áp lực thi cử"},
+  {slug:"tinh-ban-ung-xu",label:"Tình bạn & Ứng xử học đường"},
+  {slug:"gia-dinh-tam-tu",label:"Gia đình & Tâm tư cá nhân"},
+  {slug:"van-hoa-bahnar-kinh",label:"Văn hóa & Gắn kết Bahnar – Kinh"},
+  {slug:"gop-y-moi-truong",label:"Góp ý môi trường học đường"}
+];
+function topicLabel(value){ const t=TOPICS.find(x=>x.slug===value||x.label===value); return t?t.label:String(value||""); }
+function topicSlug(value){ const t=TOPICS.find(x=>x.slug===value||x.label===value); return t?t.slug:String(value||""); }
+function normalizeIdentityType(value){ return value==="profile"||value==="account"?"profile":"anonymous"; }
+function normalizeReasons(value){
+  if(Array.isArray(value))return value.map(String);
+  if(typeof value==="string"&&value.trim()){ try{ const parsed=JSON.parse(value); if(Array.isArray(parsed))return parsed.map(String); }catch(e){} return [value]; }
+  return [];
+}
+function normalizeLetterRecord(record,payload){
+  const d=(record&&record.letter)||record||{};
+  const code=d.code||d.threadCode||"";
+  const topic=d.topic||(payload&&payload.topic)||"";
+  const handled=d.handled===true||d.handled===1||d.handled==="true"||d.status==="handled"||!!d.handledAt||!!d.handled_at;
+  return Object.assign({},payload||{},d,{code,threadCode:code,topic,topicLabel:d.topicLabel||topicLabel(topic),reasons:normalizeReasons(d.reasons),handled});
+}
+function normalizeConfig(raw,includeAdmin){
+  const d=(raw&&raw.config)||raw||{}; const out={};
+  ["apiBase","demoSchoolCode","demoAdminPassword","hotline","contact","schoolName"].forEach(k=>{ if(d[k]!=null&&String(d[k]).trim()!=="")out[k]=String(d[k]).trim(); });
+  const webhookUrl=d.webhookUrl!=null?d.webhookUrl:d.webhook;
+  if(webhookUrl!=null&&String(webhookUrl).trim()!=="")out.webhookUrl=String(webhookUrl).trim();
+  const notifyEmail=d.notifyEmail!=null?d.notifyEmail:d.email;
+  if(notifyEmail!=null&&String(notifyEmail).trim()!=="")out.notifyEmail=String(notifyEmail).trim();
+  if(out.contact==null&&d.contactEmail!=null&&String(d.contactEmail).trim()!=="")out.contact=String(d.contactEmail).trim();
+  if(includeAdmin){
+    if(Object.prototype.hasOwnProperty.call(d,"googleSyncUrl"))out.googleSyncUrl=d.googleSyncUrl==null?"":String(d.googleSyncUrl).trim();
+    ["googleSyncEnabled","googleSyncSheets","googleSyncDrive","googleSyncEmail"].forEach(k=>{
+      if(Object.prototype.hasOwnProperty.call(d,k))out[k]=d[k]===true||d[k]===1||d[k]==="true"||d[k]==="1";
+    });
+    if(Object.prototype.hasOwnProperty.call(d,"googleSyncMode"))out.googleSyncMode=d.googleSyncMode==="full"?"full":"summary";
+  }
+  ["processNote","responseTime","privacyNote"].forEach(k=>{ if(Object.prototype.hasOwnProperty.call(d,k))out[k]=d[k]==null?"":String(d[k]).trim(); });
+  if(Object.prototype.hasOwnProperty.call(d,"retentionDays")){
+    const n=Number(d.retentionDays); out.retentionDays=d.retentionDays===""||d.retentionDays==null||!Number.isFinite(n)||n<0?"":n;
+  }
+  if(d.founder!=null){
+    const f=typeof d.founder==="string"?{name:d.founder}:d.founder; const founder={};
+    ["name","className","teacher","message"].forEach(k=>{ if(f[k]!=null&&String(f[k]).trim()!=="")founder[k]=String(f[k]).trim(); });
+    if(Object.keys(founder).length)out.founder=founder;
+  }
+  return out;
+}
+const $ = id => document.getElementById(id);
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store = {
+  get(k,d){ try{ const v=localStorage.getItem("ln_"+k); return v==null?d:JSON.parse(v); }catch(e){ return d; } },
+  set(k,v){ try{ localStorage.setItem("ln_"+k,JSON.stringify(v)); }catch(e){} },
+  del(k){ try{ localStorage.removeItem("ln_"+k); }catch(e){} }
+};
+let localConfig = normalizeConfig(store.get("admin_config",{}),true);
+let remoteConfig = {};
+let publicConfigLoaded = false;
+let adminConfigLoaded = false;
+function cfg(){
+  const base=Object.assign({},CONFIG,localConfig,remoteConfig);
+  const hasRealFounder=[localConfig.founder,remoteConfig.founder].some(f=>f&&Object.values(f).some(v=>v&&!String(v).includes("[Chưa cấu hình")&&!String(v).includes("sẽ được nhà trường cập nhật")));
+  base.founder=Object.assign({},hasRealFounder?{name:"",className:"",teacher:"",message:""}:CONFIG.founder,localConfig.founder||{},remoteConfig.founder||{});
+  base.webhookUrl=base.webhookUrl||""; base.notifyEmail=base.notifyEmail||"";
+  base.processNote=base.processNote||""; base.responseTime=base.responseTime||"";
+  base.privacyNote=base.privacyNote||""; if(base.retentionDays==null)base.retentionDays="";
+  base.webhook=base.webhookUrl; base.email=base.notifyEmail;
+  ["googleSyncUrl","googleSyncEnabled","googleSyncMode","googleSyncSheets","googleSyncDrive","googleSyncEmail"].forEach(k=>delete base[k]);
+  return base;
+}
+function apiBase(){ return String(cfg().apiBase||"").replace(/\/$/,""); }
+function adminCfg(){
+  const base=Object.assign({},CONFIG,localConfig,remoteConfig);
+  base.googleSyncUrl=base.googleSyncUrl||"";
+  base.googleSyncEnabled=base.googleSyncEnabled===true;
+  base.googleSyncMode=base.googleSyncMode==="full"?"full":"summary";
+  base.googleSyncSheets=base.googleSyncSheets!==false;
+  base.googleSyncDrive=base.googleSyncDrive!==false;
+  base.googleSyncEmail=base.googleSyncEmail===true;
+  return base;
+}
+const SCHOOL_CODE_SESSION_KEY="ln_school_code_session";
+function getSessionSchoolCode(){ try{return sessionStorage.getItem(SCHOOL_CODE_SESSION_KEY)||"";}catch(e){return "";} }
+function setSessionSchoolCode(code){ try{ if(code)sessionStorage.setItem(SCHOOL_CODE_SESSION_KEY,String(code).trim()); else sessionStorage.removeItem(SCHOOL_CODE_SESSION_KEY); }catch(e){} }
+function clearSessionSchoolCode(){ setSessionSchoolCode(""); }
+const SCHOOL_INFO_SESSION_KEY="ln_school_info_session";
+const SCHOOLS=["Trường THCS Hra"];
+function getSchoolInfo(){
+  try{ const raw=sessionStorage.getItem(SCHOOL_INFO_SESSION_KEY); const info=raw?JSON.parse(raw):null;
+    if(!info||typeof info!=="object")return null;
+    return {school:String(info.school||"").trim().slice(0,120),className:String(info.className||"").trim().toUpperCase().slice(0,8),fullName:String(info.fullName||"").trim().slice(0,60)};
+  }catch(e){ return null; }
+}
+function setSchoolInfo(info){
+  try{ if(info&&info.school)sessionStorage.setItem(SCHOOL_INFO_SESSION_KEY,JSON.stringify(info));
+    else sessionStorage.removeItem(SCHOOL_INFO_SESSION_KEY); }catch(e){}
+}
+function clearSchoolInfo(){ setSchoolInfo(null); }
+function schoolExtra(identityType){
+  const info=getSchoolInfo()||{}; const out={schoolName:info.school||"Trường THCS Hra"};
+  if(normalizeIdentityType(identityType)==="profile"){
+    if(info.className)out.className=info.className;
+    if(info.fullName)out.fullName=info.fullName;
+  }
+  return out;
+}
+function readSchoolForm(identityType){
+  const sel=$("schoolSel"); const other=$("schoolOther");
+  const school=sel&&sel.value==="__other"?(other?other.value.trim():""):(sel?sel.value.trim():"");
+  if(!school){ toast("Hãy chọn hoặc nhập tên trường của em."); return null; }
+  if(containsSecret(school)){ toast("Tên trường không được chứa OTP/mật khẩu."); return null; }
+  const identity=normalizeIdentityType(identityType);
+  const className=($("className")?$("className").value.trim().toUpperCase():"");
+  const fullName=($("fullName")?$("fullName").value.trim():"");
+  if(identity==="profile"){
+    if(!/^[6-9][A-Z0-9]{0,7}$/.test(className)){ toast("Hãy nhập lớp hợp lệ, ví dụ 7A2."); return null; }
+    if(fullName.length<3){ toast("Hãy nhập họ và tên để dùng Tài khoản."); return null; }
+    if(containsSecret(fullName)){ toast("Họ tên không được chứa OTP/mật khẩu."); return null; }
+    return {school:school.slice(0,120),className,fullName:fullName.slice(0,60)};
+  }
+  return {school:school.slice(0,120),className:"",fullName:""};
+}
+function initSchoolForm(){
+  const sel=$("schoolSel"); if(!sel)return;
+  const configuredSchool=String(cfg().schoolName||"").trim();
+  const schools=[...new Set([configuredSchool,...SCHOOLS].filter(Boolean))];
+  sel.innerHTML=schools.map(name=>'<option value="'+esc(name)+'">'+esc(name)+'</option>').join("")+'<option value="__other">Trường khác (nhập tên)</option>';
+  const syncOther=()=>{ const isOther=sel.value==="__other";
+    $("schoolOther").classList.toggle("hidden",!isOther);
+    $("schoolOtherLabel").classList.toggle("hidden",!isOther); };
+  sel.onchange=syncOther;
+  const syncIdentity=()=>{ const checked=document.querySelector('input[name="identity"]:checked');
+    $("profileIdentityWrap").classList.toggle("hidden",!checked||checked.value!=="profile"); };
+  document.querySelectorAll('input[name="identity"]').forEach(r=>r.addEventListener("change",syncIdentity));
+  $("className").addEventListener("input",e=>{ e.target.value=e.target.value.toUpperCase();
+    const grade=(e.target.value.match(/^[6-9]/)||[])[0]; if(grade)$("grade1").value=grade; });
+  const old=getSchoolInfo();
+  if(old&&old.school){
+    if(schools.includes(old.school))sel.value=old.school;
+    else { sel.value="__other"; $("schoolOther").value=old.school; }
+    $("className").value=old.className||""; $("fullName").value=old.fullName||"";
+    if(old.fullName){ const profileRadio=document.querySelector('input[name="identity"][value="profile"]'); if(profileRadio)profileRadio.checked=true; }
+  }
+  syncOther(); syncIdentity();
+}
+let profileUnlocked = false;
+let pendingMailboxFocus = ""; // Chỉ trong lần mở trang hiện tại; reload/đổi không gian sẽ khóa lại.
+let session = store.get("session",null); // {mode:1|2|3,grade,identityType,nickname}
+if(session&&session.identityType)session.identityType=session.mode===3?"admin":normalizeIdentityType(session.identityType);
+let progress = store.get("progress",{xp:0,streak:0,lastDay:"",badges:[],seen:[],quizDone:0,gameDone:0});
+function saveProgress(){ store.set("progress",progress); }
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.style.display="block"; setTimeout(()=>t.style.display="none",3200); }
+function levelOf(xp){ return xp>=600?"Chiến binh":xp>=300?"Thám tử":xp>=120?"Học việc":"Tân binh"; }
+function addXp(n,why){ progress.xp+=n; const lv=levelOf(progress.xp);
+  const awards=[[50,"Khởi đầu an toàn"],[150,"Người bạn tin cậy"],[300,"Thám tử mạng"],[600,"Chiến binh số"]];
+  awards.forEach(a=>{ if(progress.xp>=a[0]&&!progress.badges.includes(a[1])) progress.badges.push(a[1]); });
+  saveProgress(); if(why) toast("+"+n+" XP — "+why+" · Cấp "+lv); }
+function touchStreak(){ const today=new Date().toISOString().slice(0,10); if(progress.lastDay===today) return;
+  const y=new Date(Date.now()-864e5).toISOString().slice(0,10);
+  progress.streak = progress.lastDay===y ? progress.streak+1 : 1; progress.lastDay=today; saveProgress(); }
+
+/* ===== KHO CÂU HỎI SINH MẪU: 6048 + 2240 + 1152 + 1728 = 11.168 ===== */
+const SENDERS=["một tài khoản lạ","người tự xưng nhân viên ngân hàng","người tự xưng công an","bạn học bị hack tài khoản","người tự xưng thầy cô","trang trúng thưởng","người tự xưng shipper","tài khoản bán hàng giá rẻ","người tự xưng tổng đài","bạn quen trên game","người tự xưng nhân viên nhà mạng","tài khoản dùng ảnh đại diện của người quen"];
+const CHANNELS=["tin nhắn SMS","Zalo","Messenger","Facebook","TikTok","email","cuộc gọi","nhóm lớp","game trực tuyến"];
+const REQUESTS=["bấm vào đường link lạ","gửi mã OTP","chuyển tiền gấp","gửi ảnh thẻ học sinh","đăng nhập vào trang lạ","tải ứng dụng lạ","gửi mật khẩu","quét mã QR lạ"];
+const URGENCIES=["dọa khóa tài khoản trong 10 phút","hứa tặng quà lớn","nói chỉ còn một suất","dọa báo công an","nói bạn bè đã làm rồi","hẹn hết hạn hôm nay","nói giữ bí mật với người lớn"];
+function rotateChoices(correct,wrongs,seed){ const arr=wrongs.slice(); const pos=seed%4; arr.splice(pos,0,correct); return {choices:arr,answer:pos}; }
+function genGroupA(){ const out=[]; let i=0;
+  for(const s of SENDERS)for(const ch of CHANNELS)for(const r of REQUESTS)for(const u of URGENCIES){ i++;
+    const c=rotateChoices("Dừng lại, không làm theo; chụp màn hình và báo người lớn/thầy cô tin cậy",
+      ["Làm theo ngay cho khỏi bị khóa tài khoản","Gửi một nửa thông tin để kiểm tra","Chuyển tiếp cho bạn bè cùng làm"],i);
+    out.push({id:"A"+i,group:"Lừa đảo qua tin nhắn",type:"mcq",
+      text:"Qua "+ch+", "+s+" nhắn yêu cầu em "+r+", đồng thời "+u+". Em nên làm gì trước tiên?",
+      choices:c.choices,answer:c.answer,explain:"Tin thúc ép, hứa quà hoặc dọa nạt là dấu hiệu lừa đảo. Không bấm link, không gửi OTP/mật khẩu/tiền; lưu bằng chứng và báo người lớn."}); }
+  return out; }
+function genGroupB(){ const who=["một bạn cùng lớp","một nhóm bạn","tài khoản ẩn danh","bạn lớp trên","người lạ trong game","bạn từng thân","một trang confession","bạn cùng đội bóng"];
+  const acts=["chế ảnh xúc phạm em","lan truyền tin đồn sai về em","lập nhóm nói xấu em","đe dọa đăng ảnh riêng tư","cố tình loại em khỏi nhóm học","nhắn lời lẽ miệt thị","giả danh em để nhắn cho người khác","kêu gọi mọi người tẩy chay em"];
+  const places=["nhóm Zalo lớp","Facebook","TikTok","Messenger","game trực tuyến","nhóm học tập","trang confession trường"];
+  const freq=["một lần","nhiều ngày liên tiếp","mỗi tối","khi em vừa đăng bài","sau giờ học"];
+  const out=[]; let i=0;
+  for(const w of who)for(const a of acts)for(const p of places)for(const f of freq){ i++;
+    const c=rotateChoices("Lưu bằng chứng, chặn/báo cáo tài khoản và nói với thầy cô hoặc người lớn tin cậy",
+      ["Đáp trả bằng lời lẽ nặng hơn","Xóa hết bằng chứng rồi im lặng chịu đựng","Rủ bạn bè lập nhóm trả đũa"],i);
+    out.push({id:"B"+i,group:"Bắt nạt và ứng xử trên mạng",type:"mcq",
+      text:"Trên "+p+", "+w+" "+a+" ("+f+"). Cách xử lý an toàn nhất là gì?",
+      choices:c.choices,answer:c.answer,explain:"Bắt nạt trực tuyến cần được dừng sớm: giữ bằng chứng, chặn/báo cáo, không trả đũa và tìm thầy cô/người lớn hỗ trợ."}); }
+  return out; }
+function genGroupC(){ const infos=[["sở thích âm nhạc",0],["môn học em yêu thích",0],["tên trường em học",0],["hoạt động câu lạc bộ",0],
+  ["số điện thoại cá nhân",1],["địa chỉ nhà",1],["lịch học thêm",1],["ảnh sinh hoạt lớp",1],["kết quả học tập",1],["tâm sự buồn của em",1],
+  ["mật khẩu tài khoản",2],["mã OTP",2],["ảnh thẻ căn cước",2],["số tài khoản ngân hàng",2],["vị trí nhà theo thời gian thực",2],["ảnh riêng tư nhạy cảm",2],
+  ["mã khôi phục tài khoản",2],["thông tin sức khỏe riêng",1],["số điện thoại của bố mẹ",1],["thời gian nhà không có người",2],
+  ["biệt danh trong game",0],["món ăn yêu thích",0],["kế hoạch đi chơi cuối tuần",1],["mật khẩu wifi nhà",2]];
+  const recips=["bạn thân ngoài đời","thầy cô chủ nhiệm","người lạ mới quen trên mạng","bạn trong game chưa từng gặp","anh chị em trong nhà","trang bán hàng lạ","bạn cùng lớp","người tự xưng nhân viên hỗ trợ"];
+  const chans=["nói trực tiếp","tin nhắn riêng","bình luận công khai","nhóm lớp đông người","cuộc gọi video","bài đăng công khai"];
+  const labels=["Có thể chia sẻ công khai một cách phù hợp","Chỉ chia sẻ với người tin cậy khi thật cần thiết","Tuyệt đối không chia sẻ"];
+  const out=[]; let i=0;
+  for(const inf of infos)for(const r of recips)for(const ch of chans){ i++;
+    out.push({id:"C"+i,group:"Phân vùng dữ liệu cá nhân",type:"mcq",
+      text:"Thông tin “"+inf[0]+"” khi gửi cho "+r+" qua "+ch+" thuộc vùng nào?",
+      choices:labels.slice(),answer:inf[1],
+      explain:"Phân vùng dữ liệu: công khai phù hợp / chỉ người tin cậy / tuyệt đối không chia sẻ. Mật khẩu, OTP và ảnh nhạy cảm không gửi cho bất kỳ ai."}); }
+  return out; }
+function genGroupD(){ const out=[]; let i=0;
+  for(const s of SENDERS)for(const ch of CHANNELS)for(const r of REQUESTS)for(let v=0;v<2;v++){ i++;
+    const safeAdvice=v===1;
+    out.push({id:"D"+i,group:"Đúng/Sai về xử lý tin nhắn lạ",type:"tf",
+      text:"Nhận tin qua "+ch+" từ "+s+" yêu cầu "+r+": "+(safeAdvice?"cần dừng lại, kiểm chứng qua kênh chính thức và báo người lớn.":"cứ làm theo ngay là an toàn vì họ nói rất gấp."),
+      choices:["Đúng","Sai"],answer:safeAdvice?0:1,
+      explain:safeAdvice?"Đúng. Dừng lại, kiểm chứng và báo người lớn là cách xử lý an toàn.":"Sai. Thúc ép làm ngay là dấu hiệu lừa đảo; không làm theo."}); }
+  return out; }
+let POOLS=null;
+function pools(){ if(!POOLS) POOLS={A:genGroupA(),B:genGroupB(),C:genGroupC(),D:genGroupD()}; return POOLS; }
+function generatorReport(){ const p=pools(); const all=[].concat(p.A,p.B,p.C,p.D);
+  return {A:p.A.length,B:p.B.length,C:p.C.length,D:p.D.length,total:all.length,unique:new Set(all.map(q=>q.text)).size}; }
+
+/* Câu viết tay cũ: văn hóa Bahnar–Kinh, học tập, tình bạn (36 câu) */
+const HANDWRITTEN_OLD=[
+["Văn hóa Bahnar – Kinh","Khi bạn người Bahnar giới thiệu lễ hội của buôn làng, thái độ phù hợp nhất là gì?",["Lắng nghe, hỏi điều chưa hiểu và tôn trọng phong tục","Cười đùa vì thấy lạ","So sánh hơn thua với lễ hội của mình"],0,"Tôn trọng khác biệt văn hóa giúp gắn kết Bahnar – Kinh."],
+["Văn hóa Bahnar – Kinh","Thấy bài đăng chế giễu tiếng nói của bạn dân tộc thiểu số, em nên làm gì?",["Chia sẻ cho vui","Báo cáo bài viết và động viên bạn","Bình luận hùa theo"],1,"Không hùa theo chế giễu; báo cáo và ủng hộ bạn."],
+["Văn hóa Bahnar – Kinh","Cách học vài câu chào bằng tiếng Bahnar từ bạn cùng lớp thể hiện điều gì?",["Sự tôn trọng và muốn gắn kết","Muốn khoe khoang","Không có ý nghĩa"],0,"Học ngôn ngữ của bạn là cách tôn trọng văn hóa."],
+["Văn hóa Bahnar – Kinh","Khi làm việc nhóm với bạn khác dân tộc, nên phân công thế nào?",["Chỉ giao việc dễ cho bạn","Phân công công bằng theo khả năng và lắng nghe ý kiến","Không cho bạn phát biểu"],1,"Công bằng và lắng nghe giúp nhóm đoàn kết."],
+["Văn hóa Bahnar – Kinh","Ảnh trang phục truyền thống của bạn bị đăng kèm lời chê bai. Em nên?",["Thả biểu tượng cười","Nhắn bạn biết, báo cáo bài và không chia sẻ tiếp","Tải về đăng lại"],1,"Bảo vệ bạn và không lan truyền nội dung xúc phạm."],
+["Văn hóa Bahnar – Kinh","Điều nào giúp lớp học đa văn hóa đoàn kết hơn?",["Tổ chức chia sẻ câu chuyện văn hóa của mỗi bạn","Chỉ chơi với bạn cùng dân tộc","Tránh nhắc tới văn hóa"],0,"Chia sẻ hiểu biết giúp các bạn gần nhau hơn."],
+["Văn hóa Bahnar – Kinh","Bạn mới chuyển đến chưa thạo tiếng Việt. Em nên hỗ trợ ra sao?",["Nói chậm, dùng từ dễ hiểu và rủ bạn tham gia nhóm","Trêu bạn nói sai","Bỏ mặc bạn"],0,"Kiên nhẫn hỗ trợ giúp bạn hòa nhập."],
+["Văn hóa Bahnar – Kinh","Khi chưa hiểu một phong tục của bạn, cách hỏi phù hợp là?",["Hỏi lịch sự: bạn có thể kể cho mình nghe không?","Khẳng định phong tục đó kỳ lạ","Hỏi dồn dập trước đám đông"],0,"Hỏi lịch sự thể hiện tôn trọng."],
+["Văn hóa Bahnar – Kinh","Trên mạng, thấy thông tin sai về một dân tộc, em nên?",["Kiểm chứng nguồn tin cậy và không chia sẻ tin sai","Chia sẻ ngay","Bình luận công kích"],0,"Kiểm chứng trước khi chia sẻ."],
+["Văn hóa Bahnar – Kinh","Gắn kết Bahnar – Kinh trong lớp bắt đầu từ việc nào?",["Tôn trọng, lắng nghe và giúp đỡ lẫn nhau","Thi xem văn hóa nào hơn","Chỉ giao lưu khi có lễ hội"],0,"Gắn kết bắt đầu từ ứng xử hằng ngày."],
+["Văn hóa Bahnar – Kinh","Bạn kể chuyện nhà rông của buôn. Em nên phản hồi thế nào?",["Lắng nghe và cảm ơn bạn đã chia sẻ","Ngắt lời kể chuyện của mình","Nói chuyện đó không quan trọng"],0,"Lắng nghe là tôn trọng."],
+["Văn hóa Bahnar – Kinh","Nếu lỡ nói điều làm bạn tổn thương về văn hóa, em nên?",["Xin lỗi chân thành và sửa cách nói","Giả vờ không biết","Đổ lỗi cho bạn nhạy cảm"],0,"Xin lỗi và sửa sai giúp giữ tình bạn."],
+["Học tập","Trước kỳ thi, cách ôn hiệu quả nhất là?",["Lập kế hoạch ôn từng phần, ngủ đủ giấc","Thức trắng đêm học dồn","Chỉ học bài mình thích"],0,"Kế hoạch và giấc ngủ giúp nhớ lâu."],
+["Học tập","Khi không hiểu bài, em nên làm gì trước?",["Ghi lại chỗ chưa hiểu và hỏi thầy cô/bạn","Bỏ qua luôn","Chép bài bạn cho xong"],0,"Hỏi đúng chỗ chưa hiểu giúp tiến bộ."],
+["Học tập","Áp lực thi cử khiến em mất ngủ nhiều ngày. Em nên?",["Nói với bố mẹ/thầy cô để được hỗ trợ","Giấu kín và chịu một mình","Bỏ học"],0,"Chia sẻ sớm giúp được hỗ trợ kịp thời."],
+["Học tập","Chia bài dài thành các phần nhỏ 25 phút giúp ích gì?",["Dễ tập trung và đỡ quá tải","Học chậm hơn","Không cần nghỉ"],0,"Học theo đoạn ngắn kèm nghỉ giúp tập trung."],
+["Học tập","Sau khi làm sai một câu, việc nên làm là?",["Xem lại vì sao sai và ghi cách sửa","Xóa đi không nhìn lại","Tự trách mình kém"],0,"Rút kinh nghiệm từ lỗi sai."],
+["Học tập","Điện thoại làm em mất tập trung khi học. Cách tốt là?",["Để điện thoại xa bàn học trong giờ ôn","Vừa học vừa lướt mạng","Mở thông báo liên tục"],0,"Giảm xao nhãng giúp học hiệu quả."],
+["Học tập","Nhóm học tập hiệu quả khi nào?",["Mỗi bạn chuẩn bị trước và cùng giải thích cho nhau","Một bạn làm hết, còn lại chép","Chỉ nói chuyện phiếm"],0,"Giải thích cho nhau giúp hiểu sâu."],
+["Học tập","Mục tiêu học tập tốt nên thế nào?",["Cụ thể, vừa sức và có thời hạn","Càng mơ hồ càng tốt","Không cần mục tiêu"],0,"Mục tiêu cụ thể dễ thực hiện."],
+["Học tập","Trước ngày thi, em nên chuẩn bị gì?",["Dụng cụ, giấy tờ cần thiết và ngủ sớm","Chơi game tới khuya","Học bài mới hoàn toàn"],0,"Chuẩn bị tốt giảm lo lắng."],
+["Học tập","Khi điểm chưa như mong muốn, thái độ tích cực là?",["Xem điểm là thông tin để cải thiện lần sau","Cho rằng mình không có khả năng","Giấu điểm và bỏ ôn"],0,"Điểm số không quyết định giá trị của em."],
+["Học tập","Ghi chú bằng sơ đồ tư duy giúp gì?",["Nhìn thấy mối liên hệ giữa các ý","Thay thế hoàn toàn việc học","Làm bài dài hơn"],0,"Sơ đồ giúp hệ thống kiến thức."],
+["Học tập","Nếu bài tập quá nhiều và em quá tải, em nên?",["Ưu tiên việc quan trọng và trao đổi với thầy cô","Bỏ hết không làm","Thức trắng nhiều đêm"],0,"Ưu tiên và trao đổi giúp giảm quá tải."],
+["Tình bạn","Bạn thân buồn và im lặng nhiều ngày. Em nên?",["Hỏi thăm nhẹ nhàng và lắng nghe","Ép bạn kể ngay","Kể cho cả lớp nghe"],0,"Lắng nghe không ép buộc."],
+["Tình bạn","Bạn rủ em nói xấu một bạn khác trên mạng. Em nên?",["Từ chối và không tham gia","Tham gia cho vui","Chụp màn hình lan truyền"],0,"Không tham gia bắt nạt."],
+["Tình bạn","Hiểu lầm với bạn, cách giải quyết tốt là?",["Nói chuyện bình tĩnh, lắng nghe hai phía","Đăng bài bóng gió","Rủ bạn khác tẩy chay"],0,"Đối thoại bình tĩnh giải quyết hiểu lầm."],
+["Tình bạn","Bạn nhờ giữ bí mật về việc bạn bị đe dọa. Em nên?",["Khuyên bạn báo người lớn và cùng bạn tìm hỗ trợ","Giữ kín tuyệt đối dù nguy hiểm","Kể cho bạn khác nghe chơi"],0,"An toàn quan trọng hơn giữ bí mật nguy hiểm."],
+["Tình bạn","Khi bạn đạt thành tích tốt, em nên?",["Chúc mừng chân thành","Ghen tị và nói xấu","Giả vờ không biết"],0,"Chia vui giúp tình bạn bền."],
+["Tình bạn","Bạn mới vào lớp chưa có bạn. Em nên?",["Chủ động chào và rủ bạn tham gia hoạt động","Chờ bạn tự bắt chuyện","Trêu bạn là người mới"],0,"Chủ động chào đón bạn mới."],
+["Tình bạn","Mượn đồ của bạn, em cần nhớ điều gì?",["Xin phép, giữ gìn và trả đúng hẹn","Cứ lấy dùng không cần hỏi","Làm hỏng rồi giấu"],0,"Tôn trọng đồ của bạn."],
+["Tình bạn","Bạn gửi ảnh riêng tư của người khác cho em xem. Em nên?",["Không xem tiếp, không chuyển tiếp và nhắc bạn xóa","Chuyển cho bạn khác","Lưu lại để trêu"],0,"Không lan truyền ảnh riêng tư."],
+["Tình bạn","Lời xin lỗi chân thành gồm điều gì?",["Nhận lỗi, nói rõ sẽ sửa và thực hiện","Xin lỗi cho xong chuyện","Đổ lỗi hoàn cảnh"],0,"Xin lỗi kèm hành động sửa sai."],
+["Tình bạn","Khi bạn bị cả nhóm trêu chọc, em nên?",["Đứng về phía bạn và báo thầy cô nếu cần","Im lặng cười theo","Quay video đăng mạng"],0,"Bảo vệ bạn trước bắt nạt."],
+["Tình bạn","Tình bạn tốt trên mạng cần điều gì?",["Tôn trọng riêng tư và không ép gửi ảnh/mật khẩu","Chia sẻ mật khẩu cho nhau","Kiểm soát mọi tin nhắn của bạn"],0,"Tôn trọng riêng tư là nền tảng tin cậy."],
+["Tình bạn","Bạn giận em vì một tin nhắn hiểu nhầm. Em nên?",["Giải thích rõ và hỏi bạn cảm thấy thế nào","Chặn bạn ngay","Nhắn lời nặng hơn"],0,"Giải thích và lắng nghe giúp hòa giải."]
+].map((r,i)=>({id:"H"+(i+1),group:r[0],type:"mcq",text:r[1],choices:r[2],answer:r[3],explain:r[4]}));
+/* Câu viết tay mới v4: 144 câu, 6 nhóm x 24 câu tình huống thực tế */
+const HANDWRITTEN_NEW=[["An toàn mạng nâng cao","Vì sao không nên dùng cùng một mật khẩu cho nhiều tài khoản?",["Một tài khoản bị lộ có thể kéo theo nhiều tài khoản khác","Dùng chung giúp máy chạy nhanh hơn","Mật khẩu giống nhau luôn mạnh hơn"],0,"Kẻ xấu thường thử mật khẩu đã lộ ở các dịch vụ khác."],["An toàn mạng nâng cao","Em tạo mật khẩu cho tài khoản học tập. Lựa chọn nào khó đoán hơn?",["Ngày sinh của em","Một cụm dài gồm nhiều từ và ký tự khác nhau","12345678"],1,"Cụm dài, riêng biệt và không chứa thông tin dễ đoán sẽ an toàn hơn."],["An toàn mạng nâng cao","Ứng dụng đề xuất bật xác thực hai lớp (2FA). Vì sao em nên bật?",["Làm tài khoản không bao giờ bị tấn công","Thay thế hoàn toàn việc giữ bí mật mật khẩu","Thêm một bước kiểm tra ngoài mật khẩu"],2,"2FA giảm rủi ro khi mật khẩu bị lộ, nhưng vẫn cần bảo vệ mã xác thực."],["An toàn mạng nâng cao","Ai đó xin mã OTP để 'xác minh giúp em'. Em nên làm gì?",["Không gửi mã và báo người lớn nếu thấy đáng ngờ","Gửi nhanh trước khi mã hết hạn","Gửi một nửa mã"],0,"OTP là chìa khóa đăng nhập, không chia sẻ cho bất kỳ ai."],["An toàn mạng nâng cao","Dấu hiệu nào cho thấy một trang đăng nhập có thể là giả mạo?",["Trang có màu sắc đẹp","Tên miền sai lệch nhỏ so với trang chính thức","Trang tải nhanh"],1,"Hãy kiểm tra kỹ tên miền và vào từ ứng dụng/trang chính thức."],["An toàn mạng nâng cao","Email lạ đính kèm tệp và giục mở ngay. Cách an toàn là gì?",["Mở thử để xem nội dung","Chuyển tiếp cho bạn kiểm tra","Không mở, kiểm chứng người gửi qua kênh khác"],2,"Tệp đính kèm lạ có thể chứa mã độc."],["An toàn mạng nâng cao","Trước khi quét mã QR thanh toán, em cần kiểm tra điều gì?",["Tên người nhận và số tiền hiển thị","Chỉ cần mã QR có màu đẹp","Quét càng nhanh càng tốt"],0,"Kiểm tra người nhận/số tiền giúp tránh chuyển nhầm hoặc bị lừa."],["An toàn mạng nâng cao","Mã QR dán chồng lên mã QR gốc ở nơi công cộng có thể gây nguy cơ gì?",["Làm điện thoại hết pin ngay","Dẫn tới trang hoặc tài khoản của kẻ lừa đảo","Không có nguy cơ nào"],1,"Mã QR bị thay thế là thủ đoạn lừa đảo cần cảnh giác."],["An toàn mạng nâng cao","Một đoạn ghi âm giọng người thân xin tiền gấp nhưng số lạ. Em nên làm gì?",["Chuyển tiền vì đúng giọng","Nhắn hỏi mã OTP","Gọi lại số quen thuộc để xác minh trực tiếp"],2,"Giọng nói có thể bị giả bằng AI; cần xác minh qua kênh quen thuộc."],["An toàn mạng nâng cao","Ảnh/video gây sốc lan truyền trên mạng chưa rõ nguồn. Em nên xử lý thế nào?",["Kiểm chứng từ nguồn đáng tin trước khi tin hoặc chia sẻ","Chia sẻ ngay để cảnh báo mọi người","Bình luận khẳng định là thật"],0,"Nội dung AI/deepfake có thể trông rất thật nhưng vẫn sai."],["An toàn mạng nâng cao","Tải ứng dụng từ đâu thường an toàn hơn?",["Link rút gọn trong bình luận lạ","Kho ứng dụng chính thức và nhà phát hành rõ ràng","Tệp gửi qua nhóm chat không rõ nguồn"],1,"Nguồn chính thức giúp giảm nguy cơ ứng dụng độc hại."],["An toàn mạng nâng cao","Ứng dụng đèn pin xin quyền truy cập danh bạ và vị trí. Em nên làm gì?",["Cấp mọi quyền cho tiện","Cấp quyền rồi quên đi","Từ chối quyền không cần thiết hoặc không cài ứng dụng"],2,"Chỉ cấp quyền thật sự cần cho chức năng của ứng dụng."],["An toàn mạng nâng cao","Điện thoại báo có bản cập nhật bảo mật. Em nên làm gì khi có mạng và pin đủ?",["Cài bản cập nhật bảo mật từ nguồn chính thức","Xóa mọi dữ liệu cá nhân","Làm mật khẩu tự mạnh hơn"],0,"Bản cập nhật thường sửa lỗi bảo mật quan trọng."],["An toàn mạng nâng cao","Khi dùng Wi-Fi công cộng, việc nào nên tránh?",["Đọc tin tức công khai","Đăng nhập tài khoản quan trọng hoặc giao dịch tiền","Xem thời khóa biểu"],1,"Mạng công cộng khó kiểm soát, không phù hợp cho việc nhạy cảm."],["An toàn mạng nâng cao","Điện thoại chứa bài thuyết trình quan trọng nhưng chưa sao lưu. Em nên làm gì trước khi máy có sự cố?",["Không cần mật khẩu nữa","Làm dữ liệu tự công khai","Sao lưu bài thuyết trình sang nơi an toàn khác"],2,"Sao lưu định kỳ giúp tránh mất bài học và ảnh quan trọng."],["An toàn mạng nâng cao","Khi chia sẻ tệp qua liên kết đám mây, lựa chọn an toàn hơn là gì?",["Giới hạn người xem và quyền chỉnh sửa khi cần","Mở cho bất kỳ ai có liên kết chỉnh sửa","Đăng liên kết công khai"],0,"Quyền truy cập càng hẹp càng giảm nguy cơ lộ dữ liệu."],["An toàn mạng nâng cao","Game yêu cầu mua vật phẩm bằng thẻ cào gửi qua tin nhắn riêng. Em nên làm gì?",["Mua ngay để không mất ưu đãi","Dừng lại, hỏi người lớn và chỉ mua qua kênh chính thức","Gửi mã thẻ rồi chờ xác nhận"],1,"Yêu cầu thanh toán ngoài kênh chính thức thường là lừa đảo."],["An toàn mạng nâng cao","Trang bán hàng hứa giảm giá cực sâu nhưng chỉ nhận chuyển khoản trước. Em nên nghĩ gì?",["Giá rẻ nên phải mua ngay","Chuyển một nửa để giữ hàng","Đây là dấu hiệu rủi ro, cần kiểm chứng và hỏi người lớn"],2,"Giá bất thường và ép trả trước là dấu hiệu cảnh báo."],["An toàn mạng nâng cao","Để khôi phục tài khoản an toàn, em nên chuẩn bị điều gì?",["Email/số điện thoại khôi phục thuộc về em và được bảo vệ tốt","Dùng email của người lạ","Không cần thông tin khôi phục"],0,"Thông tin khôi phục đúng giúp lấy lại tài khoản khi quên mật khẩu."],["An toàn mạng nâng cao","Tiện ích mở rộng trình duyệt lạ xin đọc mọi trang web. Em nên làm gì?",["Cài vì có nhiều biểu tượng đẹp","Không cài nếu không rõ nhà phát hành và nhu cầu","Cấp quyền vĩnh viễn"],1,"Tiện ích có quyền rộng có thể xem dữ liệu duyệt web."],["An toàn mạng nâng cao","Cửa sổ bật lên báo máy nhiễm virus và yêu cầu gọi số lạ. Em nên làm gì?",["Gọi ngay để được sửa máy","Tải phần mềm trong cửa sổ bật lên","Đóng trang, không gọi số đó và nhờ người lớn kiểm tra"],2,"Thông báo virus giả thường dùng để lừa cài phần mềm hoặc lấy tiền."],["An toàn mạng nâng cao","Khi đăng nhập trên máy dùng chung, việc quan trọng sau khi dùng là gì?",["Đăng xuất và không lưu mật khẩu","Để nguyên tài khoản cho người sau","Lưu mật khẩu cho tiện"],0,"Đăng xuất giúp người dùng sau không vào được tài khoản của em."],["An toàn mạng nâng cao","Tin nhắn báo trúng thưởng yêu cầu đóng phí nhận quà. Đây thường là gì?",["Cơ hội chắc chắn nhận quà","Dấu hiệu lừa đảo cần kiểm chứng, không đóng phí","Chỉ cần đóng phí nhỏ là an toàn"],1,"Giải thưởng thật không thường yêu cầu đóng phí qua tin nhắn lạ."],["An toàn mạng nâng cao","Nếu nghi tài khoản bị xâm nhập, bước đầu tiên hợp lý là gì?",["Đăng bài hỏi mọi người mật khẩu mới","Chờ vài ngày xem sao","Đổi mật khẩu từ thiết bị an toàn và bật 2FA"],2,"Đổi mật khẩu, bật 2FA và kiểm tra phiên đăng nhập giúp giành lại quyền kiểm soát."],["Quyền riêng tư và dấu chân số","Đăng ảnh kèm vị trí nhà theo thời gian thực có rủi ro gì?",["Người lạ biết em đang ở đâu và nhà có thể vắng người","Ảnh sẽ đẹp hơn","Không ai xem được vị trí"],0,"Vị trí trực tiếp là thông tin nhạy cảm cần giữ kín."],["Quyền riêng tư và dấu chân số","Trước khi đăng ảnh có mặt bạn bè, em nên làm gì?",["Đăng trước rồi hỏi sau","Hỏi ý kiến và tôn trọng nếu bạn không đồng ý","Gắn thẻ tất cả cho vui"],1,"Ảnh của người khác cần sự đồng ý của họ."],["Quyền riêng tư và dấu chân số","Trang web hiện hộp hỏi cookie. Điều nào đúng về cookie?",["Luôn làm hỏng máy tính","Tự đổi mật khẩu của em","Ghi nhớ đăng nhập và theo dõi hoạt động duyệt web"],2,"Cookie hữu ích nhưng cũng có thể dùng để theo dõi."],["Quyền riêng tư và dấu chân số","Bạn nói bật ẩn danh là không ai biết mình xem gì. Nhận định đúng là gì?",["Trình duyệt hạn chế lưu lịch sử trên máy, nhưng không làm em vô hình trên mạng","Không ai có thể biết em truy cập gì","Mọi trang đều an toàn"],0,"Ẩn danh không thay thế các biện pháp an toàn khác."],["Quyền riêng tư và dấu chân số","Xóa một bài đăng có chắc chắn xóa mọi bản sao không?",["Chắc chắn biến mất hoàn toàn","Không, người khác có thể đã chụp màn hình hoặc tải xuống","Chỉ cần xóa là không ai nhớ"],1,"Hãy suy nghĩ trước khi đăng vì nội dung có thể bị sao chép."],["Quyền riêng tư và dấu chân số","Thông tin nào khi kết hợp lại có thể giúp người lạ nhận diện em dễ hơn?",["Màu yêu thích","Tên một bài hát","Trường học, lớp, lịch sinh hoạt và ảnh đồng phục"],2,"Nhiều chi tiết nhỏ kết hợp có thể lộ danh tính và thói quen."],["Quyền riêng tư và dấu chân số","Khi dùng chatbot AI, em không nên nhập điều gì?",["Mật khẩu, OTP, địa chỉ nhà hoặc dữ liệu nhạy cảm","Câu hỏi bài học chung","Yêu cầu tóm tắt một đoạn văn công khai"],0,"Không đưa dữ liệu nhạy cảm vào công cụ AI."],["Quyền riêng tư và dấu chân số","Ghi âm hoặc quay video người khác để đăng mạng cần điều gì?",["Chỉ cần máy quay tốt","Sự đồng ý rõ ràng của người được ghi hình/ghi âm","Đăng trước, xin phép sau"],1,"Tôn trọng quyền riêng tư và sự đồng ý của người khác."],["Quyền riêng tư và dấu chân số","Ứng dụng xin quyền danh bạ nhưng không cần liên lạc. Em nên làm gì?",["Cấp quyền để ứng dụng vui hơn","Gửi danh bạ cho bạn bè","Từ chối quyền danh bạ"],2,"Danh bạ chứa thông tin của nhiều người, cần bảo vệ."],["Quyền riêng tư và dấu chân số","Đặt tài khoản ở chế độ riêng tư giúp ích thế nào?",["Giới hạn người lạ xem bài đăng và thông tin của em","Xóa mọi rủi ro trên mạng","Làm mật khẩu không cần thiết"],0,"Chế độ riêng tư giảm tiếp xúc không mong muốn."],["Quyền riêng tư và dấu chân số","Người lạ theo dõi tài khoản và nhắn tin riêng liên tục. Em nên làm gì?",["Kết bạn để xem họ muốn gì","Không trả lời thông tin cá nhân, chặn/báo cáo và nói với người lớn","Gửi lịch học của em"],1,"Tiếp xúc dai dẳng từ người lạ cần được chặn và báo cáo."],["Quyền riêng tư và dấu chân số","Khi một dịch vụ báo rò rỉ dữ liệu, em nên làm gì?",["Dùng tiếp mật khẩu cũ ở mọi nơi","Gửi mật khẩu cho dịch vụ kiểm tra","Đổi mật khẩu liên quan và bật 2FA nếu có"],2,"Đổi mật khẩu giúp giảm nguy cơ bị dùng lại thông tin đã lộ."],["Quyền riêng tư và dấu chân số","Trước khi cài ứng dụng học tập mới, đọc quyền riêng tư giúp em kiểm tra điều gì?",["Dữ liệu nào được thu thập và dùng vào việc gì","Ứng dụng chắc chắn an toàn tuyệt đối","Mật khẩu của em là gì"],0,"Hiểu cách dữ liệu được dùng giúp lựa chọn sáng suốt."],["Quyền riêng tư và dấu chân số","Mở khóa bằng khuôn mặt/vân tay cần lưu ý gì?",["Không cần mã khóa nữa","Vẫn giữ mã khóa máy mạnh và không chia sẻ mã","Ai cũng nên biết mã dự phòng"],1,"Sinh trắc học tiện lợi nhưng mã dự phòng vẫn rất quan trọng."],["Quyền riêng tư và dấu chân số","Sau khi dùng tài khoản trên máy của bạn, em nên làm gì?",["Để bạn dùng tiếp tài khoản của em","Lưu mật khẩu trên máy bạn","Đăng xuất hoàn toàn"],2,"Đăng xuất bảo vệ tài khoản và dữ liệu cá nhân."],["Quyền riêng tư và dấu chân số","Ảnh chụp thẻ học sinh đăng công khai có thể lộ điều gì?",["Họ tên, trường, lớp và mã số của em","Chỉ lộ màu thẻ","Không lộ thông tin nào"],0,"Thẻ học sinh chứa nhiều thông tin định danh."],["Quyền riêng tư và dấu chân số","Chia sẻ lịch trình đi chơi chi tiết công khai có rủi ro gì?",["Bạn bè sẽ vui hơn","Người lạ biết khi nào em và gia đình vắng nhà","Không có rủi ro"],1,"Lịch trình chi tiết nên chỉ chia sẻ với người tin cậy."],["Quyền riêng tư và dấu chân số","Khi bạn nhờ đăng hộ ảnh riêng tư của bạn ấy, em nên làm gì?",["Đăng giúp vì bạn nhờ","Chuyển ảnh cho nhóm khác","Từ chối đăng và khuyên bạn suy nghĩ, tìm người lớn nếu bị ép"],2,"Ảnh riêng tư có thể bị lan truyền ngoài kiểm soát."],["Quyền riêng tư và dấu chân số","Thông tin sức khỏe cá nhân nên được chia sẻ thế nào?",["Chỉ với người cần biết và đáng tin cậy","Đăng công khai để mọi người cùng biết","Gửi cho người lạ tư vấn"],0,"Thông tin sức khỏe là dữ liệu riêng tư nhạy cảm."],["Quyền riêng tư và dấu chân số","Tên người dùng chứa ngày sinh và số điện thoại có vấn đề gì?",["Giúp tài khoản an toàn hơn","Dễ lộ thông tin cá nhân và bị đoán mật khẩu","Không ai chú ý"],1,"Tên người dùng không nên chứa dữ liệu cá nhân dễ đoán."],["Quyền riêng tư và dấu chân số","Khi tham gia khảo sát trực tuyến lạ, em nên tránh cung cấp gì?",["Ý kiến chung về môn học","Sở thích đọc sách","Địa chỉ nhà, số điện thoại và thông tin tài khoản"],2,"Khảo sát lạ có thể thu thập dữ liệu để lừa đảo."],["Quyền riêng tư và dấu chân số","Em đăng ảnh, bình luận và thả thích trên mạng. Những dấu vết đó được gọi là gì?",["Dấu vết thông tin em để lại khi hoạt động trên mạng","Dấu giày trên sân trường","Một loại mật khẩu"],0,"Bài đăng, bình luận và lượt thích đều tạo dấu chân số."],["Quyền riêng tư và dấu chân số","Trước khi bấm 'Chấp nhận tất cả' cookie, em nên cân nhắc điều gì?",["Cookie luôn bắt buộc để học bài","Trang có thể theo dõi hoạt động của em cho quảng cáo","Chấp nhận giúp mật khẩu mạnh hơn"],1,"Nếu có lựa chọn, hãy hạn chế cookie không cần thiết."],["Quyền riêng tư và dấu chân số","Nếu lỡ gửi thông tin riêng tư cho người không tin cậy, em nên làm gì?",["Giấu kín vì xấu hổ","Gửi thêm thông tin để giải thích","Nói với người lớn/thầy cô sớm để được hỗ trợ xử lý"],2,"Báo sớm giúp hạn chế hậu quả và được bảo vệ."],["Học tập và sức khỏe tinh thần","Ôn lại bài sau một ngày, một tuần giúp ích gì?",["Củng cố trí nhớ lâu hơn so với học dồn một lần","Làm em quên nhanh hơn","Không cần hiểu bài"],0,"Ôn giãn cách giúp ghi nhớ bền hơn."],["Học tập và sức khỏe tinh thần","Tự kiểm tra bằng câu hỏi thay vì chỉ đọc lại có lợi gì?",["Luôn làm điểm thấp hơn","Giúp phát hiện phần chưa hiểu và nhớ chủ động hơn","Không cần sách vở"],1,"Tự truy hồi kiến thức là cách học hiệu quả."],["Học tập và sức khỏe tinh thần","Kế hoạch học tập tốt nên có đặc điểm nào?",["Học liên tục không nghỉ","Chỉ ghi việc khó nhất","Mục tiêu rõ, thời gian vừa sức và có lúc nghỉ"],2,"Kế hoạch vừa sức dễ duy trì hơn."],["Học tập và sức khỏe tinh thần","Tối trước ngày kiểm tra, lựa chọn nào giúp em tỉnh táo hơn vào sáng hôm sau?",["Ngủ đủ giấc và đi ngủ sớm","Không ảnh hưởng việc học","Thay thế hoàn toàn ôn bài"],0,"Giấc ngủ hỗ trợ học tập và sức khỏe."],["Học tập và sức khỏe tinh thần","Sau nhiều giờ ngồi học, em uể oải. Hoạt động nào hợp lý để cơ thể thoải mái hơn?",["Làm mất hết thời gian học","Đứng dậy vận động nhẹ và thư giãn vài phút","Thay thế giấc ngủ"],1,"Vận động vừa sức tốt cho sức khỏe thể chất và tinh thần."],["Học tập và sức khỏe tinh thần","Khi học lâu và mỏi mắt, em nên làm gì?",["Cố nhìn màn hình liên tục","Tăng độ sáng tối đa","Nghỉ ngắn, nhìn xa và thư giãn mắt"],2,"Nghỉ mắt định kỳ giúp giảm mỏi."],["Học tập và sức khỏe tinh thần","Khi cảm thấy căng thẳng trước bài kiểm tra, cách nào có thể giúp em bình tĩnh hơn?",["Hít thở chậm, chuẩn bị dụng cụ và ôn phần trọng tâm","Tự trách mình liên tục","Bỏ qua mọi chuẩn bị"],0,"Chuẩn bị và thư giãn giúp giảm căng thẳng."],["Học tập và sức khỏe tinh thần","Nếu buồn bã, lo lắng kéo dài và ảnh hưởng học tập, em nên làm gì?",["Giấu kín và tự chịu đựng","Chia sẻ với người lớn tin cậy hoặc thầy cô để được hỗ trợ","Chỉ tìm lời khuyên từ người lạ trên mạng"],1,"Tìm hỗ trợ sớm là việc quan trọng và đáng làm."],["Học tập và sức khỏe tinh thần","So sánh bản thân liên tục với bạn điểm cao có thể gây điều gì?",["Luôn giúp học tốt hơn","Không ảnh hưởng cảm xúc","Tăng áp lực và làm em nản lòng"],2,"Hãy tập trung vào tiến bộ của chính mình."],["Học tập và sức khỏe tinh thần","Muốn mọi bài đều hoàn hảo tuyệt đối có thể khiến em thế nào?",["Căng thẳng, trì hoãn vì sợ sai","Không bao giờ mắc lỗi","Học nhanh hơn mọi người"],0,"Sai lầm là một phần của học tập."],["Học tập và sức khỏe tinh thần","Bài tập dài nên được xử lý thế nào để đỡ quá tải?",["Chờ đến phút cuối làm tất cả","Chia thành bước nhỏ và làm từng bước","Bỏ qua phần khó mãi mãi"],1,"Chia nhỏ giúp bắt đầu dễ hơn."],["Học tập và sức khỏe tinh thần","Khi chưa hiểu bài sau khi tự xem lại, em nên làm gì?",["Chép đáp án không cần hiểu","Giấu việc chưa hiểu","Hỏi thầy cô hoặc bạn bằng câu hỏi cụ thể"],2,"Câu hỏi cụ thể giúp được giải thích đúng chỗ."],["Học tập và sức khỏe tinh thần","Uống đủ nước và ăn uống điều độ hỗ trợ học tập thế nào?",["Giúp cơ thể tỉnh táo và duy trì năng lượng","Thay thế việc ngủ","Làm bài tập tự hoàn thành"],0,"Sức khỏe cơ bản hỗ trợ khả năng tập trung."],["Học tập và sức khỏe tinh thần","Trước kỳ thi, ôn phần nào thường hiệu quả hơn?",["Chỉ đọc bài hoàn toàn mới","Phần trọng tâm, lỗi hay sai và dạng bài đã học","Học thuộc mọi thứ trong một đêm"],1,"Ôn có trọng tâm giúp dùng thời gian tốt hơn."],["Học tập và sức khỏe tinh thần","Ghi lại lỗi sai sau mỗi bài kiểm tra giúp gì?",["Làm em tự ti hơn","Không có tác dụng","Nhận ra mẫu lỗi và tránh lặp lại"],2,"Nhật ký lỗi sai biến sai lầm thành bài học."],["Học tập và sức khỏe tinh thần","Để điện thoại ngoài tầm tay khi ôn bài giúp gì?",["Giảm cám dỗ kiểm tra thông báo","Làm mất liên lạc khẩn cấp trong mọi trường hợp","Khiến bài học khó hơn"],0,"Giảm xao nhãng giúp tập trung sâu hơn."],["Học tập và sức khỏe tinh thần","Ngày nghỉ hợp lý trong lịch học có vai trò gì?",["Làm em quên hết kiến thức","Phục hồi năng lượng và duy trì động lực","Không cần thiết"],1,"Nghỉ ngơi là một phần của học bền vững."],["Học tập và sức khỏe tinh thần","Khi bạn có dấu hiệu rất buồn và nói không muốn sống, em nên làm gì?",["Giữ bí mật tuyệt đối","Trêu bạn cho vui lên","Báo ngay người lớn/thầy cô và ở bên bạn nếu an toàn"],2,"Đây là tình huống cần người lớn hỗ trợ ngay."],["Học tập và sức khỏe tinh thần","Tự nói với bản thân thế nào khi gặp bài khó?",["'Mình chưa làm được, mình sẽ thử từng bước'","'Mình kém nên bỏ cuộc'","'Không ai giúp được mình'"],0,"Tư duy phát triển giúp kiên trì hơn."],["Học tập và sức khỏe tinh thần","Thói quen học cố định mỗi ngày giúp ích gì?",["Làm việc học nhàm chán vô ích","Giảm trì hoãn và tạo nhịp học ổn định","Thay thế mục tiêu"],1,"Thói quen nhỏ đều đặn tạo tiến bộ lớn."],["Học tập và sức khỏe tinh thần","Môi trường học tập tốt thường có đặc điểm nào?",["Ồn ào và nhiều thông báo","Nằm học khi rất buồn ngủ","Đủ sáng, gọn gàng và ít xao nhãng"],2,"Môi trường phù hợp hỗ trợ tập trung."],["Học tập và sức khỏe tinh thần","Khi áp lực từ kỳ vọng gia đình quá lớn, em có thể làm gì?",["Trao đổi bình tĩnh về khó khăn và nhờ thầy cô hỗ trợ nếu cần","Giấu mọi cảm xúc","Bỏ học để phản đối"],0,"Trao đổi tôn trọng giúp gia đình hiểu em hơn."],["Học tập và sức khỏe tinh thần","Tham gia câu lạc bộ hoặc hoạt động yêu thích có thể giúp gì?",["Luôn làm điểm giảm","Kết bạn, rèn kỹ năng và cân bằng học tập","Không có lợi ích"],1,"Hoạt động lành mạnh hỗ trợ phát triển toàn diện."],["Học tập và sức khỏe tinh thần","Nếu mệt mỏi kéo dài, khó ngủ và học sa sút, em nên làm gì?",["Tự chẩn đoán bệnh trên mạng","Uống thuốc theo lời người lạ","Nói với gia đình/thầy cô để được kiểm tra và hỗ trợ phù hợp"],2,"Cần người lớn và chuyên gia phù hợp hỗ trợ, không tự chẩn đoán."],["Tình bạn, gia đình và ứng xử","Bạn nói không muốn bị ôm/chụp ảnh chung. Em nên làm gì?",["Tôn trọng lời từ chối ngay","Ép bạn vì chỉ là đùa vui","Chụp lén rồi xóa sau"],0,"Đồng thuận nghĩa là tôn trọng khi bạn nói không."],["Tình bạn, gia đình và ứng xử","Bạn thân đòi đọc tin nhắn riêng của em để chứng minh tin tưởng. Em nên đáp thế nào?",["Đưa điện thoại cho bạn xem hết","Từ chối lịch sự và giải thích ai cũng cần riêng tư","Đọc trộm tin nhắn của bạn để đáp lại"],1,"Tin tưởng không có nghĩa là bỏ qua ranh giới riêng tư."],["Tình bạn, gia đình và ứng xử","Hai bạn tranh nhau một chỗ ngồi và bắt đầu lớn tiếng. Bước đầu tiên nên là gì?",["Đẩy bạn ra khỏi chỗ","Kêu gọi cả lớp đứng về phía mình","Bình tĩnh nói nhu cầu của mình và lắng nghe bạn"],2,"Nói rõ nhu cầu và lắng nghe giúp giải quyết xung đột."],["Tình bạn, gia đình và ứng xử","Em lỡ làm hỏng đồ của bạn. Lời xin lỗi tốt nhất kèm hành động nào?",["Nhận lỗi, hỏi cách sửa/bồi thường phù hợp và thực hiện","Nói 'xin lỗi' rồi tránh mặt","Đổ lỗi cho người khác"],0,"Xin lỗi chân thành đi kèm sửa sai."],["Tình bạn, gia đình và ứng xử","Thấy một bạn bị nhóm khác vây quanh trêu chọc, em có thể làm gì an toàn?",["Quay video đăng mạng","Đứng cạnh bạn, rủ bạn rời đi và báo thầy cô nếu cần","Cười theo để không bị chú ý"],1,"Người chứng kiến có thể bảo vệ bạn bằng hành động an toàn."],["Tình bạn, gia đình và ứng xử","Bạn kể bị người lạ nhắn tin đe dọa nhưng dặn đừng nói ai. Em nên làm gì?",["Giữ bí mật tuyệt đối","Nhắn lại thách thức người lạ","Khuyên bạn báo người lớn và cùng bạn tìm thầy cô hỗ trợ"],2,"An toàn của bạn quan trọng hơn bí mật nguy hiểm."],["Tình bạn, gia đình và ứng xử","Bố mẹ và em bất đồng về giờ dùng điện thoại. Cách trao đổi hiệu quả là gì?",["Nói rõ lý do, lắng nghe lo lắng của bố mẹ và đề xuất thỏa thuận","Giấu điện thoại dùng lén","Cãi lớn rồi bỏ đi"],0,"Thỏa thuận rõ ràng giúp giảm xung đột gia đình."],["Tình bạn, gia đình và ứng xử","Em muốn vào phòng anh/chị lấy đồ khi anh/chị vắng nhà. Em nên làm gì?",["Tự vào vì là người nhà","Hỏi phép trước hoặc chờ anh/chị về","Lục đồ rồi để lại như cũ"],1,"Người trong gia đình cũng cần tôn trọng riêng tư."],["Tình bạn, gia đình và ứng xử","Nhóm bạn rủ trốn tiết đi chơi game. Em không muốn đi. Câu trả lời phù hợp là gì?",["Đi theo dù rất lo","Báo tin đồn xấu về nhóm bạn","Từ chối rõ ràng và đề xuất chơi vào lúc khác"],2,"Từ chối áp lực bạn bè là kỹ năng bảo vệ bản thân."],["Tình bạn, gia đình và ứng xử","Một bạn thường bị loại khỏi trò chơi vì nói chậm. Em có thể làm gì?",["Rủ bạn tham gia và nhắc nhóm chờ bạn nói hết","Giả vờ không thấy","Trêu bạn để nhóm cười"],0,"Bao dung giúp mọi bạn được tham gia."],["Tình bạn, gia đình và ứng xử","Nghe tin đồn chưa kiểm chứng về bạn cùng lớp, em nên làm gì?",["Kể lại cho nhóm khác","Không lan truyền và kiểm chứng từ người liên quan","Thêm chi tiết cho hấp dẫn"],1,"Tin đồn có thể làm tổn thương người khác."],["Tình bạn, gia đình và ứng xử","Mượn sách của bạn nhưng chưa đọc xong đến hẹn trả. Em nên làm gì?",["Giữ luôn không nói","Cho người khác mượn tiếp","Báo trước, xin gia hạn và giữ sách cẩn thận"],2,"Tôn trọng lời hẹn và tài sản của bạn."],["Tình bạn, gia đình và ứng xử","Trong nhóm chat lớp, một bạn gửi ảnh chế giễu bạn khác. Em nên phản ứng thế nào?",["Không thả cười, nhắc dừng và báo thầy cô nếu tiếp diễn","Chuyển ảnh sang nhóm khác","Chế thêm ảnh nữa"],0,"Không hùa theo giúp dừng bắt nạt."],["Tình bạn, gia đình và ứng xử","Người quen trên mạng xin ảnh riêng tư và hứa giữ bí mật. Em nên làm gì?",["Gửi một ảnh ít nhạy cảm","Không gửi, chặn/báo cáo và nói với người lớn tin cậy","Hỏi bạn bè có nên gửi không"],1,"Không gửi ảnh riêng tư cho người quen trên mạng."],["Tình bạn, gia đình và ứng xử","Bạn nói 'không' với trò đùa chạm vào người. Em nên hiểu thế nào?",["Tiếp tục vì bạn chỉ ngại","Rủ thêm bạn cùng đùa","Dừng ngay và tôn trọng ranh giới của bạn"],2,"Lời từ chối cần được tôn trọng."],["Tình bạn, gia đình và ứng xử","Ở nhà, em thấy bố mẹ mệt sau giờ làm. Hành động thiết thực là gì?",["Chủ động giúp việc vừa sức và hỏi bố mẹ cần gì","Đòi mua đồ ngay","Bật nhạc thật to"],0,"Chia sẻ việc nhà thể hiện quan tâm."],["Tình bạn, gia đình và ứng xử","Khi nghe bố mẹ góp ý về bài học, em nên làm gì trước?",["Ngắt lời ngay","Lắng nghe hết, hỏi rõ điểm cần sửa rồi trao đổi","Giận và bỏ đi"],1,"Lắng nghe giúp hiểu góp ý và giảm cãi vã."],["Tình bạn, gia đình và ứng xử","Thầy cô phê bình bài làm của em trước lớp khiến em xấu hổ. Em nên làm gì?",["Đăng bài trách thầy cô","Bỏ học môn đó","Bình tĩnh xem phần cần sửa, trao đổi riêng nếu cần"],2,"Trao đổi tôn trọng giúp giải quyết cảm xúc và bài học."],["Tình bạn, gia đình và ứng xử","Em từng hứa giữ đồ giúp bạn nhưng làm mất. Cách lấy lại niềm tin là gì?",["Thành thật nhận lỗi và cùng bạn tìm cách khắc phục","Nói dối là bạn chưa đưa","Tránh gặp bạn"],0,"Thành thật và khắc phục giúp sửa niềm tin."],["Tình bạn, gia đình và ứng xử","Bạn quen trong game rủ gặp riêng ngoài đời và dặn giấu bố mẹ. Em nên làm gì?",["Đi gặp ở nơi vắng","Không đi, báo người lớn và chặn nếu bị ép","Rủ thêm một bạn nhỏ tuổi đi cùng"],1,"Cuộc hẹn bí mật với người quen mạng là dấu hiệu nguy hiểm."],["Tình bạn, gia đình và ứng xử","Bạn nhờ em giữ bí mật về việc bị ép đưa tiền. Em nên làm gì?",["Giữ kín vì đã hứa","Đưa tiền thay bạn","Cùng bạn báo thầy cô/người lớn để được bảo vệ"],2,"Bí mật liên quan an toàn cần người lớn can thiệp."],["Tình bạn, gia đình và ứng xử","Khi chia việc nhóm, một bạn luôn nhận phần dễ nhất. Cách công bằng là gì?",["Cùng nhóm thống nhất tiêu chí và luân phiên nhiệm vụ","Để bạn ấy làm hết lần sau","Loại bạn khỏi nhóm ngay"],0,"Phân công minh bạch giúp nhóm công bằng."],["Tình bạn, gia đình và ứng xử","Bạn buồn vì bị điểm thấp và không muốn nói chuyện. Em nên làm gì?",["Ép bạn kể ngay","Ở gần, hỏi bạn cần gì và tôn trọng nếu bạn muốn yên tĩnh","Kể điểm của bạn cho cả lớp"],1,"Đồng cảm là lắng nghe và tôn trọng nhu cầu của bạn."],["Tình bạn, gia đình và ứng xử","Thấy bạn bị lấy mất đồ ăn/đồ dùng nhiều lần, em nên làm gì?",["Coi như chuyện đùa","Rủ bạn đánh lại","Hỏi thăm bạn, ghi nhớ sự việc và báo thầy cô"],2,"Hành vi lặp lại cần người lớn hỗ trợ xử lý."],["Văn hóa Bahnar–Kinh và cộng đồng","Bạn cùng lớp phát âm tên em chưa đúng. Cách đáp thân thiện là gì?",["Nhẹ nhàng hướng dẫn cách đọc và cảm ơn bạn đã cố gắng","Cười nhạo bạn","Không bao giờ nói chuyện nữa"],0,"Tôn trọng tên gọi giúp mọi người gần nhau hơn."],["Văn hóa Bahnar–Kinh và cộng đồng","Em muốn chụp ảnh hoạt động văn hóa của bạn để đăng mạng. Em nên làm gì trước?",["Chụp lén cho tự nhiên","Hỏi phép người tổ chức và người trong ảnh","Đăng rồi mới hỏi"],1,"Chụp/đăng ảnh cần tôn trọng sự đồng ý."],["Văn hóa Bahnar–Kinh và cộng đồng","Nghe câu nói khái quát xấu về một dân tộc, em nên phản ứng thế nào?",["Chia sẻ vì nhiều người nói vậy","Dùng câu đó trêu bạn","Không tin ngay, kiểm chứng và tránh lặp lại định kiến"],2,"Định kiến không thay thế hiểu biết về từng con người."],["Văn hóa Bahnar–Kinh và cộng đồng","Lớp tổ chức giao lưu văn hóa, em có thể đóng góp thế nào?",["Chuẩn bị phần chia sẻ tôn trọng và lắng nghe bạn khác","Chỉ xem phần của nhóm mình","Chê hoạt động của bạn"],0,"Tham gia và lắng nghe giúp giao lưu ý nghĩa."],["Văn hóa Bahnar–Kinh và cộng đồng","Bạn kể câu chuyện gia đình bằng tiếng mẹ đẻ, em chưa hiểu hết. Em nên làm gì?",["Ngắt lời vì không hiểu","Lắng nghe, hỏi lịch sự phần chưa rõ","Giả vờ hiểu rồi kể sai lại"],1,"Hỏi lịch sự thể hiện tôn trọng ngôn ngữ của bạn."],["Văn hóa Bahnar–Kinh và cộng đồng","Khi bạn mới chưa hiểu thông báo của lớp, em có thể hỗ trợ thế nào?",["Để bạn tự đoán","Cười khi bạn hỏi lại","Giải thích ngắn gọn, dễ hiểu và kiểm tra bạn đã rõ chưa"],2,"Hỗ trợ ngôn ngữ giúp bạn hòa nhập."],["Văn hóa Bahnar–Kinh và cộng đồng","Thấy món ăn của bạn khác với nhà mình, câu nói phù hợp là gì?",["Hỏi bạn món này có gì đặc biệt nếu bạn muốn chia sẻ","Chê món ăn kỳ lạ","Ép bạn ăn món của mình"],0,"Tò mò tôn trọng khác với chê bai."],["Văn hóa Bahnar–Kinh và cộng đồng","Bạn mặc trang phục truyền thống đến trường trong ngày hội. Em nên ứng xử thế nào?",["Kéo áo bạn xem chất liệu","Khen lịch sự và hỏi điều bạn muốn chia sẻ","Chụp ảnh trêu chọc"],1,"Tôn trọng trang phục và không gian cá nhân."],["Văn hóa Bahnar–Kinh và cộng đồng","Khi dùng hình ảnh/âm nhạc văn hóa của cộng đồng khác trong bài thuyết trình, em nên làm gì?",["Nhận là của mình","Cắt ghép gây hiểu sai","Ghi nguồn và trình bày đúng ngữ cảnh"],2,"Ghi nguồn và đúng ngữ cảnh thể hiện tôn trọng."],["Văn hóa Bahnar–Kinh và cộng đồng","Buôn/làng/xóm tổ chức dọn vệ sinh chung, học sinh có thể tham gia thế nào?",["Làm việc vừa sức, an toàn và theo hướng dẫn người lớn","Chỉ đứng quay video","Xả thêm rác rồi dọn"],0,"Tham gia cộng đồng bằng hành động thiết thực."],["Văn hóa Bahnar–Kinh và cộng đồng","Nhóm gồm bạn Bahnar và Kinh làm dự án. Cách làm việc tốt là gì?",["Chỉ một nhóm quyết định","Lắng nghe mọi ý kiến và phân công công bằng","Tách nhóm theo dân tộc"],1,"Hợp tác bình đẳng giúp dự án tốt hơn."],["Văn hóa Bahnar–Kinh và cộng đồng","Em chưa biết một từ trong tiếng của bạn. Cách hỏi phù hợp là gì?",["Tự chế từ rồi cười","Ép bạn dịch mọi lúc","Hỏi lịch sự và ghi nhớ cách dùng đúng"],2,"Học ngôn ngữ cần tôn trọng người dạy."],["Văn hóa Bahnar–Kinh và cộng đồng","Bài đăng nói mọi người thuộc một dân tộc đều giống nhau. Vấn đề của bài là gì?",["Khái quát hóa và có thể tạo định kiến","Luôn đúng vì đăng trên mạng","Không ảnh hưởng ai"],0,"Mỗi người có tính cách và hoàn cảnh riêng."],["Văn hóa Bahnar–Kinh và cộng đồng","Bạn mới từ nơi khác đến lớp, em có thể giúp bạn hòa nhập bằng cách nào?",["Chờ bạn tự làm quen","Chào hỏi, giới thiệu lớp và rủ bạn tham gia hoạt động","Hỏi dồn dập chuyện riêng"],1,"Chào đón giúp bạn mới bớt bỡ ngỡ."],["Văn hóa Bahnar–Kinh và cộng đồng","Thấy biển báo song ngữ ở trường, thái độ phù hợp là gì?",["Vẽ bậy lên biển","Chê biển thừa","Tôn trọng vì giúp nhiều người hiểu thông tin"],2,"Ngôn ngữ khác nhau đều đáng tôn trọng."],["Văn hóa Bahnar–Kinh và cộng đồng","Được bạn mời tham dự hoạt động của gia đình/cộng đồng bạn, em nên làm gì?",["Hỏi trước điều cần lưu ý và làm theo hướng dẫn của chủ nhà","Tự ý đi khắp nơi chụp ảnh","Chê cách tổ chức"],0,"Hỏi trước giúp tránh vô ý thiếu tôn trọng."],["Văn hóa Bahnar–Kinh và cộng đồng","Khi đến nơi sinh hoạt cộng đồng, em chưa rõ khu vực nào được vào. Em nên làm gì?",["Tự vào mọi nơi","Hỏi người phụ trách hoặc bạn mời mình","Rủ bạn vào khu vực riêng"],1,"Tôn trọng quy định và không gian chung/riêng."],["Văn hóa Bahnar–Kinh và cộng đồng","Bạn đồng ý kể câu chuyện gia đình nhưng không muốn ghi âm. Em nên làm gì?",["Ghi âm rồi không đăng","Đăng đoạn ngắn cho vui","Chỉ lắng nghe, không ghi âm lén"],2,"Sự đồng ý có giới hạn cần được tôn trọng."],["Văn hóa Bahnar–Kinh và cộng đồng","Thấy bình luận miệt thị dân tộc dưới video, em nên làm gì?",["Báo cáo bình luận và không tranh cãi công kích","Thả biểu tượng cười","Viết bình luận nặng hơn"],0,"Báo cáo giúp môi trường mạng văn minh hơn."],["Văn hóa Bahnar–Kinh và cộng đồng","Lớp muốn tìm hiểu lịch sử địa phương. Nguồn nào đáng tin hơn?",["Tin đồn không nguồn","Tài liệu trường/địa phương và người am hiểu được kiểm chứng","Bài đăng giật gân"],1,"Kiểm chứng nguồn giúp hiểu đúng lịch sử."],["Văn hóa Bahnar–Kinh và cộng đồng","Khi bạn chia sẻ điều tự hào về quê hương, em nên phản hồi thế nào?",["So sánh quê ai hơn","Bỏ đi không nghe","Lắng nghe và chúc mừng niềm tự hào của bạn"],2,"Tôn trọng niềm tự hào của nhau giúp gắn kết."],["Văn hóa Bahnar–Kinh và cộng đồng","Hiểu lầm do khác cách diễn đạt giữa hai bạn, cách giải quyết tốt là gì?",["Hỏi lại ý nhau và nói rõ cảm xúc bình tĩnh","Cho rằng bạn cố ý xúc phạm","Rủ nhóm tẩy chay"],0,"Hỏi lại giúp tránh hiểu sai văn hóa/ngôn ngữ."],["Văn hóa Bahnar–Kinh và cộng đồng","Em muốn học một bài hát của cộng đồng bạn. Em nên bắt đầu thế nào?",["Tự sửa lời gây sai nghĩa","Xin bạn/người am hiểu hướng dẫn và ghi nguồn khi trình diễn","Nhận bài hát là sáng tác của mình"],1,"Học văn hóa cần tôn trọng nguồn và ý nghĩa."],["Văn hóa Bahnar–Kinh và cộng đồng","Thấy bạn bị trêu vì giọng nói, em có thể làm gì?",["Im lặng cười theo","Ghi âm giọng bạn đăng mạng","Nhắc nhóm dừng lại, động viên bạn và báo thầy cô nếu tiếp diễn"],2,"Bảo vệ bạn trước trêu chọc là hành động đúng."],["Môi trường và trường học","Sau giờ ăn, em còn vỏ hộp sữa và giấy gói. Em nên làm gì?",["Bỏ đúng thùng phân loại theo hướng dẫn của trường","Để lại trên bàn","Ném xuống sân"],0,"Phân loại rác giúp trường sạch và dễ tái chế."],["Môi trường và trường học","Pin cũ hỏng nên xử lý thế nào?",["Ném vào thùng giấy","Để vào điểm thu gom rác nguy hại nếu trường có, không vứt chung rác thường","Đốt pin cho gọn"],1,"Pin là rác nguy hại cần thu gom riêng."],["Môi trường và trường học","Lớp ra sân thể dục, đèn và quạt vẫn bật. Em nên làm gì?",["Để nguyên cho mát","Bật thêm đèn","Tắt thiết bị không cần thiết trước khi đi"],2,"Tiết kiệm điện là trách nhiệm chung."],["Môi trường và trường học","Vòi nước rửa tay bị rỉ liên tục. Em nên làm gì?",["Khóa chặt nếu được và báo thầy cô/nhân viên trường","Để nước chảy cho sạch","Bẻ vòi mạnh hơn"],0,"Báo sửa chữa giúp tránh lãng phí nước."],["Môi trường và trường học","Thấy cây xanh trong sân bị gãy cành nhỏ, em nên làm gì?",["Kéo thêm cành xuống","Báo thầy cô/bảo vệ, không tự leo trèo xử lý","Khắc tên lên thân cây"],1,"Bảo vệ cây và an toàn cho bản thân."],["Môi trường và trường học","Giờ ra chơi, hành lang đông và trơn. Em nên di chuyển thế nào?",["Chạy nhanh chen qua bạn","Ngồi chắn lối đi","Đi chậm, không xô đẩy và bám tay vịn cầu thang"],2,"Di chuyển cẩn thận phòng té ngã."],["Môi trường và trường học","Trong phòng thực hành, em chưa rõ cách dùng thiết bị. Em nên làm gì?",["Hỏi thầy cô trước khi chạm vào thiết bị","Tự bật thử","Để bạn làm thay mọi việc"],0,"An toàn phòng học cần làm theo hướng dẫn."],["Môi trường và trường học","Ổ điện trong lớp bị lỏng/nứt. Em nên làm gì?",["Cắm thử xem còn điện không","Không chạm vào và báo thầy cô ngay","Dùng vật kim loại chọc vào"],1,"Thiết bị điện hỏng có thể gây nguy hiểm."],["Môi trường và trường học","Bàn ghế bị lung lay, em nên xử lý thế nào?",["Đập mạnh cho chắc","Giấu đi để bạn khác ngồi","Báo thầy cô để sửa, không đứng lên bàn ghế"],2,"Báo hỏng hóc giúp phòng học an toàn."],["Môi trường và trường học","Lớp bên cạnh đang kiểm tra, lớp em ra chơi sớm. Em nên làm gì?",["Giữ trật tự, tránh gây ồn gần phòng kiểm tra","Hô to ngoài hành lang","Gõ cửa trêu bạn"],0,"Tôn trọng không gian học tập của lớp khác."],["Môi trường và trường học","Sau khi đi vệ sinh, việc vệ sinh quan trọng là gì?",["Chỉ xả nước rồi đi","Rửa tay bằng xà phòng và giữ khu vực sạch","Vẽ lên tường"],1,"Rửa tay giúp phòng bệnh và giữ vệ sinh chung."],["Môi trường và trường học","Tham gia hội trại, nhóm em có nhiều chai nhựa rỗng. Cách xử lý tốt là gì?",["Để lại bãi cỏ","Đốt chai nhựa","Thu gom, phân loại và mang đến điểm tái chế nếu có"],2,"Thu gom sau hoạt động giữ môi trường sạch."],["Môi trường và trường học","Giấy in một mặt còn trắng mặt sau có thể dùng thế nào?",["Làm giấy nháp nếu không chứa thông tin riêng tư","Vứt ngay dù còn dùng được","In tài liệu mật lên mặt sau"],0,"Tái sử dụng giấy giúp tiết kiệm tài nguyên."],["Môi trường và trường học","Hộp đựng thức ăn còn dính nhiều dầu mỡ có nên bỏ vào thùng tái chế giấy không?",["Có, giấy nào cũng tái chế được","Không, vì bẩn có thể làm hỏng vật liệu tái chế","Rửa bằng nhiều nước rồi bỏ giấy"],1,"Vật liệu tái chế cần tương đối sạch và đúng loại."],["Môi trường và trường học","Xe đạp để chắn lối đi trong sân trường. Em nên làm gì?",["Để nguyên vì tiện","Đẩy xe của bạn ngã xuống","Dắt xe vào khu vực quy định"],2,"Để xe đúng nơi giúp an toàn và gọn gàng."],["Môi trường và trường học","Ngày mưa, sân trường trơn và có vũng nước. Em nên làm gì?",["Đi chậm, tránh chạy nhảy và chọn lối an toàn","Chạy qua vũng nước cho vui","Xô bạn xuống vũng nước"],0,"Cẩn thận khi trời mưa giúp tránh té ngã."],["Môi trường và trường học","Em muốn góp ý trường thêm thùng rác phân loại. Cách góp ý hiệu quả là gì?",["Viết lời chê bai lên tường","Nêu vấn đề, vị trí đề xuất và lợi ích qua kênh phù hợp","Đổ rác ra sân để gây chú ý"],1,"Góp ý xây dựng cần rõ ràng và tôn trọng."],["Môi trường và trường học","Đến lượt trực nhật, nhóm em nên làm gì để lớp sạch thật sự?",["Chỉ quét chỗ nhìn thấy","Đổ rác sang lớp bên cạnh","Phân công quét, lau bảng, đổ rác đúng nơi và kiểm tra lại"],2,"Trực nhật có trách nhiệm giúp lớp học sạch."],["Môi trường và trường học","Thấy bạn xả rác xuống sân, em nên nhắc thế nào?",["Nhắc nhẹ nhàng và chỉ thùng rác gần nhất","Quay video bêu xấu bạn","Xả thêm rác theo bạn"],0,"Nhắc lịch sự giúp bạn sửa hành vi."],["Môi trường và trường học","Khi in bài tập, cách tiết kiệm giấy là gì?",["In nhiều bản dự phòng không cần thiết","Kiểm tra trước khi in và in hai mặt khi phù hợp","In mỗi dòng một trang"],1,"Kiểm tra trước giúp tránh in thừa."],["Môi trường và trường học","Bình nước cá nhân dùng lại nhiều lần có lợi gì?",["Làm nước tự sạch mãi mãi","Không cần rửa bình","Giảm chai nhựa dùng một lần"],2,"Dùng bình cá nhân và rửa thường xuyên giúp giảm rác nhựa."],["Môi trường và trường học","Thấy khói/bốc mùi cháy trong trường, em nên làm gì?",["Báo ngay thầy cô/bảo vệ và rời khu vực nguy hiểm theo hướng dẫn","Lại gần quay video","Giấu vì sợ bị mắng"],0,"Báo sớm giúp xử lý nguy cơ cháy an toàn."],["Môi trường và trường học","Cửa thoát hiểm bị đồ đạc chắn lối. Em nên làm gì?",["Chất thêm đồ cho gọn","Báo thầy cô/bảo vệ để dọn lối thoát","Khóa cửa lại"],1,"Lối thoát hiểm phải luôn thông thoáng."],["Môi trường và trường học","Lớp muốn tiết kiệm nước khi tưới cây. Cách nào hợp lý?",["Tưới tràn sân cả buổi","Để vòi chảy quên khóa","Tưới lượng vừa đủ vào thời điểm mát và kiểm tra rò rỉ"],2,"Tưới hợp lý giúp cây khỏe và tiết kiệm nước."]].map((r,i)=>({id:"H"+(i+37),group:r[0],type:"mcq",text:r[1],choices:r[2],answer:r[3],explain:r[4]}));
+const HANDWRITTEN=HANDWRITTEN_OLD.concat(HANDWRITTEN_NEW);
+</script>
+<script>
+"use strict";
+/* ===== SÀNG LỌC HỖ TRỢ (giáo viên quyết định cuối) ===== */
+function screenLetter(topic,content){
+  const topicText=topicLabel(topic);
+  const t=String(content||"").toLowerCase(); const reasons=[];
+  const urgent=[["đe dọa","Có dấu hiệu đe dọa"],["đòi tiền","Có dấu hiệu đòi tiền/tống tiền"],["tống tiền","Có dấu hiệu tống tiền"],
+   ["tự tử","Có dấu hiệu nguy cơ tự hại"],["muốn chết","Có dấu hiệu nguy cơ tự hại"],["không muốn sống","Có dấu hiệu nguy cơ tự hại"],
+   ["đánh em","Có dấu hiệu bạo lực"],["bị đánh","Có dấu hiệu bạo lực"],["ép gửi ảnh","Có dấu hiệu ép gửi ảnh nhạy cảm"],
+   ["theo dõi em","Có dấu hiệu theo dõi"],["lừa đảo","Có dấu hiệu lừa đảo"],["mất tiền","Có dấu hiệu mất tiền do lừa đảo"]];
+  urgent.forEach(u=>{ if(t.includes(u[0])) reasons.push(u[1]); });
+  const level=reasons.length?"Khẩn cấp":"Bình thường";
+  let summary;
+  if(level==="Khẩn cấp") summary="Nghi "+reasons[0].replace("Có dấu hiệu ","")+". Cần thầy cô xem sớm và xác minh trực tiếp với học sinh.";
+  else if(topicText.includes("Học tập")) summary="Áp lực học tập/thi cử, cần gợi ý lập kế hoạch ôn và động viên.";
+  else if(topicText.includes("An toàn mạng")) summary="Vấn đề an toàn mạng, cần hướng dẫn chặn/báo cáo và giữ bằng chứng.";
+  else if(topicText.includes("Văn hóa")) summary="Nội dung văn hóa/gắn kết, cần phản hồi tôn trọng và khích lệ chia sẻ.";
+  else summary="Tâm tư học đường, cần phản hồi lắng nghe và động viên.";
+  if(!reasons.length) reasons.push("Không phát hiện từ khóa khẩn cấp; sàng lọc tự động chỉ hỗ trợ, giáo viên quyết định cuối.");
+  return {level,summary,reasons};
+}
+function normalizeSecretText(text){
+  return String(text||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").toLowerCase();
+}
+function containsSecret(content){
+  const t=normalizeSecretText(content);
+  // Chỉ chặn giá trị bí mật rõ ràng; vẫn cho phép xin giúp đỡ khi bị lộ mật khẩu/OTP.
+  return /\b(otp|ma xac thuc|mat khau|password|passcode|ma pin|pin)\b\s+(la|is)\s+[:=]?\s*[a-z0-9@#$%._-]{4,}\b/.test(t)
+    ||/\b(otp|ma xac thuc|mat khau|password|passcode|ma pin|pin)\b\s*[:=]\s*[a-z0-9@#$%._-]{4,}\b/.test(t)
+    ||/\b(mat khau|password|passcode)\b\s+(?=[a-z0-9@#$%._-]*\d)[a-z0-9@#$%._-]{4,}\b/.test(t)
+    ||/\b(otp|ma xac thuc|ma pin|pin)\b\D{0,24}\d{4,8}\b/.test(t);
+}
+function threadCodeGen(){ const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let s=""; for(let i=0;i<8;i++)s+=chars[Math.floor(Math.random()*chars.length)]; return "LN-"+s; }
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,8); }
+
+/* ===== API / LOCAL ===== */
+async function api(path,opts){
+  opts=opts||{}; const headers=Object.assign({"Content-Type":"application/json"},opts.headers||{});
+  const res=await fetch(apiBase()+path,Object.assign({},opts,{headers}));
+  const text=await res.text(); let data=null; try{ data=JSON.parse(text); }catch(e){}
+  if(!res.ok) throw new Error((data&&data.message)||("Máy chủ trả lỗi "+res.status));
+  return data;
+}
+function adminToken(){ try{return sessionStorage.getItem("ln_admin_token")||"";}catch(e){return "";} }
+function authHeaders(){ return {Authorization:"Bearer "+adminToken()}; }
+async function loadPublicConfig(force){
+  if(!apiBase()||(publicConfigLoaded&&!force))return cfg();
+  try{ const d=await api("/api/config"); remoteConfig=Object.assign({},remoteConfig,normalizeConfig(d,false)); publicConfigLoaded=true; updateDemoBanner(); if(typeof initSchoolForm==="function")initSchoolForm(); }
+  catch(e){ /* Giữ cấu hình local/placeholder nếu backend chưa trả được. */ }
+  return cfg();
+}
+async function loadAdminConfig(force){
+  if(!apiBase()||(adminConfigLoaded&&!force))return cfg();
+  try{ const d=await api("/api/admin/config",{headers:authHeaders()});
+    remoteConfig=Object.assign({},remoteConfig,normalizeConfig(d,true)); adminConfigLoaded=true; publicConfigLoaded=true; }
+  catch(e){ await loadPublicConfig(force); }
+  return cfg();
+}
+const LocalDB={
+  letters(){ return store.get("letters",[]); }, saveLetters(v){ store.set("letters",v); },
+  sos(){ return store.get("sos",[]); }, saveSos(v){ store.set("sos",v); }
+};
+async function submitLetter(payload){
+  if(apiBase()){ const d=await api("/api/letters",{method:"POST",body:JSON.stringify(payload)});
+    return Object.assign(normalizeLetterRecord(d,payload),{status:"Đã gửi tới máy chủ"}); }
+  const scr=screenLetter(payload.topic,payload.content);
+  const code=threadCodeGen();
+  const letter=Object.assign({id:uid(),code,threadCode:code,createdAt:new Date().toISOString(),reply:""},payload,scr,{topicLabel:topicLabel(payload.topic),status:"Đã lưu trên máy"});
+  const all=LocalDB.letters(); all.unshift(letter); LocalDB.saveLetters(all); return letter;
+}
+async function fetchThread(code){
+  if(apiBase()){ const d=await api("/api/letters/thread?code="+encodeURIComponent(code));
+    const letter=normalizeLetterRecord(d,{}); return letter&&(letter.content||letter.code)?letter:null; }
+  const found=LocalDB.letters().find(l=>String(l.code||l.threadCode||"").toUpperCase()===String(code).trim().toUpperCase());
+  return found?normalizeLetterRecord(found,{}):null;
+}
+async function submitSos(payload){
+  if(apiBase()){ const d=await api("/api/sos",{method:"POST",body:JSON.stringify(payload)}); return Object.assign({},payload,d,{status:"Đã gửi tới máy chủ"}); }
+  const rec=Object.assign({id:uid(),createdAt:new Date().toISOString()},payload,{status:"Đã lưu trên máy"});
+  const all=LocalDB.sos(); all.unshift(rec); LocalDB.saveSos(all); return rec;
+}
+let lastAdminStats=null;
+let lastAdminSchools=[];
+async function adminLetters(filter){
+  filter=filter||{};
+  if(apiBase()){ const backendFilter={};
+    Object.entries(filter).forEach(([key,value])=>{ if(value!=null&&value!=="")backendFilter[key]=value; });
+    if(backendFilter.handled!=null){ backendFilter.status=String(backendFilter.handled)==="true"||backendFilter.handled===true?"handled":"unhandled"; delete backendFilter.handled; }
+    const q=new URLSearchParams(backendFilter).toString();
+    const d=await api("/api/admin/letters"+(q?"?"+q:""),{headers:authHeaders()});
+    lastAdminStats=d.stats||(d.byWeek?{byWeek:d.byWeek}:null);
+    lastAdminSchools=Array.isArray(d.schools)?d.schools.filter(Boolean):[];
+    return (d.letters||d||[]).map(l=>normalizeLetterRecord(l,{})); }
+  const localLetters=LocalDB.letters().map(l=>normalizeLetterRecord(l,{}));
+  lastAdminSchools=[...new Set(localLetters.map(l=>l.schoolName).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"vi"));
+  return localLetters
+    .filter(l=>(!filter.grade||String(l.grade)===String(filter.grade))&&(!filter.topic||topicLabel(l.topic)===topicLabel(filter.topic))&&(!filter.level||l.level===filter.level)
+      &&(!filter.school||String(l.schoolName||"")===String(filter.school))
+      &&(filter.handled==null||filter.handled===""||String(!!l.handled)===String(filter.handled)));
+}
+async function adminSosList(){
+  if(apiBase()){ const d=await api("/api/admin/sos",{headers:authHeaders()}); return d.sos||d||[]; }
+  return LocalDB.sos();
+}
+function csvCell(value){
+  let text=String(value==null?"":value);
+  if(/^[\s]*[=+\-@\t\r]/.test(text))text="'"+text;
+  return '"'+text.replace(/"/g,'""')+'"';
+}
+function buildCSV(letters){
+  const rows=[["id","truong","lop","ho_ten","khoi","chu_de","muc_do","noi_dung","tom_tat","phan_hoi","trang_thai","ngay_xu_ly"].join(",")];
+  letters.forEach((l,i)=>{
+    const handled=l.handled===true||l.handled===1||l.handled==="true"||l.status==="handled"||!!l.handledAt||!!l.handled_at;
+    const handledAt=l.handledAt||l.handled_at||"";
+    const handledDate=handledAt?(Number.isFinite(Number(handledAt))?new Date(Number(handledAt)).toISOString():String(handledAt)):"";
+    rows.push([i+1,l.schoolName||"",l.className||"",l.fullName||"",l.grade,topicLabel(l.topic),l.level,l.content,l.summary||"",l.reply||"",handled?"Đã xử lý":"Chưa xử lý",handledDate].map(csvCell).join(","));
+  });
+  return rows.join("\n");
+}
+
+/* ===== ĐIỀU HƯỚNG ===== */
+const VIEWS=["home","enter1","adminlogin","info","safe","main"];
+function show(view){ VIEWS.forEach(v=>$("view-"+v).classList.toggle("hidden",v!==view));
+  $("tabbar").classList.toggle("hidden",view!=="main");
+  if(view!=="safe"&&typeof stopBreathing==="function")stopBreathing();
+  window.scrollTo(0,0); }
+function setHeader(){ const p=store.get("profile",null);
+  if(session&&session.mode===3){ $("headName").textContent="Quản trị viên"; $("headSub").textContent="Bảng điều khiển"; }
+  else if(session){
+    const canShowNickname=session.identityType==="anonymous"||profileUnlocked;
+    $("headName").textContent=canShowNickname?(session.nickname||(profileUnlocked&&p?p.nickname:"Lắng Nghe")):"Lắng Nghe";
+    const info=getSchoolInfo();
+    $("headSub").textContent="Khối "+session.grade+(session.mode===1?" · "+((info&&info.school)||"Trường THCS Hra")+((info&&info.className&&session.identityType==="profile")?" · "+info.className:""):" · Ngoài trường"); }
+  else { $("headName").textContent="Lắng Nghe"; $("headSub").textContent="Trường THCS Hra"; } }
+const TAB_DEFS={
+ 1:[["mailbox","Hòm thư"],["quiz","Ôn bài"],["game","Trò chơi"],["profile","Của em"]],
+ 2:[["quiz","Ôn bài"],["game","Trò chơi"],["profile","Hồ sơ"]],
+ 3:[["stats","Thống kê"],["adminletters","Thư"],["adminsos","SOS & GPS"],["adminconfig","Cấu hình"]]};
+function enterMain(mode,grade,identityType,nickname,opts){
+  const normalizedIdentity=mode===3?"admin":normalizeIdentityType(identityType);
+  if(session&&session.mode&&(session.mode!==mode||(session.identityType==="profile"&&normalizedIdentity!=="profile"))&&!(opts&&opts.profileJustUnlocked))profileUnlocked=false;
+  const p=store.get("profile",null);
+  let safeNickname=nickname||"";
+  if(p&&safeNickname===p.nickname&&!profileUnlocked)safeNickname="";
+  if(normalizedIdentity==="anonymous"&&mode===1)safeNickname="Ẩn danh";
+  if(mode!==3){ try{sessionStorage.removeItem("ln_admin_token");}catch(e){} }
+  session={mode,grade:String(grade||6),identityType:normalizedIdentity,nickname:safeNickname};
+  store.set("session",session); touchStreak(); setHeader(); show("main");
+  const tabs=TAB_DEFS[mode]; $("tabbar").innerHTML=tabs.map(t=>
+    '<button data-tab="'+t[0]+'" aria-label="'+esc(t[1])+'"><svg class="icn" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>'+esc(t[1])+"</button>").join("");
+  document.querySelectorAll("#tabbar button").forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+  switchTab(tabs[0][0]);
+  if(mode===1&&pendingMailboxFocus){ const target=pendingMailboxFocus; pendingMailboxFocus="";
+    setTimeout(()=>{ const el=$(target==="thread"?"threadCode":"letterContent");
+      if(el){ if(el.scrollIntoView)el.scrollIntoView({behavior:"smooth",block:"center"}); el.focus({preventScroll:true}); } },60); }
+}
+function switchTab(tab){
+  document.querySelectorAll(".panel").forEach(p=>p.classList.add("hidden"));
+  const panel=$("panel-"+tab); if(panel)panel.classList.remove("hidden");
+  document.querySelectorAll("#tabbar button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
+  if(tab==="profile")renderProfile();
+  if(tab==="stats")renderStats();
+  if(tab==="adminletters")renderAdminLetters();
+  if(tab==="adminsos")renderAdminSos();
+  if(tab==="adminconfig")renderAdminConfig();
+}
+function logout(){ session=null; profileUnlocked=false; store.del("session"); clearSessionSchoolCode(); clearSchoolInfo();
+  if(typeof clearSafeChats==="function")clearSafeChats();
+  if(typeof resetMood==="function")resetMood();
+  try{sessionStorage.removeItem("ln_admin_token");}catch(e){}
+  const codeInput=$("schoolCode"); if(codeInput)codeInput.value="";
+  ["studentChatInput","parentChatInput","threadCode","adminPass","sosNote","thanksTo","thanksMsg","thanksFrom","schoolOther","className","fullName"].forEach(id=>{ const el=$(id); if(el)el.value=""; });
+  if(typeof initSchoolForm==="function")initSchoolForm();
+  ["letterResult","threadResult","letterWarn","sosResult"].forEach(id=>{ const el=$(id); if(el)el.innerHTML=""; });
+  setHeader(); show("home"); toast("Đã đăng xuất / xóa phiên tạm."); }
+
+/* ===== HỒ SƠ ===== */
+async function hashPassword(password,salt){
+  const text=salt+":"+password;
+  try{ const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(text));
+    return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,"0")).join(""); }
+  catch(e){ let h=0; for(let i=0;i<text.length;i++){h=(h*31+text.charCodeAt(i))>>>0;} return "fallback-"+h.toString(16); }
+}
+function recoveryGen(){ const c="ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; const part=()=>Array.from({length:4},()=>c[Math.floor(Math.random()*c.length)]).join(""); return "HRA-"+part()+"-"+part(); }
+function profileCardHTML(p){
+  const initial=esc((p.nickname||"?").trim().charAt(0).toUpperCase());
+  return '<div class="card"><div style="display:flex;gap:14px;align-items:center"><div class="avatar">'+initial+'</div><div><h2 style="margin:0">'+esc(p.nickname)+'</h2><p class="muted" style="margin:0">Khối '+esc(p.grade)+' · '+esc(p.place||"")+'</p></div></div>'
+  +'<div class="stat-grid" style="margin-top:14px"><div class="stat"><b>'+progress.xp+'</b>XP</div><div class="stat"><b>'+progress.streak+'</b>Chuỗi ngày</div><div class="stat"><b>'+esc(levelOf(progress.xp))+'</b>Cấp bậc</div></div>'
+  +'<p><b>Huy hiệu:</b> '+(progress.badges.length?progress.badges.map(esc).join(", "):"Chưa có — hãy ôn bài hoặc chơi trò chơi.")+'</p>'
+  +'<p class="small muted">Mã khôi phục: <b>'+esc(p.recoveryCode)+'</b>. Hãy ghi lại và giữ riêng.</p>'
+  +'<div class="row"><button class="btn ghost" id="exportBtn" type="button">Sao lưu JSON</button><label class="btn ghost" style="cursor:pointer">Nhập sao lưu<input type="file" id="importFile" accept="application/json" class="hidden"></label></div>'
+  +'<button class="btn ghost block" id="profileLogoutBtn" type="button" style="margin-top:10px">Đăng xuất</button></div>';
+}
+function lockedProfileHTML(){
+  return '<div class="card"><h2>Hồ sơ đang khóa</h2>'
+  +'<p class="muted">Để bảo vệ riêng tư trên máy dùng chung, biệt danh và mã khôi phục chỉ hiện sau khi em nhập mật khẩu hồ sơ hoặc mã khôi phục trong phiên này.</p>'
+  +'<div class="stat-grid" style="margin-top:14px"><div class="stat"><b>'+progress.xp+'</b>XP</div><div class="stat"><b>'+progress.streak+'</b>Chuỗi ngày</div><div class="stat"><b>'+esc(levelOf(progress.xp))+'</b>Cấp bậc</div></div>'
+  +'<p><b>Huy hiệu:</b> '+(progress.badges.length?progress.badges.map(esc).join(", "):"Chưa có — hãy ôn bài hoặc chơi trò chơi.")+'</p>'
+  +'<label>Mật khẩu hồ sơ</label><input id="pfUnlockPass" type="password" autocomplete="current-password">'
+  +'<button class="btn block" id="pfUnlockBtn" type="button">Mở hồ sơ bằng mật khẩu</button>'
+  +'<label style="margin-top:14px;display:block">Hoặc mã khôi phục</label><input id="pfUnlockRecovery" autocomplete="off" placeholder="HRA-XXXX-XXXX">'
+  +'<button class="btn ghost block" id="pfUnlockRecoveryBtn" type="button">Mở hồ sơ bằng mã khôi phục</button>'
+  +'<p class="small" id="pfUnlockMsg"></p>'
+  +'<button class="btn ghost block" id="profileLogoutBtn" type="button" style="margin-top:10px">Đăng xuất</button></div>';
+}
+function renderProfile(){
+  const p=store.get("profile",null); const box=$("profileBox");
+  if(p&&!profileUnlocked){ box.innerHTML=lockedProfileHTML();
+    $("pfUnlockBtn").onclick=async()=>{ if(await unlockProfile($("pfUnlockPass").value)){ renderProfile(); setHeader(); toast("Đã mở hồ sơ."); }
+      else $("pfUnlockMsg").textContent="Mật khẩu hồ sơ chưa đúng."; };
+    $("pfUnlockRecoveryBtn").onclick=()=>{ if(unlockProfileWithRecovery($("pfUnlockRecovery").value)){ renderProfile(); setHeader(); toast("Đã mở hồ sơ."); }
+      else $("pfUnlockMsg").textContent="Mã khôi phục chưa đúng."; };
+    $("profileLogoutBtn").onclick=logout; return;
+  }
+  if(p){ box.innerHTML=profileCardHTML(p);
+    $("exportBtn").onclick=()=>{ const blob=new Blob([JSON.stringify({profile:p,progress},null,2)],{type:"application/json"});
+      const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="lang-nghe-sao-luu.json"; a.click(); };
+    $("importFile").onchange=async e=>{ try{ const data=JSON.parse(await e.target.files[0].text());
+      if(data.profile)store.set("profile",data.profile); if(data.progress){progress=data.progress;saveProgress();}
+      profileUnlocked=false; if(session){session.nickname="";store.set("session",session);}
+      toast("Đã nhập sao lưu. Hãy mở khóa hồ sơ để xem biệt danh/mã khôi phục."); renderProfile(); setHeader(); }catch(err){ toast("File sao lưu không hợp lệ."); } };
+    $("profileLogoutBtn").onclick=logout; return;
+  }
+  const mode2=session&&session.mode===2;
+  box.innerHTML='<div class="card"><h2>Tạo hồ sơ trên máy</h2>'
+   +(mode2?'<p class="demo">Ngoài trường: đừng dùng tên thật, hãy dùng biệt danh.</p>':"")
+   +'<label>Biệt danh / họ tên</label><input id="pfName" placeholder="'+(mode2?"Biệt danh (không dùng tên thật)":"Biệt danh hoặc họ tên")+'">'
+   +'<label>Khối lớp</label><select id="pfGrade"><option>6</option><option>7</option><option>8</option><option>9</option></select>'
+   +'<label>Nơi học</label><input id="pfPlace" value="'+(mode2?"":"Trường THCS Hra")+'" placeholder="Tên trường hoặc tỉnh (không bắt buộc)">'
+   +'<label>Mật khẩu cá nhân (ít nhất 4 ký tự)</label><input id="pfPass" type="password">'
+   +'<button class="btn block" id="pfCreateBtn" type="button">Tạo hồ sơ</button><p class="small" id="pfMsg"></p></div>';
+  if(session)$("pfGrade").value=session.grade;
+  $("pfCreateBtn").onclick=async()=>{
+    const name=$("pfName").value.trim(), pass=$("pfPass").value;
+    if(!name){$("pfMsg").textContent="Hãy nhập biệt danh/họ tên.";return;}
+    if(pass.length<4){$("pfMsg").textContent="Mật khẩu cần ít nhất 4 ký tự.";return;}
+    const salt=uid()+uid(); const profile={nickname:name,grade:$("pfGrade").value,place:$("pfPlace").value.trim(),
+      salt,passwordHash:await hashPassword(pass,salt),recoveryCode:recoveryGen(),createdAt:new Date().toISOString()};
+    store.set("profile",profile); profileUnlocked=true;
+    if(session){session.nickname=name;session.grade=profile.grade;session.identityType="profile";store.set("session",session);}
+    setHeader(); renderProfile(); toast("Đã tạo hồ sơ. Hãy ghi lại mã khôi phục.");
+  };
+}
+async function unlockProfile(password){
+  const p=store.get("profile",null); if(!p)return false;
+  const ok=(await hashPassword(password,p.salt))===p.passwordHash;
+  if(ok)profileUnlocked=true;
+  return ok;
+}
+function unlockProfileWithRecovery(code){
+  const p=store.get("profile",null); if(!p)return false;
+  const ok=String(code||"").trim().toUpperCase()===String(p.recoveryCode||"").trim().toUpperCase();
+  if(ok)profileUnlocked=true;
+  return ok;
+}
+
+/* ===== HÒM THƯ ===== */
+function initMailbox(){
+  $("letterTopic").innerHTML=TOPICS.map(t=>'<option value="'+esc(t.slug)+'">'+esc(t.label)+"</option>").join("");
+  $("filterTopic").innerHTML='<option value="">Mọi chủ đề</option>'+TOPICS.map(t=>'<option value="'+esc(t.label)+'">'+esc(t.label)+"</option>").join("");
+  const draft=store.get("draft",null);
+  if(draft){ $("letterContent").value=draft.content||""; if(draft.topic)$("letterTopic").value=topicSlug(draft.topic);
+    $("draftState").textContent="Đã khôi phục nháp lưu trên máy."; }
+  $("letterContent").addEventListener("input",()=>{
+    store.set("draft",{topic:$("letterTopic").value,content:$("letterContent").value});
+    $("draftState").textContent="Nháp đã tự lưu trên máy lúc "+new Date().toLocaleTimeString("vi-VN")+".";
+    $("letterWarn").textContent=containsSecret($("letterContent").value)?"Cảnh báo: thư có dấu hiệu chứa OTP/mật khẩu. Hãy xóa thông tin đó trước khi gửi.":"";
+  });
+  $("voiceBtn").onclick=()=>{
+    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(!SR){ toast("Trình duyệt này chưa hỗ trợ nhập giọng nói tiếng Việt."); return; }
+    const rec=new SR(); rec.lang="vi-VN"; rec.interimResults=false;
+    rec.onresult=e=>{ $("letterContent").value+=( $("letterContent").value?" ":"")+e.results[0][0].transcript;
+      $("letterContent").dispatchEvent(new Event("input")); };
+    rec.onerror=()=>toast("Chưa nghe rõ, em thử lại hoặc gõ nhé.");
+    rec.start(); toast("Đang nghe... em nói tiếng Việt nhé.");
+  };
+  $("sendLetterBtn").onclick=async()=>{
+    const content=$("letterContent").value.trim(), topic=$("letterTopic").value;
+    if(!content){ toast("Em hãy viết nội dung thư trước nhé."); return; }
+    if(containsSecret(content)){ $("letterWarn").textContent="Đã chặn gửi: thư có dấu hiệu chứa OTP/mật khẩu. Hãy xóa thông tin đó rồi gửi lại.";
+      toast("Không gửi OTP/mật khẩu trong thư."); return; }
+    const p=store.get("profile",null);
+    const identityType=normalizeIdentityType(session?session.identityType:"anonymous");
+    const schoolCode=apiBase()?getSessionSchoolCode():cfg().demoSchoolCode;
+    if(apiBase()&&!schoolCode){ $("letterWarn").textContent="Phiên chưa có mã trường. Em hãy quay lại mục Trường THCS Hra và nhập mã trường trước khi gửi thư.";
+      toast("Chưa có mã trường trong phiên."); return; }
+    if(identityType==="profile"&&!profileUnlocked){ $("letterWarn").textContent="Hồ sơ đang khóa. Em hãy mở hồ sơ bằng mật khẩu/mã khôi phục trước khi gửi thư có biệt danh.";
+      toast("Hồ sơ đang khóa."); return; }
+    const payload=Object.assign({schoolCode,grade:session?session.grade:"6",topic:topicSlug(topic),content,identityType,
+      nickname:identityType==="profile"?(session.nickname||(p?p.nickname:"")):"Ẩn danh"},schoolExtra(identityType));
+    $("letterResult").innerHTML='<p class="chip amber">Đang gửi</p>';
+    try{
+      const letter=await submitLetter(payload); store.del("draft"); $("letterContent").value=""; $("draftState").textContent="";
+      const urgent=letter.level==="Khẩn cấp";
+      const threadCode=letter.code||letter.threadCode||"";
+      const hotline=cfg().hotline;
+      $("letterResult").innerHTML='<div class="card" style="margin:12px 0"><p class="chip '+(urgent?"urgent":"")+'">'+esc(letter.level)+'</p> '
+        +'<span class="chip amber">'+esc(letter.status)+'</span>'
+        +'<p><b>Mã luồng của em: '+esc(threadCode)+'</b>. Hãy ghi lại để xem phản hồi.</p>'
+        +'<button class="btn ghost block" id="copyThreadCodeBtn" type="button">Sao chép mã luồng</button>'
+        +'<p class="small" style="font-weight:700">Mất mã luồng sẽ không lấy lại được phản hồi. Đừng chia sẻ mã cho người khác.</p>'
+        +'<p class="small muted">Sàng lọc hỗ trợ: '+esc(letter.summary||"")+' Căn cứ: '+esc(normalizeReasons(letter.reasons).join("; "))+'</p>'
+        +(urgent?'<p style="color:var(--red);font-weight:800">Thư được sàng lọc ở mức Khẩn cấp. Nếu em đang nguy hiểm, hãy gọi ngay và báo người lớn tin cậy gần em. Ứng dụng không hứa có người trực 24/7.</p>'
+          +'<div class="urgent-actions"><a class="btn red" href="tel:111">Gọi 111</a><a class="btn red" href="tel:113">Gọi 113</a>'
+          +(hotline?'<a class="btn amber" href="tel:'+esc(hotline)+'">Gọi hotline trường</a>':"")+'</div>':"")
+        +'<p>Cảm ơn em đã tin tưởng chia sẻ. Thầy cô sẽ lắng nghe và phản hồi qua mã luồng.</p></div>';
+      $("copyThreadCodeBtn").onclick=async()=>{
+        try{ await navigator.clipboard.writeText(threadCode); toast("Đã sao chép mã luồng."); }
+        catch(e){ const ta=document.createElement("textarea"); ta.value=threadCode; document.body.appendChild(ta);
+          ta.select(); try{document.execCommand("copy"); toast("Đã sao chép mã luồng.");}
+          catch(err){ toast("Chưa sao chép được, em hãy ghi lại mã luồng."); } ta.remove(); }
+      };
+      $("threadCode").value=threadCode; addXp(5,"đã gửi thư");
+    }catch(e){ $("letterResult").innerHTML='<p class="chip urgent">Chưa gửi được</p><p class="small">'+esc(e.message)+' Nháp vẫn còn trên máy.</p>'; }
+  };
+  $("threadBtn").onclick=async()=>{
+    const code=$("threadCode").value.trim(); if(!code){toast("Hãy nhập mã luồng.");return;}
+    try{ const l=await fetchThread(code);
+      $("threadResult").innerHTML=l?'<div class="card" style="margin:12px 0"><p class="chip '+(l.level==="Khẩn cấp"?"urgent":"")+'">'+esc(l.level||"")+'</p><p class="small muted">'+esc(topicLabel(l.topic))+'</p><p>'+esc(l.content)+'</p>'
+        +(l.reply?'<p><b>Phản hồi của thầy cô:</b> '+esc(l.reply)+'</p>':'<p class="muted">Chưa có phản hồi. Em quay lại xem sau nhé.</p>')+'</div>'
+        :'<p class="muted">Không tìm thấy mã luồng này'+(apiBase()?" trên máy chủ.":" trên thiết bị này.")+'</p>';
+    }catch(e){ $("threadResult").innerHTML='<p class="small">'+esc(e.message)+'</p>'; }
+  };
+}
+
+/* ===== SOS ===== */
+function refreshSosFields(){
+  const p=store.get("profile",null);
+  const sessionCode=getSessionSchoolCode();
+  const knownGrade=session&&session.grade?String(session.grade):(p&&p.grade?String(p.grade):"");
+  const needsCode=!!apiBase()&&!sessionCode;
+  const needsGrade=!!apiBase()&&(!sessionCode||!knownGrade);
+  $("sosSchoolFields").classList.toggle("hidden",!(needsCode||needsGrade));
+  $("sosSchoolCodeWrap").classList.toggle("hidden",!needsCode);
+  $("sosGradeWrap").classList.toggle("hidden",!needsGrade);
+  if(knownGrade)$("sosGrade").value=knownGrade;
+  const h=cfg().hotline;
+  $("sosHotline").innerHTML=h?'<a class="btn amber block" href="tel:'+esc(h)+'">Gọi hotline trường: '+esc(h)+"</a>":'<span class="small muted">Hotline trường chưa được cấu hình.</span>';
+}
+function initSos(){
+  const modal=$("sosModal");
+  $("sosBtn").onclick=async()=>{ modal.classList.add("open"); $("sosStep1").classList.remove("hidden"); $("sosStep2").classList.add("hidden");
+    refreshSosFields(); await loadPublicConfig(); refreshSosFields(); };
+  $("sosCloseBtn").onclick=()=>modal.classList.remove("open");
+  $("sosNextBtn").onclick=()=>{ refreshSosFields(); $("sosStep1").classList.add("hidden"); $("sosStep2").classList.remove("hidden"); };
+  $("sosBackBtn").onclick=()=>{ $("sosStep2").classList.add("hidden"); $("sosStep1").classList.remove("hidden"); };
+  $("sosSendBtn").onclick=async()=>{
+    const p=store.get("profile",null);
+    const enteredCode=$("sosSchoolCode").value.trim();
+    const schoolCode=apiBase()?(getSessionSchoolCode()||enteredCode):cfg().demoSchoolCode;
+    const grade=session&&session.grade?String(session.grade):($("sosGrade").value||(p?p.grade:""));
+    if(apiBase()&&!schoolCode){ $("sosResult").textContent="Em hãy nhập mã trường để gửi nhật ký SOS tới nhà trường. Nút gọi 111/113/hotline vẫn dùng được không cần mã."; return; }
+    if(apiBase()&&!["6","7","8","9"].includes(String(grade))){ $("sosResult").textContent="Em hãy chọn khối lớp để gửi nhật ký SOS tới nhà trường."; return; }
+    const nickname=profileUnlocked&&p?p.nickname:"Ẩn danh";
+    const sosIdentity=profileUnlocked&&session&&session.identityType==="profile"?"profile":"anonymous";
+    const payload=Object.assign({schoolCode,grade,nickname,identityType:sosIdentity,lat:null,lng:null,accuracy:null,note:$("sosNote").value.trim()},schoolExtra(sosIdentity));
+    $("sosResult").textContent="Đang gửi...";
+    const send=async()=>{ try{ const rec=await submitSos(payload); if(apiBase()&&enteredCode)setSessionSchoolCode(enteredCode);
+        $("sosResult").innerHTML="<b>"+esc(rec.status)+"</b>"+(apiBase()?"":" — tín hiệu chỉ lưu trên thiết bị này, chưa tới nhà trường.")
+          +" Nếu nguy hiểm, hãy gọi 111/113 ngay.";
+      }catch(e){ $("sosResult").textContent="Chưa gửi được: "+e.message+" Hãy gọi 111/113."; } };
+    if($("sosGps").checked&&navigator.geolocation){
+      navigator.geolocation.getCurrentPosition(async pos=>{ payload.lat=pos.coords.latitude; payload.lng=pos.coords.longitude;
+        payload.accuracy=Math.round(pos.coords.accuracy||0); await send(); },
+        async()=>{ $("sosResult").textContent="Không lấy được vị trí, đang gửi không kèm GPS..."; await send(); },
+        {timeout:8000});
+    } else await send();
+  };
+}
+</script>
+<script>
+"use strict";
+/* ===== ÔN BÀI & TRÒ CHƠI ===== */
+function pickUnseen(pool,count){
+  const seen=new Set(progress.seen||[]);
+  let fresh=pool.filter(q=>!seen.has(q.id));
+  if(fresh.length<count){ // hết kho: chỉ xóa dấu của kho này rồi lấy lại
+    const ids=new Set(pool.map(q=>q.id));
+    progress.seen=(progress.seen||[]).filter(id=>!ids.has(id)); saveProgress();
+    fresh=pool.slice(); toast("Em đã làm hết kho này, bắt đầu vòng mới.");
+  }
+  const shuffled=fresh.slice().sort(()=>Math.random()-0.5).slice(0,count);
+  progress.seen=(progress.seen||[]).concat(shuffled.map(q=>q.id)); saveProgress();
+  return shuffled;
+}
+let quizState=null;
+function startQuiz(kind){
+  const p=pools();
+  const pool=kind==="tf"?p.D:kind==="hand"?HANDWRITTEN:[].concat(p.A,p.B,p.C);
+  const count=kind==="tf"?4:5;
+  quizState={qs:pickUnseen(pool,count),idx:0,score:0,kind};
+  renderQuiz();
+}
+function renderQuiz(){
+  const box=$("quizBox"); if(!quizState)return;
+  if(quizState.idx>=quizState.qs.length){
+    box.innerHTML='<div class="card"><h3>Hoàn thành lượt ôn</h3><p>Em đúng <b>'+quizState.score+"/"+quizState.qs.length+"</b> câu.</p></div>";
+    progress.quizDone=(progress.quizDone||0)+1; saveProgress(); addXp(quizState.score*10,"hoàn thành lượt ôn"); quizState=null; return;
+  }
+  const q=quizState.qs[quizState.idx];
+  box.innerHTML='<div class="card"><p class="small muted">'+esc(q.group)+" · Câu "+(quizState.idx+1)+"/"+quizState.qs.length+'</p><h3>'+esc(q.text)+"</h3>"
+    +q.choices.map((c,i)=>'<button class="choice" data-choice="'+i+'" type="button">'+esc(c)+"</button>").join("")
+    +'<div id="quizFeedback"></div></div>';
+  box.querySelectorAll("[data-choice]").forEach(btn=>btn.onclick=()=>{
+    const chosen=Number(btn.dataset.choice), right=chosen===q.answer;
+    if(right)quizState.score++;
+    box.querySelectorAll("[data-choice]").forEach((b,i)=>{ b.disabled=true;
+      if(i===q.answer)b.classList.add("correct"); else if(i===chosen)b.classList.add("wrong"); });
+    $("quizFeedback").innerHTML='<p><b>'+(right?"Đúng rồi.":"Chưa đúng.")+"</b> "+esc(q.explain)+'</p><button class="btn block" id="quizNextBtn" type="button">Câu tiếp theo</button>';
+    $("quizNextBtn").onclick=()=>{ quizState.idx++; renderQuiz(); };
+  });
+}
+let gameState=null,gameTimer=null;
+function startTimedGame(){
+  const p=pools(); const qs=pickUnseen([].concat(p.A,p.B,p.C),10);
+  gameState={qs,idx:0,score:0,left:45};
+  clearInterval(gameTimer);
+  gameTimer=setInterval(()=>{ if(!gameState){clearInterval(gameTimer);return;}
+    gameState.left--; const el=$("gameTime"); if(el)el.textContent=gameState.left;
+    if(gameState.left<=0)finishTimedGame(); },1000);
+  renderTimedGame();
+}
+function renderTimedGame(){
+  const box=$("gameBox"); if(!gameState)return;
+  if(gameState.idx>=gameState.qs.length){ finishTimedGame(); return; }
+  const q=gameState.qs[gameState.idx];
+  box.innerHTML='<div class="card"><p>Còn <b id="gameTime">'+gameState.left+'</b> giây · Điểm '+gameState.score+" · Câu "+(gameState.idx+1)+"/"+gameState.qs.length+"</p><h3>"+esc(q.text)+"</h3>"
+    +q.choices.map((c,i)=>'<button class="choice" data-gchoice="'+i+'" type="button">'+esc(c)+"</button>").join("")+"</div>";
+  box.querySelectorAll("[data-gchoice]").forEach(btn=>btn.onclick=()=>{
+    if(Number(btn.dataset.gchoice)===q.answer)gameState.score++;
+    gameState.idx++; renderTimedGame(); });
+}
+function finishTimedGame(){
+  clearInterval(gameTimer); if(!gameState)return;
+  const score=gameState.score,total=gameState.qs.length; gameState=null;
+  $("gameBox").innerHTML='<div class="card"><h3>Hết thử thách</h3><p>Em đúng <b>'+score+"/"+total+"</b> câu.</p></div>";
+  progress.gameDone=(progress.gameDone||0)+1; saveProgress(); addXp(score*5,"thử thách tính giờ");
+}
+const ZONE_ITEMS=[["Sở thích âm nhạc",0],["Mật khẩu tài khoản",2],["Số điện thoại cá nhân",1],["Mã OTP",2],["Môn học yêu thích",0],
+ ["Địa chỉ nhà",1],["Ảnh riêng tư nhạy cảm",2],["Tên trường em học",0],["Lịch học thêm",1],["Số tài khoản ngân hàng",2],
+ ["Biệt danh trong game",0],["Vị trí nhà theo thời gian thực",2]];
+const ZONE_LABELS=["Công khai phù hợp","Chỉ người tin cậy","Tuyệt đối không chia sẻ"];
+let zoneState=null;
+function startZoneGame(){ zoneState={items:ZONE_ITEMS.slice().sort(()=>Math.random()-0.5).slice(0,8),idx:0,score:0}; renderZone(); }
+function renderZone(){
+  const box=$("zoneBox"); if(!zoneState)return;
+  if(zoneState.idx>=zoneState.items.length){
+    box.innerHTML='<div class="card"><h3>Hoàn thành phân vùng</h3><p>Em đúng <b>'+zoneState.score+"/"+zoneState.items.length+"</b>.</p></div>";
+    progress.gameDone=(progress.gameDone||0)+1; saveProgress(); addXp(zoneState.score*5,"phân vùng dữ liệu"); zoneState=null; return; }
+  const item=zoneState.items[zoneState.idx];
+  box.innerHTML='<div class="card"><p class="small muted">Thông tin '+(zoneState.idx+1)+"/"+zoneState.items.length+'</p><h3>'+esc(item[0])+"</h3>"
+    +ZONE_LABELS.map((z,i)=>'<button class="choice" data-zone="'+i+'" type="button">'+esc(z)+"</button>").join("")
+    +'<div id="zoneFeedback"></div></div>';
+  box.querySelectorAll("[data-zone]").forEach(btn=>btn.onclick=()=>{
+    const chosen=Number(btn.dataset.zone),right=chosen===item[1]; if(right)zoneState.score++;
+    box.querySelectorAll("[data-zone]").forEach((b,i)=>{b.disabled=true;if(i===item[1])b.classList.add("correct");else if(i===chosen)b.classList.add("wrong");});
+    $("zoneFeedback").innerHTML='<p><b>'+(right?"Đúng rồi.":"Chưa đúng.")+'</b> Vùng đúng: '+esc(ZONE_LABELS[item[1]])+'.</p><button class="btn block" id="zoneNextBtn" type="button">Tiếp theo</button>';
+    $("zoneNextBtn").onclick=()=>{zoneState.idx++;renderZone();};
+  });
+}
+
+/* ===== QUẢN TRỊ ===== */
+function letterTime(l){ const t=Date.parse(l.createdAt||l.created_at||""); return Number.isFinite(t)?t:0; }
+function weekLabel(time){
+  const d=new Date(time); if(!Number.isFinite(d.getTime()))return "Không rõ tuần";
+  const date=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));
+  const day=date.getUTCDay()||7; date.setUTCDate(date.getUTCDate()+4-day);
+  const yearStart=new Date(Date.UTC(date.getUTCFullYear(),0,1));
+  const week=Math.ceil((((date-yearStart)/86400000)+1)/7);
+  return date.getUTCFullYear()+"-W"+String(week).padStart(2,"0");
+}
+function computeStats(letters,sos){
+  const now=Date.now(), byGrade={},byTopic={},byLevel={},byWeek={};
+  let handled=0,last7Days=0;
+  letters.forEach(l=>{ byGrade[l.grade]=(byGrade[l.grade]||0)+1;
+    const label=topicLabel(l.topic); byTopic[label]=(byTopic[label]||0)+1;
+    byLevel[l.level]=(byLevel[l.level]||0)+1; if(l.handled)handled++;
+    const t=letterTime(l); if(t&&now-t<=7*86400000&&t<=now)last7Days++;
+    const w=weekLabel(t); byWeek[w]=(byWeek[w]||0)+1; });
+  return {total:letters.length,urgent:byLevel["Khẩn cấp"]||0,normal:byLevel["Bình thường"]||0,
+    handled,unhandled:letters.length-handled,last7Days,sos:sos.length,byGrade,byTopic,byLevel,byWeek};
+}
+function normalizeByWeek(value){
+  if(!value)return null;
+  const num=(...vals)=>{ for(const v of vals){ if(v!=null&&v!=="")return Number(v)||0; } return null; };
+  if(Array.isArray(value))return value.map(x=>{
+    const weekStart=String(x.weekStart||"");
+    return {week:String(weekStart||x.week||x.label||x.name||""),weekStart,
+      count:num(x.total,x.count)??0,total:num(x.total,x.count)??0,
+      urgent:num(x.urgent),handled:num(x.handled)};
+  }).filter(x=>x.week);
+  if(typeof value==="object")return Object.keys(value).sort().map(week=>{
+    const x=value[week];
+    if(x&&typeof x==="object")return {week,weekStart:String(x.weekStart||""),
+      count:num(x.total,x.count)??0,total:num(x.total,x.count)??0,
+      urgent:num(x.urgent),handled:num(x.handled)};
+    return {week,weekStart:"",count:Number(x)||0,total:Number(x)||0,urgent:null,handled:null};
+  });
+  return null;
+}
+async function renderStats(){
+  const box=$("statsBox"); box.innerHTML="<p class='muted'>Đang tải...</p>";
+  try{
+    const letters=await adminLetters({}); const sos=await adminSosList();
+    let backendStats=lastAdminStats;
+    if(apiBase()&&!backendStats){
+      try{ const d=await api("/api/admin/stats",{headers:authHeaders()}); backendStats=d.stats||d; }
+      catch(e){ backendStats=null; }
+    }
+    const computed=computeStats(letters,sos);
+    const pick=(...keys)=>{ for(const k of keys){ if(backendStats&&backendStats[k]!=null&&backendStats[k]!=="")return Number(backendStats[k])||0; } return null; };
+    const total=pick("total","totalLetters")??computed.total;
+    const urgent=pick("urgent","urgentLetters")??computed.urgent;
+    const handled=pick("handled","handledLetters")??computed.handled;
+    const unhandled=pick("unhandled","unhandledLetters")??computed.unhandled;
+    const last7Days=pick("last7Days","last7","recent7Days")??computed.last7Days;
+    const byWeek=normalizeByWeek(backendStats&&backendStats.byWeek)||normalizeByWeek(computed.byWeek);
+    const byGrade=computed.byGrade,byTopic=computed.byTopic;
+    const maxG=Math.max(1,...Object.values(byGrade));
+    box.innerHTML='<div class="stat-grid"><div class="stat"><b>'+total+'</b>Tổng thư</div><div class="stat"><b>'+urgent+'</b>Khẩn cấp</div><div class="stat"><b>'+unhandled+'</b>Chưa xử lý</div><div class="stat"><b>'+handled+'</b>Đã xử lý</div><div class="stat"><b>'+last7Days+'</b>7 ngày gần nhất</div><div class="stat"><b>'+sos.length+'</b>Tín hiệu SOS</div></div>'
+      +"<h3>Theo khối</h3>"+[6,7,8,9].map(g=>'<p>Khối '+g+': <b>'+(byGrade[g]||0)+'</b></p><div class="bar"><i style="width:'+Math.round((byGrade[g]||0)/maxG*100)+'%"></i></div>').join("")
+      +"<h3>Theo chủ đề</h3>"+TOPICS.map(t=>"<p>"+esc(t.label)+": <b>"+(byTopic[t.label]||0)+"</b></p>").join("")
+      +"<h3>Theo tuần</h3>"+(byWeek&&byWeek.length?byWeek.map(x=>"<p>"+esc(x.weekStart?"Tuần bắt đầu "+x.weekStart:x.week)+": <b>"+x.count+"</b> thư"+(x.urgent!=null?" · <b>"+x.urgent+"</b> khẩn cấp":"")+(x.handled!=null?" · <b>"+x.handled+"</b> đã xử lý":"")+"</p>").join(""):'<p class="muted">Chưa có dữ liệu theo tuần.</p>');
+  }catch(e){ box.innerHTML='<p>'+esc(e.message)+"</p>"; }
+}
+async function renderAdminLetters(){
+  const box=$("adminLettersBox"); box.innerHTML="<p class='muted'>Đang tải...</p>";
+  const filter={grade:$("filterGrade").value,topic:$("filterTopic").value,level:$("filterLevel").value,handled:$("filterHandled").value,school:$("filterSchool").value};
+  try{
+    const letters=await adminLetters(filter);
+    const schoolFilter=$("filterSchool"); const selectedSchool=filter.school;
+    schoolFilter.innerHTML='<option value="">Tất cả các trường</option>'+lastAdminSchools.map(name=>'<option value="'+esc(name)+'">'+esc(name)+'</option>').join("");
+    schoolFilter.value=lastAdminSchools.includes(selectedSchool)?selectedSchool:"";
+    if(!letters.length){ box.innerHTML='<p class="muted">Chưa có thư phù hợp bộ lọc.</p>'; return; }
+    box.innerHTML=letters.map(l=>'<div class="card"><p><span class="chip '+(l.level==="Khẩn cấp"?"urgent":"")+'">'+esc(l.level||"")+'</span> <span class="chip '+(l.handled?"":"amber")+'">'+(l.handled?"Đã xử lý":"Chưa xử lý")+'</span> <b>Khối '+esc(l.grade)+" · "+esc(l.fullName||l.nickname||"Ẩn danh")+"</b>"+(l.schoolName?' · <span class="school-badge">'+esc(l.schoolName)+(l.className?' · lớp '+esc(l.className):'')+'</span>':"")+" · "+esc(topicLabel(l.topic))+'</p>'
+      +((l.code||l.threadCode)?'<p class="small muted">Mã luồng: '+esc(l.code||l.threadCode)+"</p>":"")
+      +"<p>"+esc(l.content)+'</p><p class="small muted">Tóm tắt sàng lọc: '+esc(l.summary||"")+"<br>Căn cứ: "+esc(normalizeReasons(l.reasons).join("; "))+"</p>"
+      +(l.reply?'<p><b>Đã phản hồi:</b> '+esc(l.reply)+"</p>":"")
+      +'<textarea id="reply-'+esc(l.id)+'" rows="3" placeholder="Phản hồi tới học sinh">'+esc(l.reply||"")+"</textarea>"
+      +'<div class="row"><button class="btn" data-reply="'+esc(l.id)+'" type="button">Gửi phản hồi</button>'
+      +'<button class="btn ghost" data-handled="'+esc(l.id)+'" data-handled-state="'+String(!!l.handled)+'" type="button">'+(l.handled?"Bỏ đánh dấu đã xử lý":"Đánh dấu đã xử lý")+'</button>'
+      +'<button class="btn red" data-delletter="'+esc(l.id)+'" type="button">Xóa thư</button></div></div>').join("");
+    box.querySelectorAll("[data-reply]").forEach(b=>b.onclick=async()=>{
+      const id=b.dataset.reply,reply=$("reply-"+CSS.escape(id)).value.trim(); if(!reply){toast("Hãy nhập phản hồi.");return;}
+      try{ if(apiBase()) await api("/api/admin/letters/"+encodeURIComponent(id)+"/reply",{method:"POST",headers:authHeaders(),body:JSON.stringify({reply})});
+        else { const all=LocalDB.letters(); const l=all.find(x=>String(x.id)===String(id)); if(l)l.reply=reply; LocalDB.saveLetters(all); }
+        toast("Đã gửi phản hồi."); renderAdminLetters(); }catch(e){ toast(e.message); } });
+    box.querySelectorAll("[data-handled]").forEach(b=>b.onclick=async()=>{
+      const id=b.dataset.handled, handled=b.dataset.handledState!=="true";
+      try{ if(apiBase()) await api("/api/admin/letters/"+encodeURIComponent(id)+"/handled",{method:"POST",headers:authHeaders(),body:JSON.stringify({handled})});
+        else { const all=LocalDB.letters(); const l=all.find(x=>String(x.id)===String(id)); if(l){ l.handled=handled; l.handledAt=handled?Date.now():null; l.status=handled?"handled":"unhandled"; } LocalDB.saveLetters(all); }
+        toast(handled?"Đã đánh dấu đã xử lý.":"Đã bỏ đánh dấu đã xử lý."); renderAdminLetters(); }catch(e){ toast(e.message); } });
+    box.querySelectorAll("[data-delletter]").forEach(b=>b.onclick=async()=>{
+      if(!confirm("Xóa thư này?"))return; const id=b.dataset.delletter;
+      try{ if(apiBase()) await api("/api/admin/letters/"+encodeURIComponent(id),{method:"DELETE",headers:authHeaders()});
+        else LocalDB.saveLetters(LocalDB.letters().filter(x=>String(x.id)!==String(id)));
+        toast("Đã xóa thư."); renderAdminLetters(); }catch(e){ toast(e.message); } });
+  }catch(e){ box.innerHTML='<p>'+esc(e.message)+"</p>"; }
+}
+async function renderAdminSos(){
+  const box=$("adminSosBox"); box.innerHTML="<p class='muted'>Đang tải...</p>";
+  try{
+    const list=await adminSosList();
+    if(!list.length){ box.innerHTML='<p class="muted">Chưa có tín hiệu SOS.</p>'; return; }
+    box.innerHTML='<table><thead><tr><th>Giờ</th><th>Khối / tên</th><th>Vĩ độ</th><th>Kinh độ</th><th>±m</th><th></th></tr></thead><tbody>'
+      +list.map(s=>"<tr><td>"+esc(s.createdAt?new Date(s.createdAt).toLocaleString("vi-VN"):"")+"</td><td>"+esc(s.grade||"")+" / "+esc(s.fullName||s.nickname||"Ẩn danh")+(s.schoolName?"<br><span class='small muted'>"+esc(s.schoolName)+(s.className?" · lớp "+esc(s.className):"")+"</span>":"")
+        +(s.note?"<br><span class='small muted'>"+esc(s.note)+"</span>":"")+"</td><td>"+esc(s.lat==null?"—":Number(s.lat).toFixed(4))+"</td><td>"+esc(s.lng==null?"—":Number(s.lng).toFixed(4))+"</td><td>"+esc(s.accuracy==null?"—":s.accuracy)+"</td><td>"
+        +(s.lat!=null&&s.lng!=null?'<a href="https://www.google.com/maps?q='+encodeURIComponent(s.lat)+","+encodeURIComponent(s.lng)+'" target="_blank" rel="noopener">Bản đồ</a><br>':"")
+        +'<button class="btn ghost" data-delsos="'+esc(s.id)+'" type="button">Xóa</button></td></tr>').join("")+"</tbody></table>";
+    box.querySelectorAll("[data-delsos]").forEach(b=>b.onclick=async()=>{
+      if(!confirm("Xóa tín hiệu SOS này?"))return; const id=b.dataset.delsos;
+      try{ if(apiBase()) await api("/api/admin/sos/"+encodeURIComponent(id),{method:"DELETE",headers:authHeaders()});
+        else LocalDB.saveSos(LocalDB.sos().filter(x=>String(x.id)!==String(id)));
+        toast("Đã xóa SOS."); renderAdminSos(); }catch(e){ toast(e.message); } });
+  }catch(e){ box.innerHTML='<p>'+esc(e.message)+"</p>"; }
+}
+function googleSyncStatusText(d){
+  const x=(d&&d.status&&typeof d.status==="object")?Object.assign({},d,d.status):(d||{});
+  const parts=[];
+  if(x.configured!=null)parts.push(x.configured?"Đã cấu hình":"Chưa cấu hình");
+  if(x.enabled!=null)parts.push(x.enabled?"Đang bật":"Đang tắt");
+  if(x.mode)parts.push("Chế độ: "+(x.mode==="full"?"đầy đủ":"tóm tắt"));
+  const pending=x.pending!=null?x.pending:(x.pendingCount!=null?x.pendingCount:x.queued);
+  const failed=x.failed!=null?x.failed:x.failedCount;
+  const sent=x.sent!=null?x.sent:x.sentCount;
+  if(pending!=null)parts.push("Đang chờ: "+pending);
+  if(failed!=null)parts.push("Lỗi: "+failed);
+  if(sent!=null)parts.push("Đã gửi: "+sent);
+  const last=x.lastSyncAt||x.lastSyncedAt||x.updatedAt;
+  if(last)parts.push("Đồng bộ gần nhất: "+last);
+  if(x.lastError)parts.push("Lỗi gần nhất: "+x.lastError);
+  if(x.message)parts.push(String(x.message));
+  return parts.length?parts.join(" · "):"Máy chủ đã phản hồi trạng thái đồng bộ Google.";
+}
+async function loadGoogleSyncStatus(){
+  const box=$("googleSyncStatus"); if(!box)return;
+  if(!apiBase()){ box.textContent="Chưa có backend nên chưa đồng bộ Google được."; return; }
+  box.textContent="Đang kiểm tra trạng thái đồng bộ Google...";
+  try{ const d=await api("/api/admin/google-sync/status",{headers:authHeaders()});
+    box.textContent="Trạng thái đồng bộ Google: "+googleSyncStatusText(d);
+  }catch(e){ box.textContent="Chưa lấy được trạng thái đồng bộ Google: "+e.message; }
+}
+async function renderAdminConfig(){
+  if(apiBase()&&!adminConfigLoaded){ await loadAdminConfig(); }
+  const c=adminCfg();
+  $("adminConfigBox").innerHTML=
+   '<label>Mã trường (demo/local)</label><input id="cfgSchool" value="'+esc(c.demoSchoolCode)+'">'
+  +'<label>Hotline trường</label><input id="cfgHotline" value="'+esc(c.hotline)+'" placeholder="Số điện thoại thật">'
+  +'<label>Webhook URL</label><input id="cfgWebhook" value="'+esc(c.webhookUrl||"")+'" placeholder="URL webhook HTTPS (backend xử lý)">'
+  +'<label>Email nhận thông báo (notifyEmail)</label><input id="cfgEmail" value="'+esc(c.notifyEmail||"")+'" placeholder="email@truong.edu.vn">'
+  +'<h3 style="margin:18px 0 6px">Đồng bộ Google Drive / Sheets / Email</h3>'
+  +'<p class="small" style="border:1px solid var(--amber,#d97706);border-radius:10px;padding:10px"><b>Lưu ý quyền riêng tư:</b> chế độ <b>Tóm tắt (summary)</b> là mặc định và không gửi toàn văn thư, biệt danh hay GPS. Chế độ <b>Đầy đủ (full)</b> sẽ gửi dữ liệu nhạy cảm của học sinh sang Google của nhà trường, chỉ bật khi nhà trường đã phê duyệt và kiểm soát quyền truy cập. Email chỉ nhận tóm tắt, kể cả ở chế độ đầy đủ.</p>'
+  +'<label>Google Apps Script Web App URL</label><input id="cfgGoogleSyncUrl" type="url" value="'+esc(c.googleSyncUrl||"")+'" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off">'
+  +'<label style="display:flex;gap:8px;align-items:center"><input id="cfgGoogleSyncEnabled" type="checkbox" '+(c.googleSyncEnabled?"checked":"")+'> Bật đồng bộ Google</label>'
+  +'<label>Chế độ đồng bộ</label><select id="cfgGoogleSyncMode"><option value="summary" '+(c.googleSyncMode!=="full"?"selected":"")+'>Tóm tắt (summary) — khuyến nghị</option><option value="full" '+(c.googleSyncMode==="full"?"selected":"")+'>Đầy đủ (full) — dữ liệu nhạy cảm</option></select>'
+  +'<label style="display:flex;gap:8px;align-items:center"><input id="cfgGoogleSyncSheets" type="checkbox" '+(c.googleSyncSheets?"checked":"")+'> Ghi Google Sheets</label>'
+  +'<label style="display:flex;gap:8px;align-items:center"><input id="cfgGoogleSyncDrive" type="checkbox" '+(c.googleSyncDrive?"checked":"")+'> Lưu Google Drive</label>'
+  +'<label style="display:flex;gap:8px;align-items:center"><input id="cfgGoogleSyncEmail" type="checkbox" '+(c.googleSyncEmail?"checked":"")+'> Gửi email tóm tắt tới notifyEmail</label>'
+  +'<p class="small" id="googleSyncStatus" aria-live="polite">Đang kiểm tra trạng thái đồng bộ Google...</p>'
+  +'<div class="row"><button class="btn ghost" id="googleSyncTestBtn" type="button">Gửi thử Google</button><button class="btn ghost" id="googleSyncRetryBtn" type="button">Gửi lại mục chờ</button></div>'
+  +'<p class="small" id="googleSyncResult" aria-live="polite"></p>'
+  +'<label>Người sáng lập</label><input id="cfgFounder" value="'+esc(c.founder.name)+'">'
+  +'<label>Lớp người sáng lập</label><input id="cfgFounderClass" value="'+esc(c.founder.className||"")+'">'
+  +'<label>Giáo viên hướng dẫn</label><input id="cfgTeacher" value="'+esc(c.founder.teacher||"")+'">'
+  +'<label>Lời nhắn người sáng lập</label><textarea id="cfgFounderMsg" rows="3">'+esc(c.founder.message||"")+"</textarea>"
+  +'<label>Liên hệ nhà trường</label><input id="cfgContact" value="'+esc(c.contact)+'">'
+  +'<label>Ghi chú quy trình xử lý thư</label><textarea id="cfgProcessNote" rows="3" placeholder="Ai kiểm tra, xử lý thế nào...">'+esc(c.processNote||"")+"</textarea>"
+  +'<label>Thời gian phản hồi dự kiến</label><input id="cfgResponseTime" value="'+esc(c.responseTime||"")+'" placeholder="Ví dụ: trong giờ hành chính của trường">'
+  +'<label>Số ngày lưu dữ liệu</label><input id="cfgRetentionDays" type="number" min="0" step="1" value="'+esc(c.retentionDays==null?"":c.retentionDays)+'" placeholder="Để trống nếu nhà trường chưa chốt">'
+  +'<label>Ghi chú quyền riêng tư</label><textarea id="cfgPrivacyNote" rows="3" placeholder="Ai được xem, lưu/xóa dữ liệu...">'+esc(c.privacyNote||"")+"</textarea>"
+  +'<label>API base (backend)</label><input id="cfgApi" value="'+esc(c.apiBase)+'" placeholder="https://...workers.dev">'
+  +'<button class="btn block" id="cfgSaveBtn" type="button">Lưu cấu hình</button>'
+  +'<button class="btn ghost block" id="webhookTestBtn" type="button" style="margin-top:10px">Gửi thử webhook</button>'
+  +'<p class="small" id="webhookTestResult" aria-live="polite"></p>'
+  +'<p class="small muted">Mã trường/mật khẩu thật phải đặt ở secret của backend, không ghi vào file app. Đổi API base xong cần tải lại trang và đăng nhập lại quản trị.</p>';
+  $("cfgSaveBtn").onclick=async()=>{
+    const googleSyncUrl=$("cfgGoogleSyncUrl").value.trim();
+    const googleSyncEnabled=$("cfgGoogleSyncEnabled").checked;
+    const googleSyncMode=$("cfgGoogleSyncMode").value==="full"?"full":"summary";
+    if(googleSyncEnabled&&!/^https:\/\//i.test(googleSyncUrl)){ toast("Hãy nhập Google Apps Script Web App URL bắt đầu bằng https:// trước khi bật đồng bộ."); return; }
+    if(googleSyncEnabled&&googleSyncMode==="full"&&!confirm("Chế độ đầy đủ sẽ gửi dữ liệu nhạy cảm của học sinh sang Google của nhà trường. Nhà trường đã phê duyệt và kiểm soát quyền truy cập chưa?"))return;
+    const next={hotline:$("cfgHotline").value.trim(),webhookUrl:$("cfgWebhook").value.trim(),
+      notifyEmail:$("cfgEmail").value.trim(),googleSyncUrl,googleSyncEnabled,googleSyncMode,
+      googleSyncSheets:$("cfgGoogleSyncSheets").checked,googleSyncDrive:$("cfgGoogleSyncDrive").checked,
+      googleSyncEmail:$("cfgGoogleSyncEmail").checked,contact:$("cfgContact").value.trim(),
+      processNote:$("cfgProcessNote").value.trim(),responseTime:$("cfgResponseTime").value.trim(),
+      retentionDays:$("cfgRetentionDays").value.trim()===""?"":Number($("cfgRetentionDays").value),
+      privacyNote:$("cfgPrivacyNote").value.trim(),
+      founder:{name:$("cfgFounder").value.trim(),className:$("cfgFounderClass").value.trim(),teacher:$("cfgTeacher").value.trim(),message:$("cfgFounderMsg").value.trim()}};
+    const localNext=Object.assign({},next,{demoSchoolCode:$("cfgSchool").value.trim(),apiBase:$("cfgApi").value.trim()});
+    try{
+      if(apiBase()){ const d=await api("/api/admin/config",{method:"POST",headers:authHeaders(),body:JSON.stringify(next)});
+        remoteConfig=Object.assign({},remoteConfig,next,{founder:Object.assign({},remoteConfig.founder||{},next.founder)},normalizeConfig(d,true));
+        adminConfigLoaded=true; publicConfigLoaded=true; }
+      localConfig=Object.assign({},localConfig,localNext); store.set("admin_config",localConfig);
+      updateDemoBanner(); toast("Đã lưu cấu hình."); loadGoogleSyncStatus();
+    }catch(e){ toast("Chưa lưu được: "+e.message); }
+  };
+  $("webhookTestBtn").onclick=async()=>{
+    const result=$("webhookTestResult");
+    if(!apiBase()){ result.textContent="Chưa có backend nên không gửi thử webhook được."; return; }
+    result.textContent="Đang gửi thử webhook...";
+    try{ const d=await api("/api/admin/webhook/test",{method:"POST",headers:authHeaders(),body:JSON.stringify({})});
+      result.textContent="Kết quả gửi thử webhook: "+((d&&(d.message||d.status))||(d&&d.ok?"thành công":"đã nhận phản hồi từ máy chủ"))+".";
+    }catch(e){ result.textContent="Gửi thử webhook chưa thành công: "+e.message; }
+  };
+  const googleAction=async(path,label)=>{
+    const result=$("googleSyncResult");
+    if(!apiBase()){ result.textContent="Chưa có backend nên không "+label+" được."; return; }
+    result.textContent="Đang "+label+"...";
+    try{ const d=await api(path,{method:"POST",headers:authHeaders(),body:JSON.stringify({})});
+      const detail=(d&&(d.message||d.status))||(d&&d.ok?"thành công":"đã nhận phản hồi từ máy chủ");
+      const counts=d&&(d.pending!=null||d.failed!=null||d.sent!=null)?" · Đang chờ: "+(d.pending||0)+" · Lỗi: "+(d.failed||0)+" · Đã gửi: "+(d.sent||0):"";
+      result.textContent="Kết quả "+label+": "+detail+counts+".";
+    }catch(e){ result.textContent=label+" chưa thành công: "+e.message; }
+    loadGoogleSyncStatus();
+  };
+  $("googleSyncTestBtn").onclick=()=>googleAction("/api/admin/google-sync/test","gửi thử Google");
+  $("googleSyncRetryBtn").onclick=()=>googleAction("/api/admin/google-sync/retry","gửi lại mục chờ");
+  loadGoogleSyncStatus();
+}
+async function exportCSV(){
+  try{
+    let csv;
+    if(apiBase()){ const res=await fetch(apiBase()+"/api/admin/export.csv",{headers:authHeaders()});
+      if(!res.ok)throw new Error("Máy chủ trả lỗi "+res.status); csv=await res.text(); }
+    else csv=buildCSV(await adminLetters({}));
+    const blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"});
+    const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="lang-nghe-thu.csv"; a.click();
+    toast("Đã xuất CSV.");
+  }catch(e){ toast("Chưa xuất được CSV: "+e.message); }
+}
+
+
+/* ===== GÓC AN TOÀN V5: cảm xúc, Bạn Lắng Nghe, cẩm nang, biết ơn, phụ huynh ===== */
+const MOODS=[
+  {label:"Rất tệ",color:"#BFD4F2",mouth:"M9 21q5-5 10 0",message:"Hôm nay nặng nề quá phải không? Em không phải gánh một mình. Em có thể kể cho Bạn Lắng Nghe, viết thư cho thầy cô hoặc bấm SOS nếu cần giúp ngay.",actions:[["Trò chuyện","chat"],["Viết thư","letter"],["SOS","sos"]]},
+  {label:"Hơi buồn",color:"#CFE3EE",mouth:"M9 20q5-3 10 0",message:"Cảm ơn em đã nói thật. Kể ra một chút hoặc hít thở chậm có thể giúp em nhẹ lòng hơn.",actions:[["Trò chuyện","chat"],["Hít thở","kit"]]},
+  {label:"Bình thường",color:"#E3E8C4",mouth:"M9 19h10",message:"Một ngày bình thường cũng quý. Nếu có điều gì lấn cấn, em cứ kể nhé.",actions:[["Cẩm nang","kit"],["Ôn bài","quiz"]]},
+  {label:"Khá ổn",color:"#FBE2A3",mouth:"M9 17q5 4 10 0",message:"Nghe thật tốt! Em thử viết một lời cảm ơn gửi ai đó nhé.",actions:[["Hộp thư biết ơn","thanks"],["Ôn bài","quiz"]]},
+  {label:"Rất vui",color:"#FFC98B",mouth:"M8 16q6 7 12 0",message:"Tuyệt quá! Niềm vui của em có thể lan sang người khác đấy.",actions:[["Hộp thư biết ơn","thanks"],["Trò chuyện","chat"]]}
+];
+let selectedMood=null;
+function moodFace(mood){
+  return '<svg viewBox="0 0 28 28" width="42" height="42" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="'+mood.color+'"/><circle cx="10" cy="11" r="1.6" fill="#173331"/><circle cx="18" cy="11" r="1.6" fill="#173331"/><path d="'+mood.mouth+'" fill="none" stroke="#173331" stroke-width="1.8" stroke-linecap="round"/></svg>';
+}
+function runSafeAction(action){
+  if(action==="chat"||action==="kit"||action==="thanks"||action==="parent")openSafe(action);
+  else if(action==="letter")openMailbox("content");
+  else if(action==="find")openMailbox("thread");
+  else if(action==="quiz")openQuiz();
+  else if(action==="sos")$("sosBtn").click();
+  else if(action==="parent-info")showInfo("parents");
+}
+function renderMood(){
+  const row=$("moodRow"); if(!row)return;
+  row.innerHTML=MOODS.map((m,i)=>'<button class="mood-btn" type="button" data-mood="'+i+'" aria-pressed="'+(selectedMood===i)+'">'+moodFace(m)+'<span>'+esc(m.label)+'</span></button>').join("");
+  row.querySelectorAll("[data-mood]").forEach(btn=>btn.onclick=()=>{
+    selectedMood=Number(btn.dataset.mood); renderMood();
+    const selectedBtn=row.querySelector('[data-mood="'+selectedMood+'"]'); if(selectedBtn)selectedBtn.focus();
+    const mood=MOODS[selectedMood], box=$("moodResult"); box.innerHTML="";
+    const p=document.createElement("p"); p.textContent=mood.message; box.appendChild(p);
+    const actions=document.createElement("div"); actions.className="row";
+    mood.actions.forEach(a=>{ const b=document.createElement("button"); b.type="button"; b.className="btn ghost"; b.textContent=a[0];
+      b.onclick=()=>runSafeAction(a[1]); actions.appendChild(b); });
+    box.appendChild(actions);
+  });
+}
+function resetMood(){ selectedMood=null; const box=$("moodResult"); if(box)box.innerHTML=""; renderMood(); }
+
+function normalizeChatText(text){
+  return String(text||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").toLowerCase();
+}
+function isCrisisText(text){
+  const t=normalizeChatText(text);
+  return /(tu tu|muon chet|khong muon song|tu hai|cat tay|ket thuc cuoc doi|muon bien mat|ngu mai khong day|bi xam hai|xam hai tinh duc|bi so mo|so mo|ga gam|bao luc gia dinh|bi bao luc|bi danh|danh em|bo danh me|me danh con|con bi ban danh|bi ban danh|de doa giet|bi de doa|bat nat.*de doa|de doa.*bat nat|ep gui anh nhay cam)/.test(t);
+}
+const SAFE_CHAT_DEFAULTS={
+  student:{messages:[{from:"bot",text:"Chào em, mình là Bạn Lắng Nghe. Em muốn kể gì cũng được, mình sẽ đọc hết. Em đang nghĩ đến chuyện gì?"}],
+    chips:["Em đang áp lực vì sắp thi","Em bị bạn nói xấu trên mạng","Em buồn mà không biết kể ai","Có người lạ nhắn xin mã OTP"]},
+  parent:{messages:[{from:"bot",text:"Chào anh/chị. Đây là Góc Phụ Huynh, nơi cùng tìm hiểu tâm lý tuổi teen. Anh/chị đang băn khoăn điều gì?"}],
+    chips:["Con hay cáu gắt và đóng cửa phòng","Làm sao để con bớt chơi game?","Con áp lực điểm số nhưng không chịu chia sẻ","Tìm hiểu tâm lý tuổi dậy thì"]}
+};
+let safeChats=JSON.parse(JSON.stringify(SAFE_CHAT_DEFAULTS));
+let safeChatRendered={student:0,parent:0};
+const SAFE_KB={
+  student:[
+    {pattern:/(otp|mat khau|lua dao|link la|chuyen tien|trung thuong|quet ma qr)/,text:"Dừng lại nhé. Không đưa OTP, mật khẩu hay chuyển tiền cho ai qua tin nhắn. Em hãy chụp màn hình giữ bằng chứng, không bấm link lạ và báo người lớn hoặc thầy cô.",chips:[{label:"Mở cẩm nang an toàn",action:"kit"},{label:"Viết thư cho thầy cô",action:"letter"}]},
+    {pattern:/(bat nat|noi xau|che anh|co lap|tay chay|de doa|trieu|treu)/,text:"Mình rất tiếc em gặp chuyện này. Đó không phải lỗi của em. Em hãy lưu bằng chứng, chặn/báo cáo tài khoản và kể với thầy cô hoặc người lớn em tin. Em không cần đáp trả một mình.",chips:[{label:"Mình muốn gửi thư cho thầy cô",action:"letter"},{label:"Xem mẹo xử lý",action:"kit"}]},
+    {pattern:/(thi truot|so truot|rot mon)/,text:"Sợ thi trượt không có nghĩa là em kém. Em hãy chọn một phần bài quan trọng nhất, ôn từng bước nhỏ và hỏi thầy cô chỗ chưa hiểu. Điểm một kỳ thi không quyết định giá trị của em.",chips:[{label:"Hít thở 1 phút",action:"kit"},{label:"Viết thư cho thầy cô",action:"letter"}]},
+    {pattern:/(khong tap trung|mat tap trung|de xao nhang)/,text:"Em thử để điện thoại xa bàn học, học một phần nhỏ khoảng 25 phút rồi nghỉ 5 phút. Trước khi học, viết ra đúng một việc cần làm để đầu óc đỡ rối.",chips:[{label:"Xem cẩm nang",action:"kit"}]},
+    {pattern:/(day thi|co the|kinh nguyet|vo giong|mun|ngoai hinh)/,text:"Tuổi dậy thì có nhiều thay đổi về cơ thể và cảm xúc, nên em băn khoăn là điều bình thường. Nếu có điều làm em đau, lo kéo dài hoặc bị trêu chọc, em hãy nói với người lớn em tin, nhân viên y tế hoặc thầy cô.",chips:[{label:"Viết thư cho thầy cô",action:"letter"}]},
+    {pattern:/(thi|diem|hoc bai|ap luc|bai tap)/,text:"Áp lực học tập nặng thật. Em thử chia bài thành những phần nhỏ khoảng 25 phút, nghỉ 5 phút và ngủ đủ giấc. Nếu áp lực kéo dài, em hãy nói với bố mẹ hoặc thầy cô để được hỗ trợ.",chips:["Em sợ thi trượt","Em không tập trung được",{label:"Hít thở 1 phút",action:"kit"}]},
+    {pattern:/(bo me|gia dinh|cha me|cai nhau|bi la|bi mang)/,text:"Chuyện trong nhà đôi khi khó nói. Em có thể chọn lúc cả hai đều bình tĩnh để nói ra cảm giác của mình bằng câu “con thấy...”. Nếu khó mở lời hoặc em thấy không an toàn, em viết thư cho thầy cô cũng được.",chips:[{label:"Viết thư cho thầy cô",action:"letter"}]},
+    {pattern:/(buon|khoc|co don|chan|met|stress|lo lang|bat an)/,text:"Mình nghe em rồi. Cảm xúc này là thật và em được phép buồn. Em thử hít thở chậm vài lần, uống nước, rồi kể cho mình nghe điều gì làm em nặng lòng nhất nhé.",chips:[{label:"Mở mục hít thở",action:"kit"},"Em buồn mà không biết kể ai"]},
+    {pattern:/(ban be|ban than|lop|hieu lam|gian ban)/,text:"Chuyện bạn bè có lúc làm mình rối lòng. Em có thể nói rõ điều em cảm thấy, lắng nghe phía bạn và nhờ thầy cô giúp nếu chuyện vượt quá khả năng của hai bạn.",chips:["Em bị bạn nói xấu trên mạng",{label:"Viết thư cho thầy cô",action:"letter"}]},
+    {pattern:/(day thi|co the|kinh nguyet|vo giong|mun|ngoai hinh)/,text:"Tuổi dậy thì có nhiều thay đổi về cơ thể và cảm xúc, nên em băn khoăn là điều bình thường. Nếu có điều làm em đau, lo kéo dài hoặc bị trêu chọc, em hãy nói với người lớn em tin, nhân viên y tế hoặc thầy cô.",chips:[{label:"Viết thư cho thầy cô",action:"letter"}]},
+    {pattern:/(dien thoai|game|mang xa hoi|thuc khuya|mat ngu)/,text:"Điện thoại và game dễ làm mình khó dừng. Em thử đặt giờ tắt thông báo, để điện thoại xa bàn học/giường ngủ và thay bằng một hoạt động ngắn như đi bộ hoặc nghe nhạc.",chips:[{label:"Xem cẩm nang",action:"kit"}]}
+  ],
+  parent:[
+    {pattern:/(cau gat|dong cua|noi loan|day thi|tuoi teen|tuoi day thi)/,text:"Tuổi dậy thì thay đổi cả cơ thể lẫn cảm xúc, nên con dễ cáu và muốn riêng tư hơn. Anh/chị thử nói chuyện lúc con bình tĩnh, lắng nghe trước khi góp ý, tôn trọng không gian riêng nhưng vẫn giữ thói quen kết nối như bữa cơm chung.",chips:["Con không chịu nói chuyện với tôi",{label:"Dấu hiệu cần chú ý",action:"parent-info"}]},
+    {pattern:/(game|dien thoai|mang xa hoi|tiktok|youtube)/,text:"Thay vì cấm đột ngột, anh/chị cùng con thỏa thuận giờ chơi, hỏi con thích gì ở trò chơi đó và gợi ý hoạt động thay thế. Quy tắc áp dụng cho cả nhà thường giúp con dễ hợp tác hơn.",chips:[{label:"Dấu hiệu cần chú ý",action:"parent-info"}]},
+    {pattern:/(diem|ap luc|thi|khong chiu chia se|khong noi|im lang)/,text:"Con im lặng thường vì sợ làm cha mẹ thất vọng. Anh/chị hãy khen nỗ lực thay vì chỉ nhìn điểm, hỏi mở như “hôm nay có gì làm con mệt?”. Nếu con buồn kéo dài, thay đổi giấc ngủ/học tập rõ rệt, hãy nhờ giáo viên chủ nhiệm hoặc cán bộ tâm lý hỗ trợ.",chips:[{label:"Dấu hiệu cần chú ý",action:"parent-info"}]},
+    {pattern:/(bat nat|noi xau|che anh|de doa|bi ban)/,text:"Hãy bình tĩnh lắng nghe, tin con, giữ bằng chứng, chặn/báo cáo tài khoản và liên hệ nhà trường. Không tự xóa bằng chứng, không đáp trả thay con và gọi 111/113 khi có nguy hiểm.",chips:[{label:"Dấu hiệu cần chú ý",action:"parent-info"}]},
+    {pattern:/(otp|mat khau|lua dao|chuyen tien|link la)/,text:"Nhắc con dừng lại, không gửi OTP/mật khẩu, không chuyển tiền và không bấm link lạ. Giữ bằng chứng, kiểm chứng qua kênh chính thức và báo nhà trường/người lớn khi cần.",chips:[{label:"Dấu hiệu cần chú ý",action:"parent-info"}]}
+  ]
+};
+const SAFE_DEFAULT_REPLY={
+  student:"Mình đang lắng nghe. Em kể thêm một chút được không? Nếu chuyện này khiến em thấy nguy hiểm hoặc quá nặng nề, hãy nói với thầy cô hoặc bấm SOS.",
+  parent:"Cảm ơn anh/chị đã chia sẻ. Anh/chị có thể nói rõ hơn về biểu hiện của con: bắt đầu từ bao giờ và thay đổi thế nào? Nếu cần, hãy liên hệ giáo viên chủ nhiệm hoặc chuyên gia tâm lý."
+};
+function safeReplyFor(kind,text){
+  const t=normalizeChatText(text);
+  const found=(SAFE_KB[kind]||[]).find(item=>item.pattern.test(t));
+  return found?{text:found.text,chips:found.chips||[]}:{text:SAFE_DEFAULT_REPLY[kind],chips:SAFE_CHAT_DEFAULTS[kind].chips};
+}
+function chatEls(kind){
+  return kind==="parent"
+    ? {log:$("parentChatLog"),chips:$("parentChatChips"),input:$("parentChatInput"),send:$("parentChatSend"),mic:$("parentMicBtn"),clear:$("parentChatClear")}
+    : {log:$("studentChatLog"),chips:$("studentChatChips"),input:$("studentChatInput"),send:$("studentChatSend"),mic:$("studentMicBtn"),clear:$("studentChatClear")};
+}
+function renderSafeChat(kind){
+  const els=chatEls(kind); if(!els.log)return;
+  if(safeChats[kind].messages.length>60){ safeChats[kind].messages=safeChats[kind].messages.slice(-60); safeChatRendered[kind]=0; }
+  if(safeChatRendered[kind]>safeChats[kind].messages.length)safeChatRendered[kind]=0;
+  if(safeChatRendered[kind]===0)els.log.innerHTML="";
+  safeChats[kind].messages.slice(safeChatRendered[kind]).forEach(m=>{ const div=document.createElement("div");
+    div.className="chat-msg "+(m.from==="user"?"user":"bot"); div.textContent=m.text; els.log.appendChild(div); });
+  safeChatRendered[kind]=safeChats[kind].messages.length;
+  els.chips.innerHTML="";
+  (safeChats[kind].chips||[]).forEach(chip=>{
+    const label=typeof chip==="string"?chip:chip.label;
+    const action=typeof chip==="string"?"":chip.action;
+    const b=document.createElement("button"); b.type="button"; b.textContent=label;
+    b.onclick=()=>action?runSafeAction(action):sendSafeChat(kind,label);
+    els.chips.appendChild(b);
+  });
+  els.log.scrollTop=els.log.scrollHeight;
+}
+function sendSafeChat(kind,preset){
+  const els=chatEls(kind); const text=String(preset||els.input.value||"").trim().slice(0,500);
+  if(!text)return;
+  els.input.value="";
+  if(containsSecret(text)){
+    safeChats[kind].messages.push({from:"bot",text:"Mình không hiển thị hay lưu OTP/mật khẩu trong cuộc trò chuyện. Hãy xóa thông tin đó và không gửi cho bất kỳ ai qua tin nhắn."});
+    safeChats[kind].chips=[{label:"Mở cẩm nang an toàn",action:"kit"}];
+    renderSafeChat(kind); return;
+  }
+  safeChats[kind].messages.push({from:"user",text});
+  if(isCrisisText(text)){
+    safeChats[kind].messages.push({from:"bot",text:kind==="parent"
+      ?"Đây là tình huống cần người lớn hỗ trợ trực tiếp. Anh/chị hãy ở gần con, liên hệ nhà trường và gọi 111 nếu con đang gặp nguy hiểm."
+      :"Mình lo cho em. Đây là lúc cần người lớn hỗ trợ trực tiếp, không chỉ trò chuyện trong app."});
+    safeChats[kind].chips=[{label:"Viết thư cho thầy cô",action:"letter"},{label:"SOS",action:"sos"}];
+    renderSafeChat(kind); openCrisis(kind); return;
+  }
+  const reply=safeReplyFor(kind,text);
+  safeChats[kind].messages.push({from:"bot",text:reply.text});
+  safeChats[kind].chips=reply.chips;
+  renderSafeChat(kind);
+}
+function clearSafeChat(kind){
+  safeChats[kind]=JSON.parse(JSON.stringify(SAFE_CHAT_DEFAULTS[kind]));
+  safeChatRendered[kind]=0;
+  renderSafeChat(kind);
+}
+function clearSafeChats(){ clearSafeChat("student"); clearSafeChat("parent"); }
+function initSafeChat(kind){
+  const els=chatEls(kind); if(!els.send)return;
+  els.send.onclick=()=>sendSafeChat(kind);
+  els.input.addEventListener("keydown",e=>{ if(e.key==="Enter")sendSafeChat(kind); });
+  els.clear.onclick=()=>{ clearSafeChat(kind); toast("Đã xóa cuộc trò chuyện trên màn hình này."); };
+  els.mic.onclick=()=>{
+    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(!SR){ toast("Trình duyệt này chưa hỗ trợ nhập giọng nói tiếng Việt."); return; }
+    const rec=new SR(); rec.lang="vi-VN"; rec.interimResults=false;
+    rec.onresult=e=>{ els.input.value=e.results[0][0].transcript.slice(0,500); els.input.focus(); };
+    rec.onerror=()=>toast("Chưa nghe rõ, mình thử lại hoặc gõ nhé.");
+    try{ rec.start(); toast("Đang nghe... hãy nói tiếng Việt nhé."); }catch(e){ toast("Chưa mở được micro."); }
+  };
+  renderSafeChat(kind);
+}
+function renderCrisisHotline(){
+  const hotline=cfg().hotline;
+  $("crisisHotline").innerHTML=hotline?'<a class="btn amber block" href="tel:'+esc(hotline)+'">Gọi hotline trường: '+esc(hotline)+'</a>':'<span class="small muted">Hotline trường chưa được cấu hình.</span>';
+}
+function openCrisis(kind){
+  $("crisisTitle").textContent=kind==="parent"?"Cần hỗ trợ trực tiếp":"Mình lo cho em";
+  $("crisisText").textContent=kind==="parent"
+    ?"Nếu con đang gặp nguy hiểm hoặc có dấu hiệu tự hại/bị xâm hại/bị đánh, anh/chị hãy ở gần con, báo nhà trường và gọi 111 hoặc 113 ngay."
+    :"Em đang trải qua điều rất khó khăn. Bạn Lắng Nghe chỉ là gợi ý có sẵn nên không thể thay người thật lúc này. Em hãy nói ngay với người lớn em tin hoặc gọi 111.";
+  renderCrisisHotline();
+  $("crisisModal").classList.add("open");
+  $("crisisCloseBtn").focus();
+  loadPublicConfig().then(()=>{ if($("crisisModal").classList.contains("open"))renderCrisisHotline(); });
+}
+function closeCrisis(){ $("crisisModal").classList.remove("open"); }
+
+let breathTimer=null,breathStartedAt=0,breathPhase="";
+function stopBreathing(){
+  if(breathTimer)clearInterval(breathTimer);
+  breathTimer=null; breathPhase="";
+  const circle=$("breathCircle"); if(circle)circle.style.transform="scale(1)";
+}
+function startBreathing(){
+  const circle=$("breathCircle"),status=$("breathStatus"); if(!circle||!status)return;
+  stopBreathing(); breathStartedAt=Date.now();
+  const tick=()=>{
+    const elapsed=Date.now()-breathStartedAt;
+    if(elapsed>=60000){ stopBreathing(); circle.textContent="Em làm tốt lắm!"; status.textContent="Đã đủ 1 phút. Em có thể nghỉ hoặc bắt đầu lại."; return; }
+    const sec=(elapsed/1000)%14;
+    const phase=sec<4?"Hít vào":sec<8?"Giữ":"Thở ra";
+    circle.textContent=phase;
+    circle.style.transform=phase==="Hít vào"?"scale(1.28)":phase==="Giữ"?"scale(1.28)":"scale(1)";
+    if(phase!==breathPhase){ breathPhase=phase; status.textContent=phase==="Hít vào"?"Hít vào chậm trong 4 giây.":phase==="Giữ"?"Giữ hơi trong 4 giây.":"Thở ra chậm trong 6 giây."; }
+  };
+  tick(); breathTimer=setInterval(tick,250);
+}
+const CALM_PROMPTS=[
+  "Nhìn quanh và gọi tên 5 thứ em thấy, 4 thứ em nghe, 3 thứ em chạm được.",
+  "Uống một ngụm nước và thả lỏng vai trong 30 giây.",
+  "Viết ra một điều đang làm em lo và một bước nhỏ em có thể làm tiếp theo.",
+  "Đứng dậy vươn vai, đi bộ một vòng ngắn rồi quay lại.",
+  "Nghĩ về một người em tin và một câu em có thể nói để nhờ hỗ trợ.",
+  "Viết một lời cảm ơn nhỏ cho một người đã giúp em."
+];
+let lastCalmPrompt=-1;
+function nextCalmPrompt(){
+  let idx=Math.floor(Math.random()*CALM_PROMPTS.length);
+  if(CALM_PROMPTS.length>1&&idx===lastCalmPrompt)idx=(idx+1)%CALM_PROMPTS.length;
+  lastCalmPrompt=idx; $("calmPrompt").textContent=CALM_PROMPTS[idx];
+}
+
+function getGratitude(){
+  const list=store.get("gratitude",[]);
+  if(!Array.isArray(list))return [];
+  return list.filter(x=>x&&typeof x==="object"&&String(x.to||"").trim()&&String(x.msg||"").trim()).slice(0,50);
+}
+function renderGratitude(){
+  const box=$("thanksList"); if(!box)return;
+  const list=getGratitude(); box.innerHTML="";
+  if(!list.length){ const p=document.createElement("p"); p.className="muted";
+    p.textContent="Chưa có lời cảm ơn nào được lưu trên máy này."; box.appendChild(p); return; }
+  list.forEach(item=>{
+    const wrap=document.createElement("div"); wrap.className="thanks-item";
+    const title=document.createElement("b"); title.textContent="Gửi "+String(item.to).slice(0,80); wrap.appendChild(title);
+    const msg=document.createElement("p"); msg.textContent=String(item.msg).slice(0,500); wrap.appendChild(msg);
+    const from=document.createElement("p"); from.className="small muted";
+    from.textContent=item.from?String(item.from).slice(0,80):"Ẩn danh"; wrap.appendChild(from);
+    const row=document.createElement("div"); row.className="row";
+    const copy=document.createElement("button"); copy.type="button"; copy.className="btn ghost"; copy.textContent="Sao chép";
+    copy.onclick=async()=>{
+      const text="Gửi "+item.to+": "+item.msg+(item.from?" — "+item.from:"");
+      try{ await navigator.clipboard.writeText(text); toast("Đã sao chép lời cảm ơn."); }
+      catch(e){ const ta=document.createElement("textarea"); ta.value=text; document.body.appendChild(ta); ta.select();
+        document.execCommand("copy"); ta.remove(); toast("Đã sao chép lời cảm ơn."); }
+    };
+    const del=document.createElement("button"); del.type="button"; del.className="btn ghost"; del.textContent="Xóa";
+    del.onclick=()=>{ store.set("gratitude",getGratitude().filter(x=>x.id!==item.id)); renderGratitude(); toast("Đã xóa lời cảm ơn."); };
+    row.appendChild(copy); row.appendChild(del); wrap.appendChild(row); box.appendChild(wrap);
+  });
+}
+function saveGratitude(){
+  const to=$("thanksTo").value.trim().slice(0,80);
+  const msg=$("thanksMsg").value.trim().slice(0,500);
+  const from=$("thanksFrom").value.trim().slice(0,80);
+  if(!to||!msg){ toast("Em hãy nhập người nhận và lời nhắn nhé."); return; }
+  if(containsSecret(to)||containsSecret(msg)||containsSecret(from)){ toast("Không lưu OTP/mật khẩu trong lời cảm ơn."); return; }
+  const list=getGratitude();
+  if(list.length>=50){ toast("Đã đủ 50 lời cảm ơn trên máy. Em hãy xóa bớt trước khi lưu thêm."); return; }
+  list.unshift({id:uid(),to,msg,from,createdAt:new Date().toISOString()});
+  store.set("gratitude",list.slice(0,50));
+  $("thanksTo").value=""; $("thanksMsg").value=""; $("thanksFrom").value="";
+  renderGratitude(); toast("Đã lưu lời cảm ơn trên máy này.");
+}
+
+function switchSafe(tab){
+  ["chat","kit","thanks","parent"].forEach(name=>{
+    $("safe-"+name).classList.toggle("hidden",name!==tab);
+  });
+  document.querySelectorAll("[data-safe-tab]").forEach(btn=>{
+    const active=btn.dataset.safeTab===tab;
+    btn.classList.toggle("active",active); btn.setAttribute("aria-selected",active?"true":"false");
+  });
+  if(tab!=="kit")stopBreathing();
+  if(tab==="thanks")renderGratitude();
+  if(tab==="chat")renderSafeChat("student");
+  if(tab==="parent")renderSafeChat("parent");
+}
+function openSafe(tab){ show("safe"); switchSafe(tab||"chat"); }
+function openMailbox(focus){
+  pendingMailboxFocus=focus||"content";
+  const p=store.get("profile",null);
+  const canEnter=session&&session.mode===1&&getSessionSchoolCode()&&
+    (session.identityType==="anonymous"||profileUnlocked);
+  if(canEnter){ enterMain(1,session.grade,session.identityType,session.nickname||(p?p.nickname:"")); return; }
+  show("enter1");
+  setTimeout(()=>{ const el=$("schoolCode"); if(el)el.focus(); },60);
+}
+function openQuiz(){
+  const p=store.get("profile",null);
+  if(session&&session.mode===1&&getSessionSchoolCode()){
+    const nickname=session.identityType==="profile"&&!profileUnlocked?"":(session.nickname||(p?p.nickname:""));
+    enterMain(1,session.grade,session.identityType,nickname); switchTab("quiz"); return;
+  }
+  enterMain(2,p?p.grade:6,"anonymous",""); switchTab("quiz");
+}
+function initSafe(){
+  renderMood();
+  document.querySelectorAll("[data-home-action]").forEach(btn=>btn.onclick=()=>runSafeAction(btn.dataset.homeAction));
+  document.querySelectorAll("[data-safe-tab]").forEach(btn=>btn.onclick=()=>switchSafe(btn.dataset.safeTab));
+  document.querySelectorAll("[data-safe-action]").forEach(btn=>btn.onclick=()=>runSafeAction(btn.dataset.safeAction));
+  initSafeChat("student"); initSafeChat("parent");
+  $("breathStartBtn").onclick=startBreathing;
+  $("breathStopBtn").onclick=()=>{ stopBreathing(); $("breathCircle").textContent="Sẵn sàng"; $("breathStatus").textContent="Đã dừng. Em có thể bắt đầu lại khi sẵn sàng."; };
+  $("calmPromptBtn").onclick=nextCalmPrompt;
+  $("thanksSaveBtn").onclick=saveGratitude;
+  $("thanksClearBtn").onclick=()=>{ if(confirm("Xóa tất cả lời cảm ơn đã lưu trên máy này?")){ store.del("gratitude"); renderGratitude(); toast("Đã xóa tất cả lời cảm ơn trên máy."); } };
+  $("parentInfoBtn").onclick=()=>showInfo("parents");
+  $("crisisCloseBtn").onclick=closeCrisis;
+  $("crisisLetterBtn").onclick=()=>{ closeCrisis(); openMailbox("content"); };
+  $("crisisSosBtn").onclick=()=>{ closeCrisis(); $("sosBtn").click(); };
+  $("crisisModal").addEventListener("click",e=>{ if(e.target===$("crisisModal"))closeCrisis(); });
+  document.addEventListener("keydown",e=>{
+    if(e.key!=="Escape")return;
+    closeCrisis(); $("sosModal").classList.remove("open");
+    const drawer=$("drawer"); drawer.classList.remove("open"); drawer.setAttribute("aria-hidden","true");
+  });
+  renderGratitude();
+}
+
+/* ===== TRANG THÔNG TIN ===== */
+async function showInfo(kind){
+  await loadPublicConfig();
+  const c=cfg(); let html="";
+  if(kind==="about") html="<h2>Giới thiệu ứng dụng</h2><p>Lắng Nghe là ứng dụng web cài đặt được như app (PWA) cho học sinh khối 6–9 Trường THCS Hra, gồm hòm thư tâm sự, Góc an toàn, ôn bài, trò chơi an ninh số và nút SOS.</p><p>Ba không gian: Trường THCS Hra, Ngoài trường và Quản trị viên. Góc an toàn có Bạn Lắng Nghe, cẩm nang/hít thở, hộp thư biết ơn và góc phụ huynh.</p>";
+  if(kind==="founder") html="<h2>Người sáng lập</h2><p><b>"+esc(c.founder.name)+"</b></p>"
+    +(c.founder.className?"<p>Lớp: "+esc(c.founder.className)+"</p>":"")
+    +(c.founder.teacher?"<p>Giáo viên hướng dẫn: "+esc(c.founder.teacher)+"</p>":"")
+    +"<p>"+esc(c.founder.message||"")+"</p>";
+  if(kind==="purpose") html='<h2>Mục đích</h2><ul class="checklist">'
+    +"<li>Tạo kênh để học sinh nói ra điều khó nói, ẩn danh hoặc có tên.</li>"
+    +"<li>Giúp thầy cô phát hiện sớm dấu hiệu rủi ro như bắt nạt, bị đe dọa, bế tắc, lừa đảo.</li>"
+    +"<li>Dạy kỹ năng an toàn mạng bằng ôn bài, thử thách và trò chơi.</li>"
+    +"<li>Gắn kết văn hóa Bahnar – Kinh trên môi trường số.</li>"
+    +"<li>Hỗ trợ học sinh ở nơi mạng yếu, thiết bị cũ.</li>"
+    +"<li>Giúp học sinh gọi tên cảm xúc, hít thở, viết lời cảm ơn và tìm gợi ý ban đầu.</li></ul>"
+    +"<p>Sàng lọc tự động và Bạn Lắng Nghe chỉ hỗ trợ gợi ý. Giáo viên luôn là người quyết định cuối cùng.</p>";
+  if(kind==="features") html="<h2>Tính năng</h2><ul class='checklist'><li>Hòm thư 6 chủ đề, nhập bằng gõ hoặc giọng nói tiếng Việt, tự lưu nháp.</li><li>Góc an toàn: chọn cảm xúc, Bạn Lắng Nghe, cẩm nang/hít thở, hộp thư biết ơn và góc phụ huynh.</li><li>Ôn bài 11.348 câu (11.168 câu sinh mẫu + 180 câu viết tay), XP, chuỗi ngày, huy hiệu.</li><li>Trò chơi thử thách tính giờ và phân vùng dữ liệu.</li><li>SOS gọi 111/113/hotline, GPS chỉ khi em đồng ý.</li><li>Quản trị thống kê, phản hồi thư, nhật ký SOS, xuất CSV.</li></ul>";
+  if(kind==="safety") html="<h2>An toàn &amp; liên hệ</h2><p>Khi nguy hiểm, hãy gọi ngay:</p><div class='row'><a class='btn red' href='tel:111'>Gọi 111</a><a class='btn red' href='tel:113'>Gọi 113</a></div>"
+    +(c.hotline?"<p>Hotline trường: <a href='tel:"+esc(c.hotline)+"'>"+esc(c.hotline)+"</a></p>":"<p class='muted'>Hotline trường chưa được cấu hình.</p>")
+    +"<p>Liên hệ nhà trường: "+esc(c.contact)+"</p><p>Không gửi mật khẩu, mã OTP hay ảnh nhạy cảm qua hòm thư. Ứng dụng không hứa có người trực 24/7; khi khẩn cấp hãy báo người lớn tin cậy gần em.</p>";
+  if(kind==="process") html="<h2>Quy trình xử lý thư</h2><ol>"
+    +"<li>Em gửi thư trong mục Trường THCS Hra và nhận mã luồng để xem phản hồi.</li>"
+    +(apiBase()?"<li>Thư được gửi tới máy chủ của nhà trường để giáo viên/quản trị viên được phân công kiểm tra.</li>"
+               :"<li>Bản hiện tại chưa cấu hình máy chủ, thư chỉ lưu trên thiết bị này và chưa tới nhà trường.</li>")
+    +"<li>Sàng lọc tự động chỉ hỗ trợ xếp mức Bình thường/Khẩn cấp kèm căn cứ; giáo viên đọc thư và luôn là người quyết định cuối cùng.</li>"
+    +"<li>Thầy cô phản hồi qua mã luồng. Em cần giữ mã; mất mã sẽ không lấy lại được phản hồi.</li></ol>"
+    +(c.processNote?"<p><b>Quy trình của nhà trường:</b> "+esc(c.processNote)+"</p>":"<p class='muted'>Nhà trường sẽ cập nhật ghi chú quy trình xử lý thư.</p>")
+    +(c.responseTime?"<p><b>Thời gian phản hồi dự kiến:</b> "+esc(c.responseTime)+"</p>":"<p class='muted'>Nhà trường sẽ cập nhật thời gian phản hồi dự kiến.</p>")
+    +"<p>Ứng dụng không hứa có người trực 24/7. Khi khẩn cấp, hãy gọi 111, 113"+(c.hotline?", hotline trường "+esc(c.hotline):"")+" và báo ngay người lớn tin cậy.</p>";
+  if(kind==="privacy") html="<h2>Quyền riêng tư</h2>"
+    +"<p>Thư gồm nội dung em viết, khối lớp, chủ đề và biệt danh nếu em chọn hồ sơ; gửi ẩn danh thì không cần biệt danh thật. Hồ sơ, XP và tiến độ ôn bài lưu trên thiết bị.</p>"
+    +"<p>SOS chỉ gửi ghi chú em nhập; vị trí GPS chỉ gửi khi em tick đồng ý. Chỉ giáo viên/quản trị viên được nhà trường phân công mới được xem thư và SOS để hỗ trợ.</p>"
+    +(c.retentionDays!==""&&c.retentionDays!=null?"<p><b>Thời gian lưu dữ liệu:</b> "+esc(c.retentionDays)+" ngày theo cấu hình nhà trường.</p>"
+      :"<p class='muted'>Nhà trường sẽ cập nhật thời gian lưu dữ liệu.</p>")
+    +(c.privacyNote?"<p><b>Ghi chú của nhà trường:</b> "+esc(c.privacyNote)+"</p>":"<p class='muted'>Nhà trường sẽ cập nhật ghi chú quyền riêng tư và cách xóa dữ liệu.</p>")
+    +"<p>Lựa chọn cảm xúc và cuộc trò chuyện với Bạn Lắng Nghe/Góc phụ huynh không gửi lên máy chủ và không lưu sau khi tải lại trang. Lời cảm ơn chỉ lưu trên thiết bị, không đăng công khai và chưa gửi tới người nhận; em có thể xóa bất cứ lúc nào.</p>"
+    +"<p>Nhập giọng nói do trình duyệt xử lý; app không lưu bản ghi. Không gửi mật khẩu, mã OTP, số tài khoản hay ảnh nhạy cảm. Hãy giữ riêng mã luồng vì ai có mã đều xem được thư và phản hồi.</p>";
+  if(kind==="parents") html="<h2>Dành cho phụ huynh</h2>"
+    +"<h3>Dấu hiệu lừa đảo</h3><ul class='checklist'><li>Tin nhắn thúc ép chuyển tiền, bấm link, quét mã QR hoặc gửi OTP/mật khẩu.</li>"
+    +"<li>Tài khoản lạ hứa quà, dọa khóa tài khoản hoặc giả danh người quen, thầy cô, cơ quan chức năng.</li></ul>"
+    +"<h3>Dấu hiệu bắt nạt trực tuyến</h3><ul class='checklist'><li>Con buồn, sợ dùng điện thoại, bị chế ảnh, lan truyền tin đồn, đe dọa hoặc loại khỏi nhóm.</li>"
+    +"<li>Con né tránh nói chuyện, thay đổi giấc ngủ, học tập hoặc bạn bè.</li></ul>"
+    +"<p>Hãy bình tĩnh lắng nghe, giữ bằng chứng, chặn/báo cáo tài khoản, liên hệ nhà trường và gọi 111/113 khi có nguy hiểm. Không tự chuyển tiền, không gửi OTP/mật khẩu và không xóa bằng chứng.</p>"
+    +"<p>Góc phụ huynh trong app chỉ đưa gợi ý có sẵn, không thay thế giáo viên chủ nhiệm, cán bộ tâm lý hay chuyên gia.</p>"
+    +"<p>Tham khảo nhận diện lừa đảo tại <a href='https://chongluadao.vn/' target='_blank' rel='noopener'>ChongLuaDao</a> (nguồn: ChongLuaDao).</p>";
+  $("infoBox").innerHTML=html; show("info");
+}
+
+/* ===== KHỞI TẠO ===== */
+function updateDemoBanner(){ $("demoBanner").classList.toggle("hidden",!!apiBase());
+  $("demoHint").textContent=apiBase()?"":"Bản thử nghiệm: mã trường demo là "+cfg().demoSchoolCode+"."; }
+function updateOnline(){ const on=navigator.onLine; $("onlineDot").classList.toggle("off",!on);
+  $("onlineText").textContent=on?"Trực tuyến":"Ngoại tuyến"; }
+let deferredInstall=null;
+window.addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); deferredInstall=e; });
+function init(){
+  updateDemoBanner(); updateOnline(); setHeader(); touchStreak();
+  window.addEventListener("online",updateOnline); window.addEventListener("offline",updateOnline);
+  const theme=store.get("theme","light"); document.documentElement.dataset.theme=theme;
+  const fs=store.get("fontsize",16); document.documentElement.style.setProperty("--fs",fs+"px");
+  const toggleTheme=()=>{ const next=document.documentElement.dataset.theme==="dark"?"light":"dark";
+    document.documentElement.dataset.theme=next; store.set("theme",next); };
+  const cycleFont=()=>{ const sizes=[15,16,18,20]; let cur=store.get("fontsize",16);
+    cur=sizes[(sizes.indexOf(cur)+1)%sizes.length]||16; store.set("fontsize",cur);
+    document.documentElement.style.setProperty("--fs",cur+"px"); toast("Cỡ chữ: "+cur+"px"); };
+  $("themeBtn").onclick=toggleTheme; $("themeBtn2").onclick=toggleTheme;
+  $("fontBtn").onclick=cycleFont; $("fontBtn2").onclick=cycleFont;
+  $("installBtn").onclick=async()=>{ if(deferredInstall){ deferredInstall.prompt(); }
+    else toast("Mở menu trình duyệt, chọn Thêm vào màn hình chính / Cài đặt ứng dụng."); };
+  const drawer=$("drawer");
+  $("menuBtn").onclick=()=>{ drawer.classList.add("open"); drawer.setAttribute("aria-hidden","false"); };
+  const closeDrawer=()=>{ drawer.classList.remove("open"); drawer.setAttribute("aria-hidden","true"); };
+  $("drawerShade").onclick=closeDrawer;
+  drawer.querySelectorAll("[data-nav]").forEach(b=>b.onclick=()=>{ closeDrawer();
+    const nav=b.dataset.nav;
+    if(nav==="home")show("home"); if(nav==="option1")show("enter1");
+    if(nav==="option2")enterMain(2,(store.get("profile",null)||{}).grade||6,"anonymous","");
+    if(nav==="option3")show("adminlogin"); if(nav==="logout")logout(); });
+  drawer.querySelectorAll("[data-info]").forEach(b=>b.onclick=()=>{ closeDrawer(); showInfo(b.dataset.info); });
+  drawer.querySelectorAll("[data-safe]").forEach(b=>b.onclick=()=>{ closeDrawer(); openSafe(b.dataset.safe); });
+  document.querySelectorAll("[data-back-home]").forEach(b=>b.onclick=()=>show("home"));
+  $("opt1Btn").onclick=()=>show("enter1");
+  $("opt2Btn").onclick=()=>{ const p=store.get("profile",null); enterMain(2,p?p.grade:6,"anonymous",""); };
+  $("opt3Btn").onclick=()=>show("adminlogin");
+  $("enter1Btn").onclick=async()=>{
+    const code=$("schoolCode").value.trim();
+    const identity=normalizeIdentityType(document.querySelector('input[name="identity"]:checked').value);
+    const schoolInfo=readSchoolForm(identity); if(!schoolInfo)return;
+    const grade=identity==="profile"&&schoolInfo.className?schoolInfo.className.charAt(0):$("grade1").value;
+    setSchoolInfo(schoolInfo);
+    if(!apiBase()){
+      if(code!==cfg().demoSchoolCode){ toast("Mã trường chưa đúng. Bản thử nghiệm dùng mã "+cfg().demoSchoolCode+"."); return; }
+      setSessionSchoolCode(code);
+    }else{
+      if(!code){ toast("Hãy nhập mã trường."); return; }
+      try{ const checked=await api("/api/school-code/check",{method:"POST",body:JSON.stringify({schoolCode:code})}); if(checked&&checked.ok===false)throw new Error(checked.message||"Mã trường chưa đúng."); }
+      catch(e){ clearSessionSchoolCode(); toast(e.message||"Mã trường chưa đúng."); return; }
+      setSessionSchoolCode(code);
+    }
+    if(identity==="profile"){
+      const p=store.get("profile",null);
+      if(p){ const pass=prompt("Nhập mật khẩu hồ sơ để mở tài khoản trên máy này:");
+        if(pass===null)return;
+        if(!(await unlockProfile(pass))){ toast("Mật khẩu hồ sơ chưa đúng."); return; }
+        enterMain(1,grade,"profile",p.nickname,{profileJustUnlocked:true}); return; }
+      enterMain(1,grade,"profile",""); switchTab("profile"); toast("Hãy tạo hồ sơ trên máy để dùng tài khoản."); return;
+    }
+    enterMain(1,grade,"anonymous","Ẩn danh");
+  };
+  $("adminLoginBtn").onclick=async()=>{
+    const pass=$("adminPass").value;
+    const attempts=store.get("admin_attempts",{count:0,until:0});
+    if(Date.now()<attempts.until){ $("adminMsg").textContent="Đã nhập sai nhiều lần. Hãy thử lại sau "+Math.ceil((attempts.until-Date.now())/1000)+" giây."; return; }
+    try{
+      if(apiBase()){ const d=await api("/api/admin/login",{method:"POST",body:JSON.stringify({password:pass})});
+        try{sessionStorage.setItem("ln_admin_token",d.token||"");}catch(e){} }
+      else if(pass!==cfg().demoAdminPassword) throw new Error("Mật khẩu quản trị chưa đúng.");
+      store.set("admin_attempts",{count:0,until:0}); $("adminPass").value=""; $("adminMsg").textContent="";
+      enterMain(3,"","admin","Quản trị viên");
+    }catch(e){
+      attempts.count=(attempts.count||0)+1;
+      if(attempts.count>=5){ attempts.until=Date.now()+60000; attempts.count=0;
+        $("adminMsg").textContent="Đã nhập sai nhiều lần, khóa tạm 60 giây."; }
+      else $("adminMsg").textContent=e.message+" (lần sai "+attempts.count+"/5)";
+      store.set("admin_attempts",attempts);
+    }
+  };
+  $("adminPass").addEventListener("keydown",e=>{ if(e.key==="Enter")$("adminLoginBtn").click(); });
+  initSchoolForm(); initMailbox(); initSos(); initSafe();
+  $("quizMcqBtn").onclick=()=>startQuiz("mcq");
+  $("quizTfBtn").onclick=()=>startQuiz("tf");
+  $("quizHandBtn").onclick=()=>startQuiz("hand");
+  $("gameTimedBtn").onclick=startTimedGame;
+  $("zoneStartBtn").onclick=startZoneGame;
+  $("adminRefreshBtn").onclick=renderAdminLetters;
+  $("adminSosRefreshBtn").onclick=renderAdminSos;
+  ["filterGrade","filterTopic","filterLevel","filterHandled","filterSchool"].forEach(id=>$(id).onchange=renderAdminLetters);
+  $("exportCsvBtn").onclick=exportCSV;
+  if(apiBase())loadPublicConfig();
+  if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
+    navigator.serviceWorker.register("sw.js").catch(()=>{});
+  }
+  show("home");
+}
+document.addEventListener("DOMContentLoaded",init);
+window.__LN_TEST__={APP_VERSION,CONFIG,TOPICS,HANDWRITTEN,generatorReport,pools,screenLetter,containsSecret,buildCSV,csvCell,levelOf,topicLabel,topicSlug,normalizeIdentityType,normalizeLetterRecord,normalizeConfig,cfg,adminCfg,googleSyncStatusText,getSessionSchoolCode,threadCodeGen,computeStats,normalizeByWeek,showInfo,normalizeChatText,isCrisisText,safeReplyFor,getGratitude,getSchoolInfo,setSchoolInfo,schoolExtra,readSchoolForm};
+</script>
+</body>
+</html>

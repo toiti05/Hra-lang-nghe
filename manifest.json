@@ -1,0 +1,25 @@
+{
+  "name": "Lắng Nghe – Trường THCS Hra",
+  "short_name": "Lắng Nghe",
+  "description": "Hòm thư tâm sự, Góc an toàn, ôn bài an ninh số, trò chơi và SOS cho học sinh khối 6–9.",
+  "lang": "vi",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#EDF6F3",
+  "theme_color": "#0F766E",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
