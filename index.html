@@ -874,7 +874,7 @@ async function loadAdminConfig(force){
 function getLetterOutbox(){
   const list=store.get("letter_outbox",[]);
   if(!Array.isArray(list))return [];
-  const fresh=list.filter(x=>x&&x.payload&&x.queuedAt&&Date.now()-x.queuedAt<7*86400000).slice(0,5);
+  const fresh=list.filter(x=>x&&x.payload&&x.queuedAt&&Date.now()-x.queuedAt<3*86400000).slice(0,5);
   if(fresh.length!==list.length)store.set("letter_outbox",fresh);
   return fresh;
 }
@@ -884,7 +884,7 @@ function renderLetterOutbox(){
   const list=getLetterOutbox();
   if(!list.length){ box.innerHTML=""; return; }
   box.innerHTML='<div class="card" style="margin:12px 0"><p><b>'+list.length+' thư đang chờ gửi khi có mạng.</b></p>'
-    +'<p class="small muted">Thư chờ được lưu trên máy này tối đa 7 ngày, kèm phiên trường (không lưu mã trường) để tự gửi lại. Phiên trường hết hạn sau vài giờ; nếu hết hạn, em vào lại hòm thư bằng mã trường để thư tự gửi tiếp. Nếu dùng máy chung, em hãy xóa hàng đợi sau khi gửi xong hoặc khi không muốn gửi nữa.</p>'
+    +'<p class="small muted">Thư chờ được lưu trên máy này tối đa 3 ngày, kèm phiên trường (không lưu mã trường) để tự gửi lại. Phiên trường hết hạn sau vài giờ; nếu hết hạn, em vào lại hòm thư bằng mã trường để thư tự gửi tiếp. Nếu dùng máy chung, em hãy xóa hàng đợi sau khi gửi xong hoặc khi không muốn gửi nữa.</p>'
     +list.map(x=>'<p class="small">Thư chờ từ '+esc(new Date(x.queuedAt).toLocaleString("vi-VN"))+(x.lastError?' · <span style="color:#b91c1c">'+esc(x.lastError)+'</span>':"")+'</p>').join("")
     +'<div class="row"><button class="btn ghost" id="flushOutboxBtn" type="button">Gửi lại ngay</button><button class="btn red" id="clearOutboxBtn" type="button">Xóa hàng đợi</button></div></div>';
   $("flushOutboxBtn").onclick=()=>flushLetterOutbox(true);
@@ -901,15 +901,25 @@ async function flushLetterOutbox(manual){
   if(flushingOutbox||!apiBase()||!navigator.onLine)return;
   const list=getLetterOutbox(); if(!list.length){ renderLetterOutbox(); return; }
   flushingOutbox=true;
-  const remaining=[]; let sent=0;
+  const remaining=[]; const rejected=[]; let sent=0;
   const curToken=getSessionSchoolCode(); const curInfo=getSchoolInfo();
   for(const item of list){
     // Dùng phiên trường mới nhất nếu cùng trường; đồng thời gỡ mã trường thô của các thư xếp hàng từ bản cũ.
     if(curToken&&curInfo&&item.payload&&(item.payload.schoolId||"hra")===curInfo.schoolId){ item.payload.schoolToken=curToken; delete item.payload.schoolCode; }
     try{ await api("/api/letters",{method:"POST",body:JSON.stringify(item.payload)}); sent++; }
-    catch(e){ remaining.push(Object.assign({},item,{lastError:isSchoolSessionError(e)?"Phiên trường hết hạn, hãy vào lại hòm thư bằng mã trường":(e.message||"Chưa gửi được")})); }
+    catch(e){
+      const st=e&&e.status;
+      // Lỗi 4xx "vĩnh viễn" (ví dụ thư có OTP) không thể tự khỏi: bỏ khỏi hàng đợi và trả nội dung về khung viết để em sửa.
+      if(st>=400&&st<500&&![401,403,408,429].includes(st)&&!isSchoolSessionError(e)){ rejected.push({msg:e.message||"Thư bị máy chủ từ chối.",text:(item.payload&&item.payload.content)||""}); }
+      else remaining.push(Object.assign({},item,{lastError:isSchoolSessionError(e)?"Phiên trường hết hạn, hãy vào lại hòm thư bằng mã trường":(e.message||"Chưa gửi được")}));
+    }
   }
   flushingOutbox=false; saveLetterOutbox(remaining);
+  if(rejected.length){
+    const first=rejected[0];
+    try{ if(first.text&&!store.get("draft","")){ store.set("draft",first.text); const ta=$("letterContent"); if(ta&&!ta.value)ta.value=first.text; } }catch(_){}
+    toast(rejected.length+" thư bị máy chủ từ chối: "+first.msg+" Nội dung đã được đưa lại vào khung viết để em sửa rồi gửi lại.");
+  }
   if(sent)toast("Đã tự gửi "+sent+" thư đang chờ tới nhà trường.");
   else if(manual&&remaining.length)toast("Chưa gửi lại được; thư vẫn nằm trong hàng đợi trên máy, không bị xóa.");
 }
@@ -1499,7 +1509,8 @@ async function renderAdminConfig(){
   if(apiBase()&&!adminConfigLoaded){ await loadAdminConfig(); }
   const c=adminCfg();
   $("adminConfigBox").innerHTML=
-   '<h3 style="margin:0 0 6px">Trường lân cận</h3>'
+   '<h3 style="margin:0 0 6px">Tình trạng hệ thống</h3><div id="adminHealthBox" class="small">Đang tải...</div>'
+  +'<h3 style="margin:14px 0 6px">Trường lân cận</h3>'
   +'<p class="small muted">Đăng ký trường tại đây để cấp mã trường và mật khẩu quản trị riêng. Dữ liệu thư/SOS của trường đó chỉ quản trị trường và quản trị toàn dự án xem được. Mã/mật khẩu chỉ lưu dạng băm ở máy chủ.</p>'
   +'<div id="adminSchoolsList" class="small">Đang tải danh sách trường...</div>'
   +'<label>Tên trường lân cận</label><input id="newSchoolName" placeholder="VD: Trường THCS ...">'
@@ -1588,7 +1599,8 @@ async function renderAdminConfig(){
   const loadAdminSchools=async()=>{
     const box=$("adminSchoolsList"); if(!box)return;
     try{ const d=await api("/api/admin/schools",{headers:authHeaders()});
-      box.innerHTML=(d.schools||[]).map(x=>"<p><b>"+esc(x.name)+"</b> · "+esc(x.id)+" · "+(x.active?"Đang hoạt động":"Đã tạm dừng")+(x.hotline?" · Hotline "+esc(x.hotline):"")+(x.alertConfigured?" · Có kênh báo khẩn":' · <span style="color:#b91c1c;font-weight:700">CHƯA có kênh báo khẩn</span>')+' <button class="btn ghost" type="button" data-edit-school="'+esc(x.id)+'">Sửa</button></p>').join("")||"Chưa có trường.";
+      box.innerHTML=(d.schools||[]).map(x=>"<p><b>"+esc(x.name)+"</b> · "+esc(x.id)+" · "+(x.active?"Đang hoạt động":"Đã tạm dừng")+(x.hotline?" · Hotline "+esc(x.hotline):"")+(x.alertConfigured?" · Có kênh báo khẩn":' · <span style="color:#b91c1c;font-weight:700">CHƯA có kênh báo khẩn</span>')+(x.id==="hra"?"":(x.alertConfigured?(x.alertTestedAt?" · Kênh báo đã gửi thử":' · <b style="color:var(--red)">Chưa gửi thử cảnh báo</b>'):' · <b style="color:var(--red)">Chưa có kênh báo khẩn</b>'))+' <button class="btn ghost" type="button" data-test-school="'+esc(x.id)+'">Gửi thử cảnh báo</button> <button class="btn ghost" type="button" data-edit-school="'+esc(x.id)+'">Sửa</button></p>').join("")||"Chưa có trường.";
+      box.querySelectorAll("[data-test-school]").forEach(btn=>btn.onclick=()=>testSchoolAlert(btn.dataset.testSchool,btn));
       box.querySelectorAll("[data-edit-school]").forEach(btn=>btn.onclick=()=>{
         const x=(d.schools||[]).find(y=>y.id===btn.dataset.editSchool); if(!x)return;
         $("newSchoolName").value=x.name; $("newSchoolId").value=x.id;
@@ -1606,12 +1618,12 @@ async function renderAdminConfig(){
     if(!payload.name){result.textContent="Hãy nhập tên trường.";return;}
     result.textContent="Đang lưu trường...";
     try{ const d=await api("/api/admin/schools",{method:"POST",headers:authHeaders(),body:JSON.stringify(payload)});
-      result.textContent="Đã lưu "+d.school.name+" ("+d.school.id+"). Hãy cấp mã trường/mật khẩu quản trị qua kênh nội bộ.";
+      result.textContent="Đã lưu "+d.school.name+" ("+d.school.id+"). Hãy cấp mã trường/mật khẩu quản trị qua kênh nội bộ."+(d.note?" "+d.note:"");
       $("newSchoolCode").value="";$("newSchoolAdminPass").value="";
       publicConfigLoaded=false; await loadPublicConfig(true); initSchoolForm(); loadAdminSchools();
     }catch(e){ result.textContent="Chưa lưu được: "+e.message; }
   };
-  loadAdminSchools();
+  loadAdminSchools(); loadAdminHealth();
   $("unlockBtn").onclick=async()=>{
     const scope=$("unlockScope").value.trim(); const out=$("unlockResult");
     if(!scope){ out.textContent="Hãy nhập tài khoản cần mở khóa."; return; }
@@ -1630,7 +1642,7 @@ async function renderSchoolSettingsBox(scopeName){
   try{ d=await api("/api/admin/school-settings",{headers:authHeaders()}); }
   catch(e){ $("schoolSettingsForm").textContent="Chưa tải được cấu hình trường: "+e.message; return; }
   $("schoolSettingsForm").innerHTML=(d.alertConfigured
-      ?'<p class="chip">Đã bật báo khẩn tự động</p>'
+      ?(d.alertTestedAt?'<p class="chip">Đã bật báo khẩn tự động · đã gửi thử '+esc(new Date(d.alertTestedAt).toLocaleString("vi-VN"))+'</p>':'<p class="small" style="color:var(--red);font-weight:700">Đã có kênh báo nhưng CHƯA gửi thử thành công. Hãy bấm "Gửi thử cảnh báo" và xác nhận có người nhận được tin.</p>')
       :'<p class="small" style="color:var(--red);font-weight:700">Trường chưa có kênh báo khẩn. Thư khẩn/SOS chỉ nằm im đến khi thầy cô đăng nhập, và học sinh sẽ được báo thật là "chưa bật báo tự động". Hãy nhập webhook hoặc email bên dưới.</p>')
     +'<p class="small muted">Thông báo chỉ nói "có thư khẩn/SOS mới ở trường, khối nào" kèm đường dẫn; không có họ tên hay nội dung. Thư khẩn quá vài giờ chưa "đã xử lý" sẽ được nhắc lại.</p>'
     +'<label>Hotline của trường</label><input id="ssHotline" value="'+esc(d.hotline||"")+'" inputmode="tel">'
@@ -1638,7 +1650,7 @@ async function renderSchoolSettingsBox(scopeName){
     +'<label style="display:flex;gap:8px;align-items:center"><input id="ssWebhookClear" type="checkbox" style="width:auto"> Xóa webhook đã đặt</label>'
     +'<label>Email nhận báo khẩn</label><input id="ssEmail" type="email" autocomplete="off" value="'+esc(d.notifyEmail||"")+'" placeholder="email@truong.edu.vn">'
     +(d.emailProviderConfigured?"":'<p class="small muted">Máy chủ chưa cấu hình dịch vụ gửi email (RESEND_API_KEY, MAIL_FROM) nên email chưa gửi được; hãy dùng webhook hoặc nhờ nhóm kỹ thuật.</p>')
-    +'<div class="row"><button class="btn" id="ssSaveBtn" type="button">Lưu</button><button class="btn ghost" id="ssTestBtn" type="button">Gửi thử</button></div>'
+    +'<div class="row"><button class="btn" id="ssSaveBtn" type="button">Lưu</button><button class="btn ghost" id="ssTestBtn" type="button">Gửi thử cảnh báo</button></div>'
     +'<p class="small" id="ssResult" aria-live="polite"></p>';
   $("ssSaveBtn").onclick=async()=>{
     const body={hotline:$("ssHotline").value.trim(),notifyEmail:$("ssEmail").value.trim()};
@@ -1648,7 +1660,7 @@ async function renderSchoolSettingsBox(scopeName){
   };
   $("ssTestBtn").onclick=async()=>{
     $("ssResult").textContent="Đang gửi thử...";
-    try{ const r=await api("/api/admin/webhook/test",{method:"POST",headers:authHeaders(),body:JSON.stringify({})}); $("ssResult").textContent=r.message||"Đã gửi thử."; }
+    try{ const r=await api("/api/admin/alert-test",{method:"POST",headers:authHeaders(),body:JSON.stringify({})}); $("ssResult").textContent=r.delivered?"Đã gửi thử. Hãy kiểm tra người nhận đã nhận được tin chưa.":"Gửi thử chưa tới nơi ("+(r.status||"lỗi")+"). Hãy kiểm tra lại webhook/email."; if(r.delivered){ setTimeout(()=>renderSchoolSettingsBox(scopeName),1200); } }
     catch(e){ $("ssResult").textContent="Gửi thử chưa thành công: "+e.message; }
   };
 }
@@ -2132,6 +2144,34 @@ function init(){
 }
 document.addEventListener("DOMContentLoaded",init);
 if(["localhost","127.0.0.1"].includes(location.hostname)||location.protocol==="file:")window.__LN_TEST__={APP_VERSION,CONFIG,TOPICS,HANDWRITTEN,generatorReport,pools,screenLetter,containsSecret,buildCSV,csvCell,levelOf,topicLabel,topicSlug,normalizeIdentityType,normalizeLetterRecord,normalizeConfig,cfg,adminCfg,googleSyncStatusText,getSessionSchoolCode,threadCodeGen,computeStats,normalizeByWeek,showInfo,normalizeChatText,isCrisisText,safeReplyFor,getGratitude,getSchoolInfo,setSchoolInfo,schoolExtra,readSchoolForm,getLetterOutbox,queueLetter,flushLetterOutbox,clientRequestIdGen};
+</script>
+<script>
+/* ===== v4.1: gửi thử cảnh báo và bảng tình trạng hệ thống (quản trị kỹ thuật) ===== */
+async function testSchoolAlert(schoolId,btn){
+  if(btn)btn.disabled=true;
+  try{
+    const r=await api("/api/admin/alert-test",{method:"POST",headers:authHeaders(),body:JSON.stringify({schoolId})});
+    toast(r.delivered?"Đã gửi thử tới "+schoolId+". Hãy xác nhận người nhận đã thấy tin, rồi bật hoạt động cho trường.":"Gửi thử chưa tới nơi ("+(r.status||"lỗi")+"). Kiểm tra lại webhook/email.");
+  }catch(e){ toast("Chưa gửi thử được: "+e.message); }
+  if(btn)btn.disabled=false;
+  loadAdminHealth();
+}
+async function loadAdminHealth(){
+  const box=$("adminHealthBox"); if(!box)return;
+  try{
+    const d=await api("/api/admin/health",{headers:authHeaders()});
+    const when=t=>t?new Date(t).toLocaleString("vi-VN"):"chưa có";
+    const stale=!d.lastCronAt||(d.now-d.lastCronAt)>2*3600*1000;
+    box.innerHTML='<p>Cron nhắc lại: <b style="color:'+(stale?"var(--red)":"inherit")+'">'+esc(when(d.lastCronAt))+'</b>'+(stale?" (lâu chưa chạy, kiểm tra Cron Trigger)":"")+' · Dọn dữ liệu gần nhất: '+esc(when(d.lastPurgeAt))+'</p>'
+      +(d.schools||[]).map(x=>{
+        const warn=[];
+        if(x.active&&!x.alertConfigured)warn.push("chưa có kênh báo");
+        else if(x.active&&!x.alertTestedAt&&x.id!=="hra")warn.push("chưa gửi thử");
+        if(x.unhandledUrgentLetters||x.unhandledSos)warn.push((x.unhandledUrgentLetters+x.unhandledSos)+" việc khẩn chưa xử lý (cũ nhất "+x.oldestUnhandledHours+" giờ)");
+        return '<p><b>'+esc(x.name)+'</b> '+(x.active?"":"(tạm dừng) ")+(warn.length?'<span style="color:var(--red);font-weight:700">'+esc(warn.join("; "))+'</span>':'<span class="chip">ổn</span>')+'</p>';
+      }).join("");
+  }catch(e){ box.textContent="Chưa tải được tình trạng hệ thống: "+e.message; }
+}
 </script>
 </body>
 </html>
