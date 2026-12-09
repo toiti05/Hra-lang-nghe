@@ -1,4 +1,4 @@
-const CACHE = "lang-nghe-v11";
+const CACHE = "lang-nghe-v12";
 const ASSETS = [
   "./", "./index.html", "./manifest.json",
   "./icon-180.png", "./icon-192.png", "./icon-512.png",
