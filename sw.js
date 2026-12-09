@@ -1,7 +1,7 @@
-const CACHE = "lang-nghe-v12";
+const CACHE = "lang-nghe-v14";
 const ASSETS = [
   "./", "./index.html", "./manifest.json",
-  "./icon-180.png", "./icon-192.png", "./icon-512.png",
+  "./icon-180.png", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png",
   "./assets/feature-chat.webp", "./assets/feature-letter.webp", "./assets/feature-find.webp",
   "./assets/feature-thanks.webp", "./assets/feature-kit.webp", "./assets/feature-parent.webp",
   "./assets/handbook-banner.webp", "./assets/handbook-risks.webp",

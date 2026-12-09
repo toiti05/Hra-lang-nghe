@@ -131,7 +131,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--sun);outline-off
 
 <main>
   <div class="demo hidden" id="demoBanner">Chưa cấu hình máy chủ — hòm thư/SOS chưa gửi tới nhà trường. Các góc an toàn và ôn bài vẫn dùng được.</div>
-  <div class="demo hidden" id="updateBanner" role="status">Đã có bản Lắng Nghe mới. <button class="btn ghost" id="updateReloadBtn" type="button">Cập nhật ngay</button></div>
+  <div class="demo hidden" id="updateBanner" role="status">Có bản mới, bấm để tải lại. <button class="btn ghost" id="updateReloadBtn" type="button">Tải lại</button></div>
 
   <section id="view-home">
     <div class="hero">
@@ -163,7 +163,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--sun);outline-off
     <div class="card"><h2>Cài ứng dụng</h2><p>Trên điện thoại: mở menu trình duyệt, chọn “Thêm vào màn hình chính” hoặc “Cài đặt ứng dụng”. Sau khi cài, app mở được khi mạng yếu; thư/SOS vẫn cần máy chủ thật để gửi tới nhà trường.</p>
     <button class="btn ghost" id="installBtn" type="button">Hướng dẫn cài PWA</button>
     <div class="row" style="margin-top:10px"><button class="btn ghost" id="fontBtn2" type="button">Đổi cỡ chữ</button><button class="btn ghost" id="themeBtn2" type="button">Giao diện tối/sáng</button></div></div>
-    <p class="version-note">Lắng Nghe v11 · Góc nhỏ an toàn</p>
+    <p class="version-note">Lắng Nghe v13 · Góc nhỏ an toàn · <span id="buildCode">Mã bản LN13</span></p>
   </section>
 
   <section id="view-enter1" class="hidden"><div class="card">
@@ -419,7 +419,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--sun);outline-off
         <div id="letterOutbox" aria-live="polite"></div><div id="letterResult" aria-live="polite"></div>
       </div>
       <div class="card"><h2>Xem phản hồi</h2><label for="threadCode">Mã luồng của em</label><input id="threadCode" placeholder="Ví dụ LN-ABCD1234">
-      <button class="btn ghost block" id="threadBtn" type="button">Xem phản hồi</button><div id="threadResult" aria-live="polite"></div></div>
+      <button class="btn ghost block" id="threadBtn" type="button">Xem phản hồi</button><button class="btn red block" id="threadDeleteBtn" type="button" style="margin-top:8px">Xóa thư của em bằng mã luồng</button><p class="small muted">Xóa mềm: thư biến khỏi hộp thư ngay; bản sao kỹ thuật trong thùng rác bị xóa hẳn theo thời hạn lưu trữ.</p><div id="threadResult" aria-live="polite"></div></div>
     </div>
 
     <div id="panel-quiz" class="panel hidden">
@@ -450,7 +450,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--sun);outline-off
     <div id="panel-adminsos" class="panel hidden"><div class="card"><h2>SOS &amp; GPS</h2>
       <button class="btn" id="adminSosRefreshBtn" type="button">Tải nhật ký SOS</button><div id="adminSosBox"></div></div></div>
     <div id="panel-adminconfig" class="panel hidden"><div class="card"><h2>Cấu hình</h2><div id="adminConfigBox"></div>
-      <button class="btn green block" id="exportCsvBtn" type="button" style="margin-top:12px">Xuất CSV</button></div></div>
+      <button class="btn green block" id="exportCsvBtn" type="button" style="margin-top:12px">Xuất CSV thư (quản trị)</button><button class="btn block" id="exportReportCsvBtn" type="button" style="margin-top:8px">Xuất báo cáo tổng hợp ẩn danh CSV</button><button class="btn ghost block" id="exportReportJsonBtn" type="button" style="margin-top:8px">Xuất báo cáo tổng hợp ẩn danh JSON</button><p class="small muted">Báo cáo tổng hợp không có nội dung thư/họ tên; lớp dưới 5 thư được gộp/ẩn.</p></div></div>
   </section>
 </main>
 
@@ -497,7 +497,8 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--sun);outline-off
 <script>
 "use strict";
 /* ===== CẤU HÌNH DỄ SỬA — điền thông tin thật trước khi phát hành ===== */
-const APP_VERSION = "11.0.0";
+const APP_VERSION = "13.0.0";
+const BUILD_CODE = "LN13";
 const CONFIG = {
   apiBase: "https://lang-nghe.toiti10x.workers.dev", // Backend thật; mã trường/mật khẩu không ghi trong file app.
   hotline: "",                 // Hotline trường thật, ví dụ "0269xxxxxxx".
@@ -1198,6 +1199,13 @@ function initMailbox(){
   };
 }
 
+function initThreadDelete(){ const btn=$("threadDeleteBtn"); if(!btn)return; btn.onclick=async()=>{
+  const code=$("threadCode").value.trim(); if(!code){toast("Hãy nhập mã luồng.");return;}
+  if(!confirm("Xóa thư này bằng mã luồng? Thư sẽ biến khỏi hộp thư ngay và không xem phản hồi được nữa. Bản sao kỹ thuật trong thùng rác sẽ bị xóa hẳn theo thời hạn lưu trữ."))return;
+  try{ const r=await api("/api/letters/thread/delete",{method:"POST",body:JSON.stringify({code,confirm:true})});
+    $("threadResult").innerHTML='<p class="chip">'+esc(r.message||"Đã xóa thư.")+'</p>'; $("threadCode").value=""; toast("Đã xóa thư.");
+  }catch(e){ $("threadResult").innerHTML='<p class="small">'+esc(e.message)+'</p>'; }
+}; }
 /* ===== SOS ===== */
 function refreshSosFields(){
   const p=store.get("profile",null);
@@ -1424,6 +1432,14 @@ async function renderStats(){
       +"<h3>Theo tuần</h3>"+(byWeek&&byWeek.length?byWeek.map(x=>"<p>"+esc(x.weekStart?"Tuần bắt đầu "+x.weekStart:x.week)+": <b>"+x.count+"</b> thư"+(x.urgent!=null?" · <b>"+x.urgent+"</b> khẩn cấp":"")+(x.handled!=null?" · <b>"+x.handled+"</b> đã xử lý":"")+"</p>").join(""):'<p class="muted">Chưa có dữ liệu theo tuần.</p>');
   }catch(e){ box.innerHTML='<p>'+esc(e.message)+"</p>"; }
 }
+const REPLY_TEMPLATES={
+"an-toan-mang-bat-nat":["Cảm ơn em đã tin tưởng kể với thầy/cô. Em đừng trả lời hay gửi thêm ảnh/mã cho người đó; hãy chụp màn hình làm bằng chứng và báo ngay người lớn tin cậy. Thầy/cô sẽ cùng em xử lý.","Em không có lỗi khi bị làm phiền trên mạng. Em hãy chặn/tố cáo tài khoản đó, đổi mật khẩu, bật xác thực hai lớp và nói với thầy/cô nếu việc tiếp diễn."],
+"hoc-tap-ap-luc-thi-cu":["Cảm ơn em đã chia sẻ. Áp lực học tập là điều nhiều bạn gặp; mình cùng chia nhỏ việc cần làm và nghỉ ngơi hợp lý nhé. Em cho thầy/cô biết môn/phần nào đang khó nhất.","Thầy/cô hiểu em đang mệt. Điểm số không nói hết giá trị của em. Mình cùng lập kế hoạch ôn tập vừa sức và em nhớ ngủ đủ giấc nhé."],
+"tinh-ban-ung-xu":["Cảm ơn em đã kể. Trong tình bạn, em xứng đáng được tôn trọng. Mình cùng nghĩ cách nói rõ cảm xúc của em một cách bình tĩnh và an toàn nhé.","Thầy/cô lắng nghe em. Nếu bạn tiếp tục làm em tổn thương, em hãy giữ khoảng cách và báo thầy/cô để được hỗ trợ."],
+"gia-dinh-tam-tu":["Cảm ơn em đã tin tưởng. Cảm xúc của em là thật và đáng được lắng nghe. Thầy/cô sẽ cùng em tìm cách trao đổi an toàn với gia đình/người lớn tin cậy.","Em không phải chịu đựng một mình. Nếu ở nhà có điều khiến em sợ hoặc không an toàn, hãy nói ngay với thầy/cô hoặc gọi 111."],
+"van-hoa-bahnar-kinh":["Cảm ơn em đã chia sẻ về văn hóa cộng đồng. Thầy/cô trân trọng bản sắc của em và mong lớp mình cùng hiểu, tôn trọng sự khác biệt.","Câu chuyện của em rất đáng quý. Mình cùng tìm cách giới thiệu nét đẹp văn hóa Bahnar/Kinh để các bạn hiểu nhau hơn nhé."],
+"gop-y-moi-truong":["Cảm ơn góp ý của em cho trường/lớp. Thầy/cô đã ghi nhận và sẽ xem xét cách cải thiện phù hợp.","Ý kiến của em giúp môi trường học tốt hơn. Thầy/cô cảm ơn em đã nói ra một cách xây dựng."]};
+function replyTemplateOptions(topic){ const list=REPLY_TEMPLATES[topic]||[]; return list.map((t,i)=>'<option value="'+i+'">Mẫu '+(i+1)+': '+esc(t.slice(0,55))+'…</option>').join(""); }
 async function renderAdminLetters(){
   const box=$("adminLettersBox"); box.innerHTML="<p class='muted'>Đang tải...</p>";
   const filter={grade:$("filterGrade").value,topic:$("filterTopic").value,level:$("filterLevel").value,handled:$("filterHandled").value,school:$("filterSchool").value};
@@ -1437,7 +1453,10 @@ async function renderAdminLetters(){
       +((l.code||l.threadCode)?'<p class="small muted">Mã luồng: '+esc(l.code||l.threadCode)+"</p>":"")
       +"<p>"+esc(l.content)+'</p><p class="small muted">Tóm tắt sàng lọc: '+esc(l.summary||"")+"<br>Căn cứ: "+esc(normalizeReasons(l.reasons).join("; "))+"</p>"
       +(l.reply?'<p><b>Đã phản hồi:</b> '+esc(l.reply)+"</p>":"")
+            +'<p class="small muted">Mức gốc: '+esc(l.originalLevel||l.level||"")+(l.teacherLevel?' · Mức giáo viên: '+esc(l.teacherLevel):'')+'</p>'
+      +'<label>Mẫu trả lời theo chủ đề (chèn rồi sửa trước khi gửi)</label><select id="tpl-'+esc(l.id)+'">'+replyTemplateOptions(l.topic)+'</select><button class="btn ghost" data-template="'+esc(l.id)+'" data-topic="'+esc(l.topic)+'" type="button">Chèn mẫu vào ô phản hồi</button>'
       +'<textarea id="reply-'+esc(l.id)+'" rows="3" placeholder="Phản hồi tới học sinh">'+esc(l.reply||"")+"</textarea>"
+      +'<label>Đánh giá lại mức độ</label><select id="level-'+esc(l.id)+'"><option value="normal"'+(l.level!=="Khẩn cấp"?" selected":"")+'>Bình thường</option><option value="urgent"'+(l.level==="Khẩn cấp"?" selected":"")+'>Khẩn cấp</option></select><button class="btn ghost" data-level="'+esc(l.id)+'" type="button">Lưu mức độ giáo viên</button>'
       +'<div class="row"><button class="btn" data-reply="'+esc(l.id)+'" type="button">Gửi phản hồi</button>'
       +'<button class="btn ghost" data-handled="'+esc(l.id)+'" data-handled-state="'+String(!!l.handled)+'" type="button">'+(l.handled?"Bỏ đánh dấu đã xử lý":"Đánh dấu đã xử lý")+'</button>'
       +'<button class="btn red" data-delletter="'+esc(l.id)+'" type="button">Xóa thư</button></div></div>').join("");
@@ -1445,6 +1464,9 @@ async function renderAdminLetters(){
       const id=b.dataset.reply,reply=$("reply-"+CSS.escape(id)).value.trim(); if(!reply){toast("Hãy nhập phản hồi.");return;}
       try{ await api("/api/admin/letters/"+encodeURIComponent(id)+"/reply",{method:"POST",headers:authHeaders(),body:JSON.stringify({reply})});
         toast("Đã gửi phản hồi."); renderAdminLetters(); }catch(e){ toast(e.message); } });
+    box.querySelectorAll("[data-template]").forEach(b=>b.onclick=()=>{ const id=b.dataset.template; const sel=$("tpl-"+CSS.escape(id)); const ta=$("reply-"+CSS.escape(id)); const tpl=(REPLY_TEMPLATES[b.dataset.topic]||[])[Number(sel.value||0)]||""; if(!tpl)return; ta.value=ta.value.trim()?ta.value.trim()+"\n"+tpl:tpl; ta.focus(); toast("Đã chèn mẫu. Thầy/cô sửa lại trước khi gửi nhé."); });
+    box.querySelectorAll("[data-level]").forEach(b=>b.onclick=async()=>{ const id=b.dataset.level; const level=$("level-"+CSS.escape(id)).value;
+      try{ await api("/api/admin/letters/"+encodeURIComponent(id)+"/level",{method:"POST",headers:authHeaders(),body:JSON.stringify({level})}); toast("Đã lưu mức độ giáo viên."); renderAdminLetters(); }catch(e){ toast(e.message); } });
     box.querySelectorAll("[data-handled]").forEach(b=>b.onclick=async()=>{
       const id=b.dataset.handled, handled=b.dataset.handledState!=="true";
       try{ await api("/api/admin/letters/"+encodeURIComponent(id)+"/handled",{method:"POST",headers:authHeaders(),body:JSON.stringify({handled})});
@@ -1502,14 +1524,24 @@ async function loadGoogleSyncStatus(){
     box.textContent="Trạng thái đồng bộ Google: "+googleSyncStatusText(d);
   }catch(e){ box.textContent="Chưa lấy được trạng thái đồng bộ Google: "+e.message; }
 }
+function incidentHandbookHtml(){
+  const hotline=(cfg()&&cfg().hotline)||"";
+  return '<details class="card" style="margin:12px 0"><summary><b>Sổ tay xử lý sự cố — 15 phút đầu</b></summary>'
+  +'<ol><li><b>0–2 phút:</b> mở thư/SOS khẩn, xác định trường/khối và mức nguy hiểm; nếu nguy hiểm đang diễn ra gọi <b>113</b>, trẻ em cần bảo vệ gọi <b>111</b>'+(hotline?', hotline trường <b>'+esc(hotline)+'</b>':'')+'.</li>'
+  +'<li><b>2–5 phút:</b> báo giáo viên chủ nhiệm/người trực theo quy trình nhà trường; không hứa giữ bí mật tuyệt đối khi học sinh có thể bị hại.</li>'
+  +'<li><b>5–10 phút:</b> liên hệ học sinh/phụ huynh qua kênh chính thức nếu xác định được; giữ nguyên bằng chứng, không yêu cầu gửi ảnh nhạy cảm/mật khẩu/OTP.</li>'
+  +'<li><b>10–15 phút:</b> phản hồi ngắn, trấn an, nêu bước tiếp theo; đánh dấu đã xử lý chỉ khi đã có người chịu trách nhiệm tiếp nhận.</li>'
+  +'<li><b>Ghi chép:</b> thời gian nhận, người tiếp nhận, hành động, cơ quan/người đã báo, kết quả; không sao chép nội dung nhạy cảm ra ngoài hệ thống.</li></ol>'
+  +'<p class="small muted">Ứng dụng không thay thế quy trình bảo vệ trẻ em của nhà trường và không hứa trực 24/7.</p></details>';
+}
 async function renderAdminConfig(){
   let role=""; let scopeName="";
   try{role=sessionStorage.getItem("ln_admin_role")||"";scopeName=sessionStorage.getItem("ln_admin_school_name")||"";}catch(e){}
   if(role==="school"){ await renderSchoolSettingsBox(scopeName); return; }
   if(apiBase()&&!adminConfigLoaded){ await loadAdminConfig(); }
   const c=adminCfg();
-  $("adminConfigBox").innerHTML=
-   '<h3 style="margin:0 0 6px">Tình trạng hệ thống</h3><div id="adminHealthBox" class="small">Đang tải...</div>'
+  $("adminConfigBox").innerHTML=incidentHandbookHtml()
+   +'<h3 style="margin:0 0 6px">Tình trạng hệ thống</h3><div id="adminHealthBox" class="small">Đang tải...</div>'
   +'<h3 style="margin:14px 0 6px">Trường lân cận</h3>'
   +'<p class="small muted">Đăng ký trường tại đây để cấp mã trường và mật khẩu quản trị riêng. Dữ liệu thư/SOS của trường đó chỉ quản trị trường và quản trị toàn dự án xem được. Mã/mật khẩu chỉ lưu dạng băm ở máy chủ.</p>'
   +'<div id="adminSchoolsList" class="small">Đang tải danh sách trường...</div>'
@@ -1636,7 +1668,7 @@ async function renderAdminConfig(){
 }
 async function renderSchoolSettingsBox(scopeName){
   const box=$("adminConfigBox");
-  box.innerHTML='<p><b>Phạm vi:</b> '+esc(scopeName||"Trường của thầy/cô")+'</p>'
+  box.innerHTML=incidentHandbookHtml()+'<p><b>Phạm vi:</b> '+esc(scopeName||"Trường của thầy/cô")+'</p>'
     +'<p class="small muted">Quản trị trường xem/phản hồi thư, SOS, thống kê và xuất CSV của trường mình. Cấu hình toàn dự án, Google sync và đăng ký trường do quản trị kỹ thuật phụ trách.</p><div id="schoolSettingsForm">Đang tải...</div>';
   let d;
   try{ d=await api("/api/admin/school-settings",{headers:authHeaders()}); }
@@ -1663,6 +1695,17 @@ async function renderSchoolSettingsBox(scopeName){
     try{ const r=await api("/api/admin/alert-test",{method:"POST",headers:authHeaders(),body:JSON.stringify({})}); $("ssResult").textContent=r.delivered?"Đã gửi thử. Hãy kiểm tra người nhận đã nhận được tin chưa.":"Gửi thử chưa tới nơi ("+(r.status||"lỗi")+"). Hãy kiểm tra lại webhook/email."; if(r.delivered){ setTimeout(()=>renderSchoolSettingsBox(scopeName),1200); } }
     catch(e){ $("ssResult").textContent="Gửi thử chưa thành công: "+e.message; }
   };
+}
+async function exportAggregateReport(kind){
+  try{
+    if(!apiBase())throw new Error("Chưa cấu hình máy chủ quản trị.");
+    const res=await fetch(apiBase()+"/api/admin/report."+kind,{headers:authHeaders()});
+    if(!res.ok)throw new Error("Máy chủ trả lỗi "+res.status);
+    const text=await res.text();
+    const blob=new Blob([kind==="csv"?"\ufeff"+text:text],{type:kind==="csv"?"text/csv;charset=utf-8":"application/json;charset=utf-8"});
+    const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="lang-nghe-bao-cao-tong-hop."+kind; a.click();
+    toast("Đã xuất báo cáo tổng hợp ẩn danh.");
+  }catch(e){ toast("Chưa xuất được báo cáo: "+e.message); }
 }
 async function exportCSV(){
   try{
@@ -1993,7 +2036,7 @@ function initSafe(){
 async function showInfo(kind){
   await loadPublicConfig();
   const c=cfg(); let html="";
-  if(kind==="about") html="<h2>Giới thiệu ứng dụng</h2><p>Lắng Nghe là ứng dụng web cài đặt được như app (PWA) cho học sinh khối 6–9 Trường THCS Hra, gồm hòm thư tâm sự, Góc an toàn, ôn bài, trò chơi an ninh số và nút SOS.</p><p>Ba không gian: Trường THCS Hra, Ngoài trường và Quản trị viên. Góc an toàn có Bạn Lắng Nghe, cẩm nang tâm lý/hít thở, cẩm nang an toàn số song ngữ Việt–Bahnar, hộp thư biết ơn và góc phụ huynh.</p>";
+  if(kind==="about") html="<h2>Giới thiệu ứng dụng</h2><p><b>Mã bản "+BUILD_CODE+"</b> (giao diện v13; phiên bản máy chủ hiện ở chân trang khi kết nối được).</p><p>Lắng Nghe là ứng dụng web cài đặt được như app (PWA) cho học sinh khối 6–9 Trường THCS Hra, gồm hòm thư tâm sự, Góc an toàn, ôn bài, trò chơi an ninh số và nút SOS.</p><p>Ba không gian: Trường THCS Hra, Ngoài trường và Quản trị viên. Góc an toàn có Bạn Lắng Nghe, cẩm nang tâm lý/hít thở, cẩm nang an toàn số song ngữ Việt–Bahnar, hộp thư biết ơn và góc phụ huynh.</p>";
   if(kind==="founder") html="<h2>Người sáng lập</h2>"+(c.founder.name?"<p><b>"+esc(c.founder.name)+"</b></p>":"")
     +(c.founder.className?"<p>Lớp: "+esc(c.founder.className)+"</p>":"")
     +(c.founder.teacher?"<p>Giáo viên hướng dẫn: "+esc(c.founder.teacher)+"</p>":"")
@@ -2118,7 +2161,7 @@ function init(){
       turnstileToken=""; try{ if(window.turnstile&&turnstileWidgetId!==null)window.turnstile.reset(turnstileWidgetId); }catch(err){} }
   };
   $("adminPass").addEventListener("keydown",e=>{ if(e.key==="Enter")$("adminLoginBtn").click(); });
-  initSchoolForm(); initMailbox(); initSos(); initSafe();
+  initSchoolForm(); initMailbox(); initThreadDelete(); initSos(); initSafe();
   $("quizMcqBtn").onclick=()=>startQuiz("mcq");
   $("quizTfBtn").onclick=()=>startQuiz("tf");
   $("quizHandBtn").onclick=()=>startQuiz("hand");
@@ -2127,9 +2170,12 @@ function init(){
   $("adminRefreshBtn").onclick=renderAdminLetters;
   $("adminSosRefreshBtn").onclick=renderAdminSos;
   ["filterGrade","filterTopic","filterLevel","filterHandled","filterSchool"].forEach(id=>$(id).onchange=renderAdminLetters);
-  $("exportCsvBtn").onclick=exportCSV;
+  $("exportCsvBtn").onclick=exportCSV; $("exportReportCsvBtn").onclick=()=>exportAggregateReport("csv"); $("exportReportJsonBtn").onclick=()=>exportAggregateReport("json");
   if(apiBase()){ loadPublicConfig().then(()=>flushLetterOutbox(false)); }
+  if(apiBase()){ fetch(apiBase()+"/api/health").then(r=>r.json()).then(d=>{ const el=$("buildCode"); if(el&&d.version)el.textContent="Mã bản "+BUILD_CODE+" · máy chủ "+d.version; }).catch(()=>{}); }
   if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
+    let hadController=!!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener("controllerchange",()=>{ if(hadController){ const banner=$("updateBanner"); if(banner)banner.classList.remove("hidden"); } hadController=true; });
     navigator.serviceWorker.register("sw.js").then(reg=>{
       const showUpdate=()=>{ const banner=$("updateBanner"); if(banner)banner.classList.remove("hidden"); };
       if(reg.waiting&&navigator.serviceWorker.controller)showUpdate();
@@ -2141,6 +2187,9 @@ function init(){
     const reloadBtn=$("updateReloadBtn"); if(reloadBtn)reloadBtn.onclick=()=>location.reload();
   }
   show("home");
+  const deep=new URLSearchParams(location.search).get("open")||location.hash.replace("#","");
+  if(deep==="sos")setTimeout(()=>$("sosBtn").click(),80);
+  else if(deep==="letter")setTimeout(()=>runSafeAction("letter"),80);
 }
 document.addEventListener("DOMContentLoaded",init);
 if(["localhost","127.0.0.1"].includes(location.hostname)||location.protocol==="file:")window.__LN_TEST__={APP_VERSION,CONFIG,TOPICS,HANDWRITTEN,generatorReport,pools,screenLetter,containsSecret,buildCSV,csvCell,levelOf,topicLabel,topicSlug,normalizeIdentityType,normalizeLetterRecord,normalizeConfig,cfg,adminCfg,googleSyncStatusText,getSessionSchoolCode,threadCodeGen,computeStats,normalizeByWeek,showInfo,normalizeChatText,isCrisisText,safeReplyFor,getGratitude,getSchoolInfo,setSchoolInfo,schoolExtra,readSchoolForm,getLetterOutbox,queueLetter,flushLetterOutbox,clientRequestIdGen};

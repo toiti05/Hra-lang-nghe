@@ -20,6 +20,41 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "./index.html",
+  "shortcuts": [
+    {
+      "name": "Gửi SOS",
+      "short_name": "SOS",
+      "description": "Mở màn hình SOS khẩn cấp",
+      "url": "./index.html?open=sos",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Gửi thư",
+      "short_name": "Gửi thư",
+      "description": "Mở hòm thư gửi thầy cô",
+      "url": "./index.html?open=letter",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     }
   ]
 }
